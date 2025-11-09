@@ -27,7 +27,8 @@ export async function POST(request: NextRequest) {
 
       // Define email options
       const mailOptions = {
-        from: process.env.EMAIL_USER,
+        from: `"${name}" <${process.env.EMAIL_USER}>`, // Display sender name but use authenticated email
+        replyTo: userEmail, // When you hit reply, it goes to the sender's email
         to: 'hhaa.hehe.haha@gmail.com',
         subject: `Contact Form: ${subject}`,
         text: `
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
         html: `
           <h2>New Contact Form Submission</h2>
           <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${userEmail}</p>
+          <p><strong>Email:</strong> <a href="mailto:${userEmail}">${userEmail}</a></p>
           <p><strong>Subject:</strong> ${subject}</p>
           <p><strong>Message:</strong></p>
           <p>${message}</p>

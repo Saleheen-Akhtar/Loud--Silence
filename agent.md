@@ -11,34 +11,42 @@ This is the official portfolio website for **Loud Silence** (Shubhankar Das), a 
 - **Years Active**: 2014 - Present
 
 ## Technical Stack
-- **Framework**: Next.js 16.0.1 with TypeScript
-- **Styling**: Tailwind CSS v4.1.16
+- **Framework**: Next.js 16.0.1 with App Router and TypeScript
+- **Styling**: Tailwind CSS v4.1.16 with custom configuration
 - **Animations**: Framer Motion v12.23.24
-- **Scroll Effects**: Lenis v1.3.13, Locomotive Scroll
+- **Scroll Effects**: Lenis v1.3.13, Locomotive Scroll v4.1.4, @studio-freight/lenis
 - **Audio**: Howler.js v2.2.4
 - **Icons**: Lucide React v0.548.0, React Icons v5.5.0
-- **Development Server**: Running on port 4000
+- **Email**: Nodemailer v7.0.10
+- **Utilities**: react-use v17.6.0, clsx v2.1.1, tailwind-merge v3.3.1
+- **Styling Library**: styled-components v6.1.19
+- **Development Server**: Running on port 4000 (http://localhost:4000)
 
 ## Key Features
-1. **Responsive Design**: Mobile-first approach with smooth animations
-2. **Redesigned Music Section**: Professional medium-sized UI with real track data
-3. **Parallax Effects**: Smooth scrolling with parallax sections
-4. **Multilingual Showcase**: Displays artist's 5-language mastery
-5. **Performance Grid**: Vertical slider showcasing live performances with expandable details
-6. **Achievement Timeline**: Career milestones and recognition
-7. **Single Page Application**: All content on one page with smooth navigation
-8. **Contact Form**: Functional contact form with email integration
+1. **Responsive Design**: Mobile-first approach with smooth animations and transitions
+2. **Enhanced Hero Section**: Static image background with parallax scroll effects, animated particles, floating music icons, and mouse-tracking interactions
+3. **Music Section**: MUI-inspired media control cards with 3 featured tracks (Nadaan, Overdose, Ashwamedha), play/pause controls, and Spotify integration
+4. **Performance Grid**: Horizontal slider with 6 stage experiences split into 2 slides (3 per slide), auto-advancing every 5 seconds, expandable details, and attendance tracking
+5. **Artist Showcase**: Overlay section with grayscale-to-color hover effects and glow animations
+6. **Stats Section**: Career statistics with hover animations (8+ years, 5 languages, 50+ performances, Red Bull 2020)
+7. **About Section**: Artist journey, achievements, and multilingual showcase
+8. **Contact Section**: Compact professional form with email integration to hhaa.hehe.haha@gmail.com
+9. **Single Page Application**: All content on one page with smooth scroll navigation and hash anchors
+10. **Back to Top Button**: Animated scroll-to-top functionality appearing after 500px scroll
+11. **Scroll Progress Bar**: Visual indicator showing page scroll progress
+12. **Active Section Tracking**: Navbar highlights current section while scrolling
 
 ## Website Structure
-- **Hero Section**: Main landing with artist introduction
-- **Artist Showcase**: Visual presentation section
-- **Statistics**: Career achievements (8+ years, 5 languages, 50+ performances)
-- **Music Section**: Featured tracks with professional UI
-- **Performance Grid**: Vertical slider with 6 stage experiences
-- **About Section**: Artist journey and achievements
-- **Contact Section**: Booking inquiries and contact options
-- **Navbar**: Navigation to sections within the page
-- **Footer**: Social media links and copyright
+- **Navbar**: Fixed navigation with scroll progress bar, active section tracking, and smooth scroll to sections
+- **Hero Section**: Full-screen landing with parallax image (silence.webp), animated title, tagline, location, and CTA buttons
+- **Artist Showcase**: Overlay section with artist image and visual effects
+- **Stats Section**: Grid display of career achievements with animations
+- **Music Section** (id: #music): 3 featured tracks in vertical layout with media control cards
+- **Performance Grid** (id: #shows): Horizontal slider with 6 performances across 2 slides
+- **About Section** (id: #about): Artist biography and achievements
+- **Contact Section** (id: #contact): Compact two-column form with contact info and submission form
+- **Footer**: Social media links and copyright information
+- **Back to Top Button**: Fixed button appearing on scroll
 
 ## Notable Achievements
 - Red Bull Spotlight 2020 Runner-up
@@ -61,37 +69,97 @@ This is the official portfolio website for **Loud Silence** (Shubhankar Das), a 
 
 ## File Structure
 ```
-app/                    # Next.js app directory
-├── layout.tsx         # Root layout with metadata
-├── page.tsx           # Main homepage component
-└── providers/         # Custom providers (SmoothScroll)
+app/                           # Next.js app directory
+├── api/
+│   └── contact/
+│       └── route.ts          # Contact form API endpoint (Nodemailer)
+├── providers/
+│   └── SmoothScroll.tsx      # Lenis smooth scroll provider
+├── layout.tsx                # Root layout with metadata and font setup
+└── page.tsx                  # Main homepage with all sections
 
-components/             # React components
-├── Hero.tsx
-├── AboutSection.tsx
-├── MusicSection.tsx
-├── ArtistShowcase.tsx
-├── PerformanceGrid.tsx
-├── Navbar.tsx
-├── Footer.tsx
-└── ... (animation components)
+components/                    # React components
+├── Hero.tsx                  # Hero section with parallax effects
+├── ArtistShowcase.tsx        # Artist showcase overlay
+├── MusicSection.tsx          # Music cards with Spotify integration
+├── PerformanceGrid.tsx       # Performance slider (6 shows)
+├── AboutSection.tsx          # About/biography section
+├── Navbar.tsx                # Navigation with scroll tracking
+├── Footer.tsx                # Footer with social links
+├── ParallaxSection.tsx       # Parallax scroll component
+├── RevealText.tsx            # Text reveal animation
+├── StaggeredReveal.tsx       # Staggered animation component
+└── StyledButton.tsx          # Custom styled button component
 
-public/                # Static assets
-├── Loud_silence.jpg   # Artist main image
-└── music/              # Audio files
+public/                        # Static assets
+├── Loud_silence.jpg          # Artist image (96.7KB)
+└── silence.webp              # Hero background image (175.1KB)
 
-styles/                # Global styles
-└── globals.css       # Tailwind and custom CSS
+styles/                        # Global styles
+└── globals.css               # Tailwind and custom CSS
+
+Configuration Files:
+├── package.json              # Dependencies and scripts
+├── tsconfig.json             # TypeScript configuration
+├── tailwind.config.js        # Tailwind custom config (Oswald font, red colors)
+├── postcss.config.mjs        # PostCSS configuration
+├── next.config.ts            # Next.js configuration
+├── eslint.config.mjs         # ESLint rules
+└── agent.md                  # Project documentation
 ```
 
 ## Development Notes
-- Single-page application with smooth scroll navigation
-- Redesigned music section with professional UI
-- All animations use Framer Motion for performance
-- Responsive design optimized for all devices
-- Dark theme with red accent colors (#dc2626)
-- Contact form with email integration to hhaa.hehe.haha@gmail.com
-- Performance grid with vertical slider format and 6 stage experiences
+
+### Architecture
+- Single-page application with smooth scroll navigation using hash anchors
+- All sections on one page (app/page.tsx) with section IDs for navigation
+- Client-side rendering with 'use client' directive
+- Smooth scroll provider (Lenis) wrapping the entire application
+
+### Styling & Theme
+- Dark theme with red accent colors (#E50914 for red-600, #B80710 for red-700)
+- Custom fonts: Oswald (headings), Inter (body text)
+- Grayscale-to-color hover effects on images
+- Glow effects with gradient overlays
+- Responsive breakpoints: sm, md, lg
+
+### Animations
+- Framer Motion for all animations and transitions
+- Parallax scrolling on hero image
+- Mouse-tracking effects (client-side only to avoid SSR issues)
+- Staggered reveals and text animations
+- Auto-advancing slider (5-second interval)
+- Smooth spring animations with stiffness: 100, damping: 30
+
+### Music Section
+- 3 featured tracks: Nadaan, Overdose, Ashwamedha
+- MUI-inspired media control cards
+- Spotify integration with external links
+- Demo mode (no actual audio playback)
+- Play/pause UI with loading states
+
+### Performance Grid
+- Horizontal slider with 2 slides (3 performances per slide)
+- 6 total performances with expandable details
+- Status badges: featured, popular, recent
+- Auto-advance every 5 seconds
+- Navigation: arrows and dot indicators
+- Expandable highlights section per card
+
+### Contact Form
+- Two-column layout (info + form)
+- Email integration via Nodemailer to hhaa.hehe.haha@gmail.com
+- Requires EMAIL_USER and EMAIL_PASS environment variables
+- Falls back to console logging in development if credentials not set
+- Form fields: name, email, subject, message
+- Success/error feedback with colored alerts
+
+### Navigation
+- Fixed navbar with scroll progress bar
+- Active section highlighting based on scroll position
+- Smooth scroll to section on link click
+- Hash-based routing (#music, #shows, #about, #contact)
+- Back to top button appears after 500px scroll
 
 ## Deployment Ready
 The website is production-ready with:
@@ -101,15 +169,85 @@ The website is production-ready with:
 - ✅ Accessibility features
 - ✅ Cross-browser compatibility
 
-Last Updated: November 2025
+## Music Tracks Featured
+1. **Nadaan** - Latest Single (2025) - 3:42
+   - Album: Nadaan
+   - Spotify: https://open.spotify.com/album/5bWB9CIlDRGZDlU7M20Bim
 
-Recent updates:
-- Converted to single-page application
-- Added section IDs for navbar navigation
-- Removed separate page files (about, music, shows, contact)
-- Updated navbar to link to page sections
-- Completely redesigned music section with professional UI and real track data
-- Converted performance grid to vertical slider format with 6 stage experiences
-- Redesigned contact section with compact professional form
-- Fixed scroll to top button functionality
-- Added email integration for contact form
+2. **Overdose** - Popular Release (2025) - 3:15
+   - Album: Overdose
+   - Spotify: https://open.spotify.com/album/35O741UxighFqxHUfrHCBd
+
+3. **Ashwamedha** - Fan Favorite (2025) - 4:08
+   - Album: Ashwamedha
+   - Spotify: https://open.spotify.com/album/2f7eeOTO8SyiQTX0UG19Gg
+
+Artist Spotify Profile: https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl
+
+## Performance Venues Featured
+1. **Red Bull Spotlight 2020** - Bangalore (Nov 2020) - Featured
+   - 10,000+ attendees, Runner-up finish
+
+2. **Opening for Divine** - UB City, Bangalore (Mar 2021) - Popular
+   - 5,000+ attendees, Gully Gang collaboration
+
+3. **With Seedhe Maut** - GYLT, Bangalore (Aug 2021) - Recent
+   - 3,500+ attendees, ₹ Tour
+
+4. **NH7 Weekender** - Pune (Dec 2021)
+   - 15,000+ attendees, Main stage headline
+
+5. **Vh1 Supersonic** - Goa (Feb 2022)
+   - 8,000+ attendees, International collaboration
+
+6. **Mumbai Hip-Hop Festival** - Mumbai (May 2022)
+   - 12,000+ attendees, Battle royale winner
+
+## Environment Variables
+```
+EMAIL_USER=your-gmail-address@gmail.com
+EMAIL_PASS=your-app-specific-password
+```
+*Required for contact form email functionality. Falls back to console logging if not set.*
+
+## Commands
+```bash
+# Development
+npm run dev          # Start dev server on port 4000
+
+# Production
+npm run build        # Build for production
+npm run start        # Start production server
+
+# Code Quality
+npm run lint         # Run ESLint
+```
+
+## Browser Support
+- Modern browsers with ES6+ support
+- Responsive: Mobile, Tablet, Desktop
+- SSR compatible with client-side hydration
+
+---
+
+**Last Updated**: November 2025
+
+**Recent Project Updates**:
+- ✅ Converted to single-page application with hash-based navigation
+- ✅ Redesigned hero section with static image and parallax effects
+- ✅ Implemented MUI-style music cards with Spotify integration
+- ✅ Created horizontal performance slider (6 shows, 2 slides)
+- ✅ Added compact contact form with Nodemailer integration
+- ✅ Implemented scroll progress bar and active section tracking
+- ✅ Added back-to-top button with smooth scroll
+- ✅ Applied glow effects and grayscale-to-color hover animations
+- ✅ Fixed SSR issues with client-side-only features
+- ✅ Optimized animations for performance
+
+**Component Status**:
+- Hero: ✅ Complete with parallax and mouse tracking
+- Music Section: ✅ Complete with 3 tracks and Spotify links
+- Performance Grid: ✅ Complete with 6 shows and auto-advance
+- Contact Form: ✅ Complete with email integration
+- Navigation: ✅ Complete with scroll tracking
+- Responsive Design: ✅ Mobile, tablet, desktop optimized

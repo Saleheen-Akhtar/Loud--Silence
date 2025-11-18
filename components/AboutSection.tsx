@@ -55,7 +55,6 @@ export default function AboutSection() {
 
   const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
 
-  // Variants for animation
   const slideUpVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
@@ -64,7 +63,7 @@ export default function AboutSection() {
   return (
     <section ref={containerRef} className="relative py-32 bg-black overflow-hidden">
       <motion.div
-        className="absolute inset-0 z-0 opacity-30"
+        className="absolute inset-0 z-0 opacity-20"
         style={{
           backgroundImage: `url(/Loud_silence.jpg)`,
           backgroundSize: 'cover',
@@ -72,62 +71,79 @@ export default function AboutSection() {
           y,
         }}
       />
-      <div className="absolute inset-0 bg-black/80 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-10" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
-        {/* Section Header */}
+
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.5 }}
           variants={slideUpVariants}
-          className="text-center mb-20"
+          className="text-center mb-24"
         >
-          <StaggeredReveal
-            text="THE STORY OF LOUD SILENCE"
-            className="text-4xl md:text-6xl font-light tracking-tight mb-6"
-          />
-          <p className="text-xl text-white/70 max-w-3xl mx-auto tracking-wide font-light">
-            A writer carved out of dirt, turning pain into poetry.
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4 font-oswald uppercase">
+            THE <span className="text-red-600">STORY</span>
+          </h1>
+          <p className="text-lg text-white/70 max-w-2xl mx-auto tracking-wide">
+            From the streets of Cottonpet to the heart of Indian hip-hop.
           </p>
         </motion.div>
 
-        {/* Bio Section */}
-        <div className="max-w-4xl mx-auto text-left mb-24 space-y-8">
-          {bioParagraphs.map((paragraph, index) => (
-            <motion.p
-              key={index}
-              className="text-lg md:text-xl text-white/80 leading-relaxed tracking-wide font-light"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={slideUpVariants}
-            >
-              {paragraph}
-            </motion.p>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+          <motion.div
+            className="md:col-span-1 md:sticky top-24"
+            style={{ transformStyle: "preserve-3d" }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            viewport={{ once: true }}
+          >
+            <motion.img
+              src="/Loud_silence.jpg"
+              alt="Loud Silence"
+              className="rounded-2xl shadow-2xl w-full"
+              whileHover={{ scale: 1.05, z: 20 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            />
+          </motion.div>
+          <div className="md:col-span-2 space-y-8">
+            {bioParagraphs.map((paragraph, index) => (
+              <motion.p
+                key={index}
+                className="text-lg md:text-xl text-white/80 leading-relaxed tracking-wide font-light"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                variants={slideUpVariants}
+              >
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
         </div>
 
-        {/* Accolades Section */}
         <motion.div
-          className="text-center"
+          className="text-center mt-32"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={slideUpVariants}
         >
-          <h3 className="text-4xl md:text-5xl font-light tracking-tight mb-16 text-white">
-            Accolades & <span className="text-red-600">Achievements</span>
+          <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-16 text-white font-oswald uppercase">
+            Milestones & <span className="text-red-600">Accolades</span>
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {newAccolades.map((accolade, index) => (
               <motion.div
                 key={index}
-                className="bg-black/50 border border-white/10 rounded-xl p-6 text-left flex flex-col items-start hover:border-red-600 transition-all duration-300"
+                className="bg-black/50 border border-white/10 rounded-xl p-6 text-left flex flex-col items-start hover:border-red-600 transition-all duration-300 transform hover:-translate-y-2"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
-                variants={slideUpVariants}
-                whileHover={{ y: -10, scale: 1.05 }}
+                variants={{
+                  hidden: { opacity: 0, y: 50 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, delay: index * 0.1, ease: "easeOut" } }
+                }}
               >
                 <div className="bg-red-600/10 text-red-500 p-3 rounded-full mb-4">
                   {accolade.icon === "trophy" && <Trophy size={24} />}
@@ -137,7 +153,7 @@ export default function AboutSection() {
                   {accolade.icon === "community" && <Users size={24} />}
                   {accolade.icon === "judge" && <Star size={24} />}
                 </div>
-                <h4 className="text-xl font-semibold text-white mb-2">{accolade.title}</h4>
+                <h4 className="text-xl font-semibold text-white mb-2 font-oswald">{accolade.title}</h4>
                 <p className="text-white/60 leading-relaxed">{accolade.description}</p>
               </motion.div>
             ))}

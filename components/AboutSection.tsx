@@ -1,357 +1,149 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import StaggeredReveal from './StaggeredReveal';
+import { Trophy, Mic, Award, GitBranch, Users, Star } from 'lucide-react';
 
-const achievements = [
+const newAccolades = [
   {
-    title: "Red Bull Spotlight 2020",
-    description: "Runner-up with groundbreaking 5-language freestyle performance",
-    year: "2020",
-    highlight: true
+    icon: "trophy",
+    title: "Founder of Indian Rap League",
+    description: "One of the earliest online platforms connecting lyricists and emcees across the globe to battle, learn, and grow together."
   },
   {
-    title: "Guinness World Record",
-    description: "Featured artist on record-breaking track '7500'",
-    year: "2021",
-    highlight: true
+    icon: "microphone",
+    title: "Major Stage Presence",
+    description: "Opened for Ayushmann Khurrana, Chris Gayle, Divine, Seedhe Maut, and performed with Gully Gang."
   },
   {
-    title: "iTunes Chart Domination",
-    description: "Multiple tracks charted on iTunes Top 100",
-    year: "2020-2021"
+    icon: "award",
+    title: "Red Bull Spotlight Winner",
+    description: "Earned sponsorship to produce his own album and won the Oho Scene Change competition hosted by Raftaar."
   },
   {
-    title: "Major Stage Performances",
-    description: "Opened for Divine, Seedhe Maut, Red Bull BC One",
-    year: "2017-2021"
+    icon: "tour",
+    title: "Royal Stag Tour",
+    description: "Toured five cities for three consecutive years, opening for Raftaar, Nikita Gandhi, Badshah, and Armaan Malik."
   },
   {
-    title: "Multilingual Mastery",
-    description: "Pioneered fusion of 5 languages in hip-hop",
-    year: "2014-Present"
+    icon: "community",
+    title: "The Umbrella Project",
+    description: "Founded a community initiative using freestyle sessions to raise relief funds during times of need."
   },
   {
-    title: "Underground to Mainstream",
-    description: "Built following through shows and festivals across India",
-    year: "2014-Present"
+    icon: "judge",
+    title: "Respected Adjudicator",
+    description: "Judged numerous rap battles and events, and collaborated with talented artists worldwide."
   }
 ];
 
-const languages = [
-  { name: "English", native: "Global Flow" },
-  { name: "Hindi", native: "हिंदी" },
-  { name: "Kannada", native: "ಕನ್ನಡ" },
-  { name: "Bengali", native: "বাংলা" },
-  { name: "Dakhni", native: "دکنی" }
+const bioParagraphs = [
+  "Born and raised in the raw, unfiltered lanes of Cottonpet, Bangalore, Shubhankar Das is a lyricist and emcee who carries the spirit of struggle, survival, and self-belief in every verse. Growing up as a bright yet misunderstood kid, he saw beyond the standards set by society — shaping his own vision of truth through words and rhythm.",
+  "Coming from a Bengali family in a city that often reminded him he didn’t belong, Shubhankar faced rejection early. The hate he and his family endured didn’t break him — it fueled him. Instead of fighting back with rage, he chose mastery: learning the very language he was shunned for until it became one of his strongest weapons.",
+  "From working restaurant shifts to hustling on the streets, every experience carved his voice — a voice that speaks for the unheard and questions the accepted. At 20, he found his escape and expression in writing, filling rhyme books with stories of pain, growth, and rebellion.",
+  "Known as Mc Zombii in his early rapping days, for over half a decade, his journey moved from street cyphers and mall performances to opening for celebrities. When the pandemic reshaped the world, it also reshaped him. The rage and rebellion that once fueled his art evolved into reflection and wisdom. Shedding his old name, he emerged as Loud Silence — a symbol of growth, maturity, and truth.",
+  "This is a story of realness, resilience, trauma, strength, and transformation. A writer carved out of dirt, now turning pain into poetry and silence into sound."
 ];
 
 export default function AboutSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
 
-  // Slide in from bottom animation
+  const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
+
+  // Variants for animation
   const slideUpVariants = {
-    hidden: { opacity: 0, y: 60 },
-    visible: { opacity: 1, y: 0 }
-  };
-
-  // Scale in animation
-  const scaleVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1 }
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
   };
 
   return (
     <section ref={containerRef} className="relative py-32 bg-black overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <motion.div
+        className="absolute inset-0 z-0 opacity-30"
+        style={{
+          backgroundImage: `url(/Loud_silence.jpg)`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          y,
+        }}
+      />
+      <div className="absolute inset-0 bg-black/80 z-10" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
         {/* Section Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.5 }}
           variants={slideUpVariants}
           className="text-center mb-20"
         >
-          <h3 className="text-4xl md:text-6xl font-light tracking-tight mb-6">
-            <span className="text-white">THE</span>{' '}
-            <span className="text-red-600">JOURNEY</span>
-          </h3>
+          <StaggeredReveal
+            text="THE STORY OF LOUD SILENCE"
+            className="text-4xl md:text-6xl font-light tracking-tight mb-6"
+          />
           <p className="text-xl text-white/70 max-w-3xl mx-auto tracking-wide font-light">
-            From Bangalore streets to international recognition - the story of Shubhankar Das
+            A writer carved out of dirt, turning pain into poetry.
           </p>
         </motion.div>
 
-        {/* Centered Image */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          transition={{ duration: 1.2 }}
-          viewport={{ once: true }}
-          variants={scaleVariants}
-          className="flex justify-center mb-20"
-        >
-          <div className="relative w-full max-w-2xl">
-            <motion.img
-              src="/Loud_silence.jpg"
-              alt="Shubhankar Das - Loud Silence"
-              className="mx-auto rounded-full w-64 h-64 object-cover border-4 border-red-600 shadow-2xl"
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1 }}
-              viewport={{ once: true }}
-            />
-            <div className="absolute inset-0 rounded-full border-4 border-red-600 animate-ping opacity-20"></div>
-          </div>
-        </motion.div>
+        {/* Bio Section */}
+        <div className="max-w-4xl mx-auto text-left mb-24 space-y-8">
+          {bioParagraphs.map((paragraph, index) => (
+            <motion.p
+              key={index}
+              className="text-lg md:text-xl text-white/80 leading-relaxed tracking-wide font-light"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={slideUpVariants}
+            >
+              {paragraph}
+            </motion.p>
+          ))}
+        </div>
 
-        {/* Story Text */}
+        {/* Accolades Section */}
         <motion.div
+          className="text-center"
           initial="hidden"
           whileInView="visible"
-          transition={{ duration: 0.8, delay: 0.3 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={slideUpVariants}
-          className="max-w-4xl mx-auto text-center mb-20"
         >
-          <div className="space-y-6">
-            <p className="text-xl text-white/80 leading-relaxed tracking-wide font-light">
-              Since 2014, <span className="text-red-600 font-medium">Loud Silence</span> has been 
-              transforming words into weapons, crafting a unique sonic identity that blends raw hip-hop 
-              energy with unparalleled multilingual lyrical mastery.
-            </p>
-            
-            <p className="text-xl text-white/80 leading-relaxed tracking-wide font-light">
-              Known beyond the hip-hop circuit as <span className="text-white font-medium">Shubhankar Das</span>, 
-              the artist has dedicated nearly a decade to honing his craft, expanding into diverse sub-genres 
-              like trap metal and rock while constantly exploring new creative frontiers.
-            </p>
-
-            <div className="pt-6">
-              <p className="text-2xl text-red-600 italic leading-relaxed tracking-wide font-light">
-                &quot;Life is a freestyle.&quot;
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Languages - New Card Design */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          variants={slideUpVariants}
-          className="text-center mb-20"
-        >
-          <h4 className="text-3xl font-light text-white mb-12 tracking-wide">
-            MULTILINGUAL <span className="text-red-600">MASTERY</span>
-          </h4>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
-            {languages.map((language, index) => (
+          <h3 className="text-4xl md:text-5xl font-light tracking-tight mb-16 text-white">
+            Accolades & <span className="text-red-600">Achievements</span>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {newAccolades.map((accolade, index) => (
               <motion.div
-                key={language.name}
+                key={index}
+                className="bg-black/50 border border-white/10 rounded-xl p-6 text-left flex flex-col items-start hover:border-red-600 transition-all duration-300"
                 initial="hidden"
                 whileInView="visible"
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                variants={scaleVariants}
-                className="group relative"
-                whileHover={{ 
-                  y: -8,
-                  transition: { duration: 0.3 }
-                }}
+                viewport={{ once: true, amount: 0.3 }}
+                variants={slideUpVariants}
+                whileHover={{ y: -10, scale: 1.05 }}
               >
-                <div className="relative p-4 bg-black border-2 border-white/20 rounded-lg overflow-hidden">
-                  {/* Hover Fill Effect */}
-                  <motion.div 
-                    className="absolute inset-0 bg-red-600 z-0"
-                    initial={{ scale: 0 }}
-                    whileHover={{ scale: 1 }}
-                    transition={{ duration: 0.4 }}
-                  />
-                  
-                  <div className="relative z-10">
-                    <div className="text-white text-lg font-light mb-1 group-hover:text-black transition-colors duration-300">
-                      {language.name}
-                    </div>
-                    <div className="text-white/70 text-xs tracking-wide font-light group-hover:text-black/80 transition-colors duration-300">
-                      {language.native}
-                    </div>
-                  </div>
+                <div className="bg-red-600/10 text-red-500 p-3 rounded-full mb-4">
+                  {accolade.icon === "trophy" && <Trophy size={24} />}
+                  {accolade.icon === "microphone" && <Mic size={24} />}
+                  {accolade.icon === "award" && <Award size={24} />}
+                  {accolade.icon === "tour" && <GitBranch size={24} />}
+                  {accolade.icon === "community" && <Users size={24} />}
+                  {accolade.icon === "judge" && <Star size={24} />}
                 </div>
+                <h4 className="text-xl font-semibold text-white mb-2">{accolade.title}</h4>
+                <p className="text-white/60 leading-relaxed">{accolade.description}</p>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* Achievements - New Card Design */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          variants={slideUpVariants}
-          className="max-w-6xl mx-auto mb-20"
-        >
-          <motion.h4
-            initial="hidden"
-            whileInView="visible"
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            variants={slideUpVariants}
-            className="text-3xl font-light text-white mb-12 text-center tracking-wide"
-          >
-            MILESTONES & <span className="text-red-600">ACHIEVEMENTS</span>
-          </motion.h4>
-          
-          {/* Stacked Card Layout */}
-          <div className="space-y-4">
-            {achievements.map((achievement, index) => (
-              <motion.div
-                key={achievement.title}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ 
-                  duration: 0.6, 
-                  delay: index * 0.15,
-                }}
-                viewport={{ once: true }}
-                variants={{
-                  hidden: { opacity: 0, x: -50 },
-                  visible: { opacity: 1, x: 0 }
-                }}
-                className="group"
-              >
-                <div className={`
-                  relative p-6 bg-black border-l-4 rounded-r-lg
-                  transition-all duration-500 overflow-hidden
-                  ${achievement.highlight 
-                    ? 'border-red-600 bg-gradient-to-r from-red-600/5 to-transparent' 
-                    : 'border-white/20 hover:border-red-600'
-                  }
-                `}>
-                  {/* Slide-in accent bar */}
-                  <motion.div 
-                    className="absolute left-0 top-0 bottom-0 w-1 bg-red-600"
-                    initial={{ scaleY: 0 }}
-                    whileHover={{ scaleY: 1 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  
-                  {/* Year with floating animation */}
-                  <motion.div 
-                    className="text-red-600 text-sm tracking-widest uppercase font-light mb-3"
-                    whileHover={{ x: 10 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {achievement.year}
-                  </motion.div>
-                  
-                  {/* Title with underline animation */}
-                  <div className="relative inline-block mb-3">
-                    <h5 className="text-white text-xl font-light group-hover:text-red-600 transition-colors duration-300">
-                      {achievement.title}
-                    </h5>
-                    <motion.div 
-                      className="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600"
-                      whileHover={{ width: "100%" }}
-                      transition={{ duration: 0.4 }}
-                    />
-                  </div>
-                  
-                  {/* Description */}
-                  <p className="text-white/70 text-base leading-relaxed tracking-wide font-light">
-                    {achievement.description}
-                  </p>
-
-                  {/* Corner accents */}
-                  <motion.div 
-                    className="absolute top-0 right-0 w-3 h-3 border-t border-r border-white/20"
-                    whileHover={{ 
-                      borderColor: "#dc2626",
-                      width: "100%",
-                      height: "100%",
-                      transition: { duration: 0.4 }
-                    }}
-                  />
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Performance Highlights - New Design */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          variants={slideUpVariants}
-          className="text-center mt-20 pt-16 border-t border-white/10"
-        >
-          <h4 className="text-3xl font-light text-white mb-12 tracking-wide">
-            STAGE <span className="text-red-600">EXPERIENCE</span>
-          </h4>
-          
-          {/* Masonry-style grid */}
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 max-w-6xl mx-auto space-y-4">
-            {[
-              { event: "Divine (Gully Gang)", venue: "UB City, Bangalore 2021", highlight: true },
-              { event: "Seedhe Maut ₹ Tour", venue: "GYLT, Bangalore 2021", highlight: true },
-              { event: "Red Bull BC One", venue: "Byg Brewski, Bangalore 2018", highlight: true },
-              { event: "Ayushmaan Khurana", venue: "Sunday Soul Sante, Bangalore 2017" },
-              { event: "Chris Gayle", venue: "Virginia Mall, Bangalore 2017" },
-              { event: "Red Bull Spotlight", venue: "MX Player Finale 2020", highlight: true },
-              { event: "Rock On Festival", venue: "Forum Mall, Bangalore 2017" },
-              { event: "Kerala Rotary Club", venue: "Wayanad, 2016" }
-            ].map((performance, index) => (
-              <motion.div
-                key={performance.event}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                variants={scaleVariants}
-                className={`
-                  break-inside-avoid p-4 bg-black border-2 rounded-lg
-                  transition-all duration-300 group
-                  ${performance.highlight 
-                    ? 'border-red-600 bg-red-600/5' 
-                    : 'border-white/10 hover:border-red-600'
-                  }
-                `}
-                whileHover={{ 
-                  scale: 1.02,
-                  rotate: performance.highlight ? 0 : 1,
-                  transition: { duration: 0.3 }
-                }}
-              >
-                <div className="text-white text-base font-light mb-1 group-hover:text-red-600 transition-colors duration-300">
-                  {performance.event}
-                </div>
-                <div className="text-white/70 text-xs tracking-wide font-light">
-                  {performance.venue}
-                </div>
-                
-                {/* Pulse animation for highlighted items */}
-                {performance.highlight && (
-                  <motion.div
-                    className="absolute -top-1 -right-1 w-3 h-3 bg-red-600 rounded-full"
-                    animate={{
-                      scale: [1, 1.5, 1],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

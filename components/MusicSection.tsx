@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Play, Pause } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
+import StaggeredReveal from './StaggeredReveal';
 
 const tracks = [
   {
@@ -62,30 +63,37 @@ const tracks = [
 ];
 
 // Media Control Card Component (MUI-inspired)
-const MediaControlCard = ({ track, isPlaying, onPlayPause, isLoading, showLyrics, onToggleLyrics }: { 
-  track: any; 
-  isPlaying: boolean; 
-  onPlayPause: (id: number) => void; 
+const MediaControlCard = ({ track, isPlaying, onPlayPause, isLoading, showLyrics, onToggleLyrics }: {
+  track: any;
+  isPlaying: boolean;
+  onPlayPause: (id: number) => void;
   isLoading: boolean;
   showLyrics: boolean;
   onToggleLyrics: (id: number) => void;
 }) => {
   return (
-    <div className="flex bg-black border border-white/10 rounded-lg overflow-hidden hover:border-red-600 transition-all duration-300">
+    <motion.div
+      className="flex bg-black border border-white/10 rounded-lg overflow-hidden hover:border-red-600 transition-all duration-300"
+      whileHover={{ scale: 1.02 }}
+      initial={{ opacity: 0, x: -100 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
+    >
       <div className="flex flex-col flex-1">
         <div className="p-4">
           <h3 className="text-white text-lg font-oswald font-medium">{track.title}</h3>
           <p className="text-gray-400 text-sm">{track.artist}</p>
         </div>
         <div className="flex items-center px-4 pb-4">
-          <button 
+          <button
             onClick={() => onPlayPause(track.id)}
             disabled={isLoading}
             className={`p-2 rounded-full ${
-              isPlaying 
-                ? 'bg-red-600 text-white' 
-                : isLoading 
-                  ? 'bg-white/10 text-white/50 cursor-not-allowed' 
+              isPlaying
+                ? 'bg-red-600 text-white'
+                : isLoading
+                  ? 'bg-white/10 text-white/50 cursor-not-allowed'
                   : 'bg-white text-black hover:bg-red-600 hover:text-white'
             } transition-all duration-300`}
           >
@@ -100,17 +108,17 @@ const MediaControlCard = ({ track, isPlaying, onPlayPause, isLoading, showLyrics
           <div className="ml-4">
             <p className="text-gray-400 text-sm">{track.duration}</p>
           </div>
-          <button 
+          <button
             onClick={() => onToggleLyrics(track.id)}
             className="ml-auto text-gray-400 hover:text-red-600 text-sm font-light tracking-widest uppercase"
           >
             {showLyrics ? 'HIDE LYRICS' : 'SHOW LYRICS'}
           </button>
         </div>
-        
+
         {/* Lyrics Section
         {showLyrics && (
-          <motion.div 
+          <motion.div
             className="px-4 pb-4 border-t border-white/10 pt-4"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
@@ -130,7 +138,7 @@ const MediaControlCard = ({ track, isPlaying, onPlayPause, isLoading, showLyrics
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
         </svg>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -144,7 +152,7 @@ export default function MusicSection() {
   // Handle play/pause
   const handlePlayPause = async (trackId: number) => {
     const track = tracks.find(t => t.id === trackId);
-    
+
     if (!track) return;
 
     // If clicking the same track that's playing, pause it
@@ -167,7 +175,7 @@ export default function MusicSection() {
       setIsLoading(trackId);
       setPlayingTrack(trackId);
       setError(null);
-      
+
       // In a real implementation, we would use the actual audio URL
       // For this demo, we'll just simulate the loading
       setTimeout(() => {
@@ -212,10 +220,10 @@ export default function MusicSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h3 className="text-3xl md:text-4xl font-light tracking-tight mb-4 font-oswald">
-            <span className="text-white">FEATURED</span>{' '}
-            <span className="text-red-600">TRACKS</span>
-          </h3>
+          <StaggeredReveal
+            text="FEATURED TRACKS"
+            className="text-3xl md:text-4xl font-light tracking-tight mb-4 font-oswald"
+          />
           <p className="text-lg text-gray-400 max-w-2xl mx-auto tracking-wide font-light">
             Explore the latest releases from Loud Silence
           </p>
@@ -242,9 +250,9 @@ export default function MusicSection() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <MediaControlCard 
-                track={track} 
-                isPlaying={playingTrack === track.id} 
+              <MediaControlCard
+                track={track}
+                isPlaying={playingTrack === track.id}
                 onPlayPause={handlePlayPause}
                 isLoading={isLoading === track.id}
                 showLyrics={lyricsTrack === track.id}

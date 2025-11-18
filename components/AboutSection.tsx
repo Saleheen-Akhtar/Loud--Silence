@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import { useRef } from 'react';
 import StaggeredReveal from './StaggeredReveal';
 import { Trophy, Mic, Award, GitBranch, Users, Star } from 'lucide-react';
+import FullScreenScroll from './FullScreenScroll';
 
 const newAccolades = [
   {
@@ -132,32 +133,25 @@ export default function AboutSection() {
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-16 text-white font-oswald uppercase">
             Milestones & <span className="text-red-600">Accolades</span>
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {newAccolades.map((accolade, index) => (
-              <motion.div
+          <FullScreenScroll
+            slides={newAccolades.map((accolade, index) => (
+              <div
                 key={index}
-                className="bg-black/50 border border-white/10 rounded-xl p-6 text-left flex flex-col items-start hover:border-red-600 transition-all duration-300 transform hover:-translate-y-2"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                variants={{
-                  hidden: { opacity: 0, y: 50 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, delay: index * 0.1, ease: "easeOut" } }
-                }}
+                className="bg-black/50 border border-white/10 rounded-xl p-6 text-left flex flex-col items-center justify-center text-center max-w-2xl"
               >
                 <div className="bg-red-600/10 text-red-500 p-3 rounded-full mb-4">
-                  {accolade.icon === "trophy" && <Trophy size={24} />}
-                  {accolade.icon === "microphone" && <Mic size={24} />}
-                  {accolade.icon === "award" && <Award size={24} />}
-                  {accolade.icon === "tour" && <GitBranch size={24} />}
-                  {accolade.icon === "community" && <Users size={24} />}
-                  {accolade.icon === "judge" && <Star size={24} />}
+                  {accolade.icon === "trophy" && <Trophy size={48} />}
+                  {accolade.icon === "microphone" && <Mic size={48} />}
+                  {accolade.icon === "award" && <Award size={48} />}
+                  {accolade.icon === "tour" && <GitBranch size={48} />}
+                  {accolade.icon === "community" && <Users size={48} />}
+                  {accolade.icon === "judge" && <Star size={48} />}
                 </div>
-                <h4 className="text-xl font-semibold text-white mb-2 font-oswald">{accolade.title}</h4>
-                <p className="text-white/60 leading-relaxed">{accolade.description}</p>
-              </motion.div>
+                <h4 className="text-3xl font-semibold text-white mb-2 font-oswald">{accolade.title}</h4>
+                <p className="text-white/60 leading-relaxed text-lg">{accolade.description}</p>
+              </div>
             ))}
-          </div>
+          />
         </motion.div>
 
       </div>

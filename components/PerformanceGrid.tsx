@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef } from 'react';
 import { cn } from '../lib/utils';
+import RevealText from './RevealText';
+import { motion } from 'framer-motion';
 
 export type CardContent = {
   id: string | number;
@@ -141,26 +143,32 @@ export default function PerformanceGrid() {
   return (
     <section className="bg-transparent text-white relative overflow-hidden py-16" id="shows">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <h2 className="text-3xl md:text-5xl font-bold text-center font-oswald mb-4">
-          STAGE <span className="text-red-600">EXPERIENCE</span>
-        </h2>
+        <RevealText
+          text="STAGE EXPERIENCE"
+          className="text-3xl md:text-5xl font-bold text-center font-oswald mb-4"
+        />
         <p className="text-center text-gray-400 text-sm">Swipe to explore performances</p>
       </div>
 
       <div className="flex justify-center">
-        <section
+        <motion.section
           ref={cardStackRef}
           className={cn(
             "relative w-full max-w-md md:max-w-lg h-[500px] md:h-[600px] grid place-content-center touch-none select-none"
           )}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
         >
           {performances.map(({ id, title, description, image, bgClass }) => (
-            <article
+            <motion.article
               key={id}
               className={cn(
                 "card absolute inset-8 md:inset-12 rounded-2xl border border-white/20 shadow-2xl cursor-grab overflow-hidden transition-transform ease-in-out",
                 bgClass
               )}
+              whileHover={{ scale: 1.05, zIndex: 101 }}
             >
               <div className="relative w-full h-full">
                 <img
@@ -169,7 +177,7 @@ export default function PerformanceGrid() {
                   className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-                
+
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
                   <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 font-oswald">
                     {title}
@@ -179,9 +187,9 @@ export default function PerformanceGrid() {
                   </p>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </section>
+        </motion.section>
       </div>
     </section>
   );

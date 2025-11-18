@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Play, Pause, Youtube, Mic } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import StaggeredReveal from './StaggeredReveal';
+import MusicPlayerCard from './MusicPlayerCard';
 
 const tracks = [
   {
@@ -204,7 +205,7 @@ export default function MusicSection() {
         </motion.div>
 
         {/* Other Tracks Section */}
-        <div>
+        <div className="mb-24">
           <h3 className="text-4xl font-bold text-center mb-12 font-oswald">DISCOGRAPHY</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {otherTracks.map((track, index) => (
@@ -233,6 +234,14 @@ export default function MusicSection() {
                 </button>
               </motion.div>
             ))}
+          </div>
+        </div>
+
+        {/* Discovery Section */}
+        <div>
+          <h3 className="text-4xl font-bold text-center mb-12 font-oswald">DISCOVERY</h3>
+          <div className="flex justify-center">
+            <MusicPlayerCard />
           </div>
         </div>
 

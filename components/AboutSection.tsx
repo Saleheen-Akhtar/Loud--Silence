@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import { useRef } from 'react';
 import StaggeredReveal from './StaggeredReveal';
 import { Trophy, Mic, Award, GitBranch, Users, Star } from 'lucide-react';
@@ -56,7 +56,7 @@ export default function AboutSection() {
   const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
 
   // Variants for animation
-  const slideUpVariants = {
+  const slideUpVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
   };

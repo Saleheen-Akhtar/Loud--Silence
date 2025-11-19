@@ -98,7 +98,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/95 backdrop-blur-lg z-30 flex flex-col items-center justify-center"
+            className="fixed inset-0 bg-black/95 backdrop-blur-lg z-50 flex flex-col items-center justify-center"
             variants={menuVariants}
             initial="hidden"
             animate="visible"
@@ -112,13 +112,14 @@ export default function Navbar() {
                   className={`text-2xl hover:text-red-600 transition-all duration-300 tracking-widest uppercase font-light ${
                     pathname === item.href ? 'text-red-600' : 'text-white'
                   }`}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
               ))}
             </div>
             <div className="mt-12">
-              <Link href="/music">
+              <Link href="/music" onClick={() => setIsMenuOpen(false)}>
                 <motion.button
                   className="border border-red-600 text-red-600 px-8 py-3 text-lg tracking-widest uppercase font-light hover:bg-red-600 hover:text-white transition-all duration-500"
                   whileHover={{ scale: 1.05 }}

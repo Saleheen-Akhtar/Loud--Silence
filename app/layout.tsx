@@ -6,6 +6,13 @@ export const metadata = {
   description: 'Official portfolio of Loud Silence - Hip-hop artist, multilingual freestyler, and trap-metal visionary.',
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+};
+
 export default function RootLayout({
   children,
 }: {

@@ -1,44 +1,29 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import '../styles/ArtistShowcase.css';
 
 export default function ArtistShowcase() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start']
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [0.8, 1]);
-
   return (
-    <section ref={containerRef} className="relative h-screen bg-black overflow-hidden">
+    <section className="relative h-screen bg-black overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="w-full h-full bg-grid-pattern"></div>
       </div>
 
-      {/* Real Loud Silence Image with Parallax */}
-      <motion.div
-        className="absolute inset-0 flex items-center justify-center"
-        style={{ y, opacity, scale }}
-      >
+      {/* Real Loud Silence Image */}
+      <div className="absolute inset-0 flex items-center justify-center">
         <div className="relative w-full h-full max-w-4xl mx-auto glitch-wrapper">
           <Image
             src="/silence.webp"
             alt="Loud Silence - Shubhankar Das"
-            layout="fill"
-            objectFit="contain"
+            fill
+            style={{ objectFit: 'contain' }}
             className="glitch-image"
           />
         </div>
-      </motion.div>
+      </div>
 
       {/* Overlay Text */}
       <div className="relative z-10 h-full flex items-end pb-20">

@@ -1,23 +1,39 @@
 'use client';
 
-import { ReactNode, useEffect } from 'react';
-import Lenis from '@studio-freight/lenis';
+import { ReactNode, useEffect, createContext, useContext, useState } from 'react';
+import Lenis from 'lenis';
+
+const LenisContext = createContext<Lenis | null>(null);
+
+export const useLenis = () => useContext(LenisContext);
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
 }
 
 export default function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const [lenis, setLenis] = useState<Lenis | null>(null);
+
   useEffect(() => {
-    const lenis = new Lenis();
+    const newLenis = new Lenis();
+    setLenis(newLenis);
 
     function raf(time: number) {
-      lenis.raf(time);
+      newLenis.raf(time);
       requestAnimationFrame(raf);
     }
 
     requestAnimationFrame(raf);
+
+    return () => {
+      newLenis.destroy();
+      setLenis(null);
+    };
   }, []);
 
-  return <>{children}</>;
+  return (
+    <LenisContext.Provider value={lenis}>
+      {children}
+    </LenisContext.Provider>
+  );
 }

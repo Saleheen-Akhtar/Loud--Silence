@@ -194,7 +194,7 @@ export default function MusicSection() {
           <h3 className="text-4xl font-bold text-center mb-12 font-oswald">VISUALS</h3>
           <div className="aspect-w-16 aspect-h-9 rounded-2xl overflow-hidden shadow-2xl">
             <iframe
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+              src="https://www.youtube.com/embed/Pjr_jxTHQ30"
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

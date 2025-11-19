@@ -221,7 +221,19 @@ npm run start        # Start production server
 
 # Code Quality
 npm run lint         # Run ESLint
+npm run test         # Run Jest tests
 ```
+
+## Testing
+- **Framework**: Jest with ts-jest
+- **Environment**: Node.js for API route testing
+- **Configuration**: `jest.config.js`, `jest.setup.js`
+- **Tests**:
+  - `app/api/contact/route.test.ts`: Tests the contact form API endpoint.
+- **Bug Fix**:
+  - **File**: `app/api/contact/route.ts`
+  - **Bug**: The `catch` block in the contact form API would return a `200 OK` status even when an error occurred, preventing the user from knowing their message failed to send.
+  - **Fix**: Modified the `catch` block to return a `500 Internal Server Error` with a JSON response indicating the failure, allowing the frontend to display an appropriate error message.
 
 ## Browser Support
 - Modern browsers with ES6+ support

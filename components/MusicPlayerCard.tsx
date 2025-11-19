@@ -55,7 +55,7 @@ const MusicPlayerCard = () => {
   );
 }
 
-const StyledWrapper = styled.div\`
+const StyledWrapper = styled.div`
   /* Spotify music card made by: csozi | Website: www.csozi.hu*/
 
   .card {
@@ -256,6 +256,6 @@ const StyledWrapper = styled.div\`
       transform: scaleY(0.1);
     }
   }
-\`;
+`;
 
 export default MusicPlayerCard;

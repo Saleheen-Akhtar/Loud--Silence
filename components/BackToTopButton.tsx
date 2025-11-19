@@ -2,25 +2,33 @@
 
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { useLenis } from './SmoothScrollProvider';
 
 export default function BackToTopButton() {
+    const lenis = useLenis();
     const [showBackToTop, setShowBackToTop] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setShowBackToTop(window.scrollY > 500);
+        if (!lenis) return;
+
+        const handleScroll = (e: { scroll: number }) => {
+            setShowBackToTop(e.scroll > 500);
         };
 
-        window.addEventListener('scroll', handleScroll);
-        handleScroll();
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+        lenis.on('scroll', handleScroll);
+
+        return () => {
+            lenis.off('scroll', handleScroll);
+        };
+    }, [lenis]);
 
     const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        if (lenis) {
+            lenis.scrollTo(0, {
+                duration: 1.5,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            });
+        }
     };
 
     return (

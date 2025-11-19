@@ -43,6 +43,7 @@ export default function ContactForm() {
                 setSubmitSuccess(false);
             }
         } catch (error) {
+            console.error('Contact form submission error:', error);
             setSubmitMessage('Network error. Please try again.');
             setSubmitSuccess(false);
         } finally {

@@ -2,7 +2,6 @@
 
 import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import { useRef } from 'react';
-import StaggeredReveal from './StaggeredReveal';
 import { Trophy, Mic, Award, GitBranch, Users, Star } from 'lucide-react';
 import FullScreenScroll from './FullScreenScroll';
 

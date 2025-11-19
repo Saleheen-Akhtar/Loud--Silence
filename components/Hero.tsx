@@ -1,20 +1,18 @@
+
 'use client';
 
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import StyledButton from './StyledButton';
+import Image from 'next/image';
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isClient, setIsClient] = useState(false);
 
-  // Set isClient to true only on the client side
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-  
+  const isClient = typeof window !== 'undefined';
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start']
@@ -25,7 +23,7 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.8], [1, 0.8, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
   const blur = useTransform(scrollYProgress, [0, 1], ['0px', '4px']);
-  
+
   // Smooth spring animations
   const smoothY = useSpring(y, { stiffness: 100, damping: 30 });
   const smoothScale = useSpring(scale, { stiffness: 100, damping: 30 });
@@ -34,7 +32,7 @@ export default function Hero() {
   useEffect(() => {
     // Only run on client to avoid SSR issues
     if (typeof window === 'undefined') return;
-    
+
     const handleMouseMove = (e: MouseEvent) => {
       const rect = containerRef.current?.getBoundingClientRect();
       if (rect) {
@@ -52,27 +50,29 @@ export default function Hero() {
   return (
     <section ref={containerRef} className="relative h-screen overflow-hidden bg-black">
       {/* Enhanced Background with Multi-layer Parallax */}
-      <motion.div 
+      <motion.div
         className="absolute inset-0"
         style={{ y: smoothY, scale: smoothScale, filter: blur }}
       >
         <div className="relative w-full h-full">
-          <img
+          <Image
             src="/silence.webp"
             alt="Loud Silence - Shubhankar Das"
-            className="w-full h-full object-cover grayscale contrast-125 brightness-75"
+            layout="fill"
+            objectFit="cover"
+            className="grayscale contrast-125 brightness-75"
           />
-          
+
           {/* Enhanced Glow Effects */}
-          <motion.div 
+          <motion.div
             className="absolute inset-0 bg-gradient-to-br from-red-600/30 via-transparent to-purple-900/20"
-            animate={{ 
+            animate={{
               opacity: [0.3, 0.6, 0.3],
               scale: [1, 1.1, 1]
             }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           />
-          
+
           {/* Animated particles effect - Fixed for SSR */}
           <div className="absolute inset-0">
             {[...Array(20)].map((_, i) => {
@@ -81,7 +81,7 @@ export default function Hero() {
               const top = (i * 53 + 7) % 100;   // Deterministic position
               const duration = 3 + (i % 3);     // Deterministic duration
               const delay = (i % 4);             // Deterministic delay
-              
+
               return (
                 <motion.div
                   key={i}
@@ -106,10 +106,10 @@ export default function Hero() {
           </div>
         </div>
       </motion.div>
-      
+
       {/* Enhanced Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/90" />
-      
+
       {/* Floating Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
@@ -133,7 +133,7 @@ export default function Hero() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
           </svg>
         </motion.div>
-        
+
         <motion.div
           key={2}
           className="absolute text-white/10"
@@ -156,29 +156,29 @@ export default function Hero() {
           </svg>
         </motion.div>
       </div>
-      
+
       {/* Enhanced Content */}
-      <motion.div 
+      <motion.div
         className="relative z-10 h-full flex items-center justify-center text-center"
         style={{ opacity }}
       >
         <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           {/* Main Title with Enhanced Animation */}
-          <motion.h1 
-              className="text-8xl md:text-9xl lg:text-[10rem] font-bold mb-6 font-oswald leading-none"
+          <motion.h1
+              className="text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] font-bold mb-6 font-oswald leading-none"
               initial={{ opacity: 0, y: 100, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ 
-                duration: 2, 
+              transition={{
+                duration: 2,
                 ease: [0.25, 0.46, 0.45, 0.94],
-                delay: 0.2 
+                delay: 0.2
               }}
               style={{
                 transform: isClient ? `translateX(${mousePosition.x * 20}px) translateY(${mousePosition.y * 20}px)` : 'none'
               }}
             >
             <span className="text-white tracking-tighter block">LOUD</span>
-            <motion.span 
+            <motion.span
               className="text-red-600 tracking-tighter block"
               initial={{ opacity: 0, x: -100, rotate: -5 }}
               animate={{ opacity: 1, x: 0, rotate: 0 }}
@@ -187,7 +187,7 @@ export default function Hero() {
               SILENCE
             </motion.span>
           </motion.h1>
-          
+
           {/* Enhanced Tagline */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -195,9 +195,9 @@ export default function Hero() {
             transition={{ duration: 1.5, delay: 1.5 }}
             className="mt-8"
           >
-            <motion.p 
+            <motion.p
               className="text-3xl md:text-4xl text-gray-200 mb-6 font-light tracking-wide italic"
-              animate={{ 
+              animate={{
                 textShadow: [
                   "0 0 20px rgba(220, 38, 38, 0)",
                   "0 0 40px rgba(220, 38, 38, 0.5)",
@@ -208,15 +208,15 @@ export default function Hero() {
             >
               &quot;Life is a free style&quot;
             </motion.p>
-            
+
             {/* Enhanced Divider */}
-            <motion.div 
+            <motion.div
               className="w-40 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto mb-6"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 1, delay: 2 }}
             />
-            
+
             {/* Location with Icon */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -232,7 +232,7 @@ export default function Hero() {
               </p>
             </motion.div>
           </motion.div>
-          
+
           {/* Enhanced CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -243,9 +243,9 @@ export default function Hero() {
             <a href="#music">
               <StyledButton>Listen Now</StyledButton>
             </a>
-            
+
             <a href="#contact">
-              <motion.button 
+              <motion.button
                 className="border-2 border-white text-white hover:bg-white hover:text-black px-8 py-4 text-lg tracking-widest uppercase font-medium transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}

@@ -1,13 +1,10 @@
 'use client';
 
-'use client';
-
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import ArtistShowcase from '../components/ArtistShowcase';
 import BackToTopButton from '../components/BackToTopButton';
-import NarrativeStats from '../components/NarrativeStats';
 
 export default function Home() {
   return (
@@ -21,8 +18,6 @@ export default function Home() {
       <div className="relative z-20 -mt-[100vh] h-screen">
         <ArtistShowcase />
       </div>
-
-      <NarrativeStats />
 
       <BackToTopButton />
 

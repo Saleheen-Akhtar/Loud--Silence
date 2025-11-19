@@ -36,7 +36,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <h3 className="text-4xl md:text-6xl font-light tracking-tight mb-6">
+            <h3 className="text-3xl md:text-5xl font-light tracking-tight mb-6">
               <span className="text-white">CREATING</span>{' '}
               <span className="text-red-600">IMPACT</span>
             </h3>

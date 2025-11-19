@@ -1,10 +1,11 @@
+
 'use client';
 
 import { motion } from 'framer-motion';
-import { Play, Pause, Youtube, Mic } from 'lucide-react';
+import { Play, Pause, Mic } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
-import StaggeredReveal from './StaggeredReveal';
 import MusicPlayerCard from './MusicPlayerCard';
+import Image from 'next/image';
 
 const tracks = [
   {
@@ -65,8 +66,6 @@ const tracks = [
 
 export default function MusicSection() {
   const [playingTrack, setPlayingTrack] = useState<number | null>(null);
-  const [isLoading, setIsLoading] = useState<number | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const handlePlayPause = async (trackId: number) => {
@@ -76,8 +75,6 @@ export default function MusicSection() {
     if (playingTrack === trackId && audioRef.current) {
       audioRef.current.pause();
       setPlayingTrack(null);
-      setIsLoading(null);
-      setError(null);
       return;
     }
 
@@ -87,21 +84,15 @@ export default function MusicSection() {
     }
 
     try {
-      setIsLoading(trackId);
       setPlayingTrack(trackId);
-      setError(null);
 
       setTimeout(() => {
-        setIsLoading(null);
-        setError(`Streaming available on Spotify. This is a demo.`);
         setPlayingTrack(null);
       }, 1000);
 
     } catch (error) {
       console.error('Error setting up audio:', error);
-      setError('Audio setup failed. This is a demo with sample tracks.');
       setPlayingTrack(null);
-      setIsLoading(null);
       audioRef.current = null;
     }
   };
@@ -152,16 +143,18 @@ export default function MusicSection() {
               whileHover={{ rotateY: 15, rotateX: -15, scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <img
+              <Image
                 src="/Loud_silence.jpg"
                 alt={featuredTrack.title}
-                className="w-full h-full object-cover rounded-2xl shadow-2xl"
+                layout="fill"
+                objectFit="cover"
+                className="rounded-2xl shadow-2xl"
               />
             </motion.div>
             <div className="text-left">
               <p className="text-red-500 uppercase tracking-widest mb-2">{featuredTrack.record}</p>
               <h2 className="text-4xl md:text-6xl font-bold mb-4 font-oswald">{featuredTrack.title}</h2>
-              <p className="text-white/70 text-lg mb-6">From the album "{featuredTrack.album}" ({featuredTrack.year})</p>
+              <p className="text-white/70 text-lg mb-6">From the album &quot;{featuredTrack.album}&quot; ({featuredTrack.year})</p>
               <div className="flex items-center space-x-4">
                 <button
                   onClick={() => handlePlayPause(featuredTrack.id)}

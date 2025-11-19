@@ -1,9 +1,11 @@
+
 'use client';
 
 import React, { useEffect, useRef } from 'react';
 import { cn } from '../lib/utils';
 import RevealText from './RevealText';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 export type CardContent = {
   id: string | number;
@@ -86,7 +88,9 @@ export default function PerformanceGrid() {
       isSwiping = true;
       startX = currentX = clientX;
       const card = getActiveCard();
-      card && (card.style.transition = 'none');
+      if (card) {
+        card.style.transition = 'none';
+      }
     };
 
     const handleMove = (clientX: number) => {
@@ -171,9 +175,11 @@ export default function PerformanceGrid() {
               whileHover={{ scale: 1.05, zIndex: 101 }}
             >
               <div className="relative w-full h-full">
-                <img
+                <Image
                   src={image || "/Loud_silence.jpg"}
                   alt={title}
+                  layout="fill"
+                  objectFit="cover"
                   className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />

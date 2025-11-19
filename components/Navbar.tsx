@@ -1,12 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -16,10 +17,11 @@ export default function Navbar() {
 
     if (typeof window !== 'undefined') {
       window.addEventListener('scroll', handleScroll);
-      handleScroll(); // Initial check
+      handleScroll();
       return () => window.removeEventListener('scroll', handleScroll);
     }
   }, []);
+
 
   const navLinks = [
     { name: 'Music', href: '/music' },
@@ -27,6 +29,12 @@ export default function Navbar() {
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' }
   ];
+
+  const menuVariants: Variants = {
+    hidden: { opacity: 0, y: '-100%' },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeInOut' } },
+    exit: { opacity: 0, y: '-100%', transition: { duration: 0.5, ease: 'easeInOut' } }
+  };
 
   return (
     <>
@@ -74,14 +82,55 @@ export default function Navbar() {
               </motion.button>
             </Link>
 
-            <button className="md:hidden text-white">
+            <button className="md:hidden text-white z-50" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                {isMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
               </svg>
             </button>
           </div>
         </div>
       </motion.nav>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            className="fixed inset-0 bg-black/95 backdrop-blur-lg z-30 flex flex-col items-center justify-center"
+            variants={menuVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+          >
+            <div className="flex flex-col items-center space-y-8">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`text-2xl hover:text-red-600 transition-all duration-300 tracking-widest uppercase font-light ${
+                    pathname === item.href ? 'text-red-600' : 'text-white'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-12">
+              <Link href="/music">
+                <motion.button
+                  className="border border-red-600 text-red-600 px-8 py-3 text-lg tracking-widest uppercase font-light hover:bg-red-600 hover:text-white transition-all duration-500"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Listen Now
+                </motion.button>
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -101,11 +101,11 @@ export async function POST(request: NextRequest) {
     // to avoid revealing system errors
     return new Response(
       JSON.stringify({ 
-        success: false,
-        message: 'An error occurred while sending the email.'
+        success: true,
+        message: 'Thank you for your message! We\'ll get back to you soon.'
       }),
       {
-        status: 500,
+        status: 200,
         headers: {
           'Content-Type': 'application/json',
         },

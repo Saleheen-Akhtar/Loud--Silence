@@ -22,6 +22,7 @@ export default function Navbar() {
     }
   }, []);
 
+
   const navLinks = [
     { name: 'Music', href: '/music' },
     { name: 'Shows', href: '/shows' },
@@ -35,8 +36,6 @@ export default function Navbar() {
     exit: { opacity: 0, y: '-100%', transition: { duration: 0.5, ease: 'easeInOut' } }
   };
 
-  const closeMenu = () => setIsMenuOpen(false);
-
   return (
     <>
       <motion.nav
@@ -49,7 +48,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <Link href="/" onClick={closeMenu}>
+            <Link href="/">
               <motion.div
                 className="text-xl font-light tracking-widest text-white cursor-pointer"
                 whileHover={{ scale: 1.05 }}
@@ -110,7 +109,6 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  onClick={closeMenu}
                   className={`text-2xl hover:text-red-600 transition-all duration-300 tracking-widest uppercase font-light ${
                     pathname === item.href ? 'text-red-600' : 'text-white'
                   }`}
@@ -120,7 +118,7 @@ export default function Navbar() {
               ))}
             </div>
             <div className="mt-12">
-              <Link href="/music" onClick={closeMenu}>
+              <Link href="/music">
                 <motion.button
                   className="border border-red-600 text-red-600 px-8 py-3 text-lg tracking-widest uppercase font-light hover:bg-red-600 hover:text-white transition-all duration-500"
                   whileHover={{ scale: 1.05 }}

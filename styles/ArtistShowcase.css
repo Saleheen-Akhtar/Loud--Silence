@@ -1,0 +1,134 @@
+.glitch-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.glitch-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.glitch-wrapper:hover .glitch-image {
+  transform: scale(1.02);
+}
+
+.glitch-wrapper::before,
+.glitch-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+.glitch-wrapper:hover::before,
+.glitch-wrapper:hover::after {
+  opacity: 0.6;
+}
+
+.glitch-wrapper::before {
+  animation: glitch-before 1.5s infinite linear alternate-reverse;
+  background-color: rgba(255, 0, 193, 0.8);
+}
+
+.glitch-wrapper::after {
+  animation: glitch-after 1.5s infinite linear alternate-reverse;
+  background-color: rgba(0, 255, 249, 0.8);
+}
+
+@keyframes glitch-before {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px, 2px); }
+  50% { transform: translate(-2px, -2px); }
+  75% { transform: translate(2px, -2px); }
+  100% { transform: translate(-2px, 2px); }
+}
+
+@keyframes glitch-after {
+  0% { transform: translate(0); }
+  25% { transform: translate(-2px, -2px); }
+  50% { transform: translate(2px, 2px); }
+  75% { transform: translate(-2px, 2px); }
+  100% { transform: translate(2px, -2px); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glitch-text:hover::before,
+.glitch-text:hover::after {
+  opacity: 1;
+}
+
+.glitch-text::before {
+  left: 1px;
+  text-shadow: -1px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -1px;
+  text-shadow: -1px 0 #00fff9, 1px 1px #ff00c1;
+  clip: rect(85px, 450px, 90px, 0);
+  animation: glitch-anim2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(42px, 450px, 44px, 0); }
+  10% { clip: rect(12px, 450px, 62px, 0); }
+  20% { clip: rect(42px, 450px, 78px, 0); }
+  30% { clip: rect(88px, 450px, 52px, 0); }
+  40% { clip: rect(38px, 450px, 12px, 0); }
+  50% { clip: rect(62px, 450px, 42px, 0); }
+  60% { clip: rect(78px, 450px, 52px, 0); }
+  70% { clip: rect(12px, 450px, 42px, 0); }
+  80% { clip: rect(42px, 450px, 62px, 0); }
+  90% { clip: rect(88px, 450px, 12px, 0); }
+  100% { clip: rect(52px, 450px, 78px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(62px, 450px, 12px, 0); }
+  10% { clip: rect(42px, 450px, 78px, 0); }
+  20% { clip: rect(88px, 450px, 52px, 0); }
+  30% { clip: rect(12px, 450px, 42px, 0); }
+  40% { clip: rect(62px, 450px, 88px, 0); }
+  50% { clip: rect(42px, 450px, 12px, 0); }
+  60% { clip: rect(78px, 450px, 52px, 0); }
+  70% { clip: rect(12px, 450px, 62px, 0); }
+  80% { clip: rect(42px, 450px, 78px, 0); }
+  90% { clip: rect(88px, 450px, 12px, 0); }
+  100% { clip: rect(52px, 450px, 78px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-wrapper::before,
+  .glitch-wrapper::after,
+  .glitch-text,
+  .glitch-text::before,
+  .glitch-text::after {
+    animation: none;
+    opacity: 0;
+  }
+}

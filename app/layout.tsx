@@ -1,5 +1,5 @@
 import '../styles/globals.css';
-import ClientLayout from '../components/ClientLayout';
+import SmoothScrollProvider from '../components/SmoothScrollProvider';
 
 export const metadata = {
   title: 'LOUD SILENCE - Life is a free style',
@@ -14,9 +14,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-inter">
-        <ClientLayout>
+        <SmoothScrollProvider>
           {children}
-        </ClientLayout>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

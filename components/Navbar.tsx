@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -30,7 +30,7 @@ export default function Navbar() {
     { name: 'Contact', href: '/contact' }
   ];
 
-  const menuVariants = {
+  const menuVariants: Variants = {
     hidden: { opacity: 0, y: '-100%' },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeInOut' } },
     exit: { opacity: 0, y: '-100%', transition: { duration: 0.5, ease: 'easeInOut' } }

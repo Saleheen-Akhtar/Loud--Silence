@@ -25,6 +25,7 @@ module.exports = {
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
+        'spin-slow': 'spin 12s linear infinite',
       },
       keyframes: {
         float: {

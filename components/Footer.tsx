@@ -67,13 +67,10 @@ export default function Footer() {
         >
           {/* Brand Column */}
           <div>
-            <div className="text-2xl font-bold font-oswald mb-3">
+            <div className="text-2xl font-bold font-oswald mb-6">
               <span className="text-white">LOUD</span>
               <span className="text-red-600">SILENCE</span>
             </div>
-            <p className="text-gray-400 text-sm mb-4">
-              &quot;Life is a freestyle.&quot;
-            </p>
             <div className="flex items-center gap-2 text-gray-400 text-sm mb-2">
               <Clock className="w-4 h-4" />
               <span className="font-mono">{time}</span>
@@ -201,7 +198,7 @@ export default function Footer() {
           className="text-center"
         >
           <p className="text-gray-500 text-xs">
-            © {new Date().getFullYear()} Loud Silence. All rights reserved. Designed & Developed with ❤️ in Bangalore.
+            © {new Date().getFullYear()} Loud Silence. All rights reserved.
           </p>
         </motion.div>
       </div>

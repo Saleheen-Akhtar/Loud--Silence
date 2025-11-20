@@ -9,9 +9,9 @@ import RevealText from '../../components/RevealText';
 
 export default function ContactPage() {
     return (
-        <div className="min-h-screen bg-black text-white overflow-hidden">
+        <div className="min-h-screen bg-black text-white overflow-hidden flex flex-col">
             <Navbar />
-            <main className="pt-20">
+            <main className="flex-grow pt-20">
                 <section id="contact" className="relative z-30 py-20 bg-black">
                     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                         <motion.div

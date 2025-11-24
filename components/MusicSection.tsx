@@ -1,8 +1,7 @@
-
 'use client';
 
 import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
 import { useState } from 'react';
 import Image from 'next/image';
 
@@ -46,186 +45,158 @@ const tracks = [
 ];
 
 export default function MusicSection() {
-  const [expandedTrack, setExpandedTrack] = useState<number | null>(1); // Featured track expanded by default
-
+  const [hoveredTrack, setHoveredTrack] = useState<number | null>(null);
   const featuredTrack = tracks.find(t => t.featured);
   const otherTracks = tracks.filter(t => !t.featured);
 
   return (
-    <section className="relative py-32 bg-black overflow-hidden" id="music">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4 font-oswald uppercase">
-            THE <span className="text-red-600">SOUND</span>
-          </h1>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto tracking-wide">
-            Experience the latest releases from Loud Silence. Stream now on all platforms.
-          </p>
-        </motion.div>
+    <section className="py-24 bg-black text-white" id="music">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
 
-        {/* Featured Track Section */}
-        {featuredTrack && (
-          <motion.div
-            className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-32"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <motion.div
-              className="relative w-full aspect-square"
-              style={{ transformStyle: "preserve-3d" }}
-              whileHover={{ rotateY: 5, rotateX: -5, scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        {/* Header */}
+        <div className="mb-20 border-b border-neutral-800 pb-12">
+            <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="font-oswald text-6xl md:text-8xl font-bold uppercase tracking-tighter mb-4"
             >
-              <Image
-                src="/Loud_silence.jpg"
-                alt={featuredTrack.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                style={{ objectFit: 'cover' }}
-                className="rounded-2xl shadow-2xl"
-                priority
-              />
-            </motion.div>
-            <div className="text-left space-y-6">
-              <div>
-                <p className="text-red-500 uppercase tracking-widest text-sm font-semibold mb-3">
-                  {featuredTrack.record}
-                </p>
-                <h2 className="text-5xl md:text-6xl font-bold mb-4 font-oswald">
-                  {featuredTrack.title}
-                </h2>
-                <p className="text-white/60 text-lg mb-2">
-                  {featuredTrack.album} • {featuredTrack.year}
-                </p>
-                <p className="text-white/70 text-base leading-relaxed">
-                  {featuredTrack.description}
-                </p>
-              </div>
-              
-              {/* Spotify Player */}
-              <div className="w-full">
-                <iframe
-                  style={{ borderRadius: '12px' }}
-                  src={featuredTrack.spotifyEmbedUrl}
-                  width="100%"
-                  height="352"
-                  frameBorder="0"
-                  allowFullScreen
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                  title={`${featuredTrack.title} Spotify Player`}
-                ></iframe>
-              </div>
+                The <span className="text-red-600">Sound</span>
+            </motion.h1>
+            <p className="text-xl text-neutral-400 max-w-2xl">
+                Raw emotion, heavy bars, and the silence between the noise.
+            </p>
+        </div>
 
-              <a
-                href={featuredTrack.spotifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-white/70 hover:text-red-500 transition-all duration-300 group"
-              >
-                <span>Open in Spotify</span>
-                <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
-              </a>
+        {/* Featured Track - Ribbit Style (Large, Architectural) */}
+        {featuredTrack && (
+            <div className="mb-24">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+                    <div className="lg:col-span-7 relative group">
+                        <div className="relative aspect-square md:aspect-[16/9] overflow-hidden bg-neutral-900">
+                             <Image
+                                src="/Loud_silence.jpg"
+                                alt={featuredTrack.title}
+                                fill
+                                className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
+                            />
+                            {/* Overlay */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+
+                            <div className="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+                                <span className="inline-block px-3 py-1 mb-4 border border-red-600 text-red-600 text-xs font-mono uppercase tracking-widest bg-black/50 backdrop-blur-sm">
+                                    {featuredTrack.record}
+                                </span>
+                                <h2 className="font-oswald text-5xl md:text-7xl font-bold uppercase mb-2 leading-none">
+                                    {featuredTrack.title}
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="lg:col-span-5 space-y-8">
+                        <div>
+                            <p className="text-2xl text-white font-oswald uppercase mb-2">
+                                {featuredTrack.album} <span className="text-neutral-600">{'//'}</span> {featuredTrack.year}
+                            </p>
+                            <p className="text-neutral-400 text-lg leading-relaxed border-l-2 border-red-600 pl-6">
+                                {featuredTrack.description}
+                            </p>
+                        </div>
+
+                        <div className="bg-neutral-900 p-4">
+                             <iframe
+                                src={featuredTrack.spotifyEmbedUrl}
+                                width="100%"
+                                height="152"
+                                frameBorder="0"
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy"
+                                className="rounded-none"
+                            />
+                        </div>
+
+                        <a
+                            href={featuredTrack.spotifyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-4 text-lg font-oswald uppercase tracking-widest hover:text-red-600 transition-colors"
+                        >
+                            Stream on Spotify <ExternalLink size={20} />
+                        </a>
+                    </div>
+                </div>
             </div>
-          </motion.div>
         )}
 
-        {/* More Tracks Section */}
-        <motion.div
-          className="mb-32"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-4xl font-bold text-center mb-16 font-oswald">MORE TRACKS</h3>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {otherTracks.map((track, index) => (
-              <motion.div
-                key={track.id}
-                className="bg-zinc-900/50 border border-white/10 rounded-2xl p-8 hover:border-red-600/50 transition-all duration-300"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                viewport={{ once: true }}
-              >
-                <div className="mb-6">
-                  <h4 className="text-3xl font-bold text-white mb-2 font-oswald">
-                    {track.title}
-                  </h4>
-                  <p className="text-white/60">
-                    {track.album} • {track.year}
-                  </p>
-                  <p className="text-white/70 text-sm mt-3">
-                    {track.description}
-                  </p>
-                </div>
+        {/* Discography List - RibbitServices Style */}
+        <div className="mb-24">
+            <h3 className="font-mono text-sm text-neutral-500 uppercase tracking-wider mb-8">
+                Discography
+            </h3>
 
-                {/* Expandable Spotify Player */}
-                {expandedTrack === track.id ? (
-                  <div className="space-y-4">
-                    <iframe
-                      style={{ borderRadius: '12px' }}
-                      src={track.spotifyEmbedUrl}
-                      width="100%"
-                      height="352"
-                      frameBorder="0"
-                      allowFullScreen
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
-                      title={`${track.title} Spotify Player`}
-                    ></iframe>
-                    <button
-                      onClick={() => setExpandedTrack(null)}
-                      className="text-white/70 hover:text-white text-sm transition-all"
+            <div className="border-t border-neutral-800">
+                {otherTracks.map((track, index) => (
+                    <motion.div
+                        key={track.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: index * 0.1 }}
+                        onMouseEnter={() => setHoveredTrack(track.id)}
+                        onMouseLeave={() => setHoveredTrack(null)}
+                        className="group border-b border-neutral-800 py-8 flex flex-col md:flex-row items-center gap-8 hover:bg-neutral-900/30 transition-colors px-4"
                     >
-                      Hide Player
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => setExpandedTrack(track.id)}
-                    className="inline-flex items-center gap-2 bg-red-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition-all duration-300"
-                  >
-                    <span>Play Now</span>
-                    <ExternalLink size={16} />
-                  </button>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+                        <div className="w-full md:w-1/12 font-mono text-neutral-600 text-sm">
+                            {track.year}
+                        </div>
 
-        {/* Visuals Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <h3 className="text-4xl font-bold text-center mb-12 font-oswald">VISUALS</h3>
-          <div className="max-w-5xl mx-auto">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl" style={{ paddingBottom: '56.25%' }}>
-              <iframe
-                src="https://www.youtube.com/embed/Pjr_jxTHQ30"
-                title="Loud Silence - Official Music Video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="absolute top-0 left-0 w-full h-full"
-              ></iframe>
+                        <div className="w-full md:w-4/12">
+                             <h4 className="font-oswald text-3xl font-bold uppercase group-hover:text-red-600 transition-colors">
+                                {track.title}
+                             </h4>
+                             <p className="text-neutral-500 text-sm">{track.album}</p>
+                        </div>
+
+                        <div className="w-full md:w-5/12 text-neutral-400 text-sm md:text-base">
+                            {track.description}
+                        </div>
+
+                        <div className="w-full md:w-2/12 flex justify-end gap-4">
+                             <a
+                                href={track.spotifyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`p-3 border border-neutral-700 rounded-full hover:bg-white hover:text-black hover:border-white transition-all ${hoveredTrack === track.id ? 'opacity-100' : 'opacity-50'}`}
+                             >
+                                <Play size={20} fill="currentColor" />
+                             </a>
+                        </div>
+                    </motion.div>
+                ))}
             </div>
-          </div>
-        </motion.div>
+        </div>
+
+         {/* Visuals - Architectural Video Embed */}
+         <div>
+            <div className="flex justify-between items-end mb-8">
+                <h3 className="font-oswald text-4xl font-bold uppercase">Visuals</h3>
+                <span className="hidden md:block font-mono text-red-600 text-xs tracking-widest uppercase">
+                    Latest Release
+                </span>
+            </div>
+
+            <div className="relative w-full aspect-video bg-neutral-900">
+                 <iframe
+                    src="https://www.youtube.com/embed/Pjr_jxTHQ30"
+                    title="Loud Silence - Official Music Video"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute top-0 left-0 w-full h-full grayscale hover:grayscale-0 transition-all duration-700"
+                ></iframe>
+            </div>
+         </div>
 
       </div>
     </section>

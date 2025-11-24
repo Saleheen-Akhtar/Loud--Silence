@@ -1,201 +1,155 @@
-
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import { cn } from '../lib/utils';
-import RevealText from './RevealText';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+import { MapPin, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
 
-export type CardContent = {
+type Performance = {
   id: string | number;
   title: string;
-  description: string;
-  image: string;
-  bgClass?: string;
+  location: string;
+  date: string; // Added date field for context
+  attendees: string;
+  type: "Headline" | "Support" | "Festival";
 };
 
-// Performance data
-const performances: CardContent[] = [
+// Converted from original data
+const performances: Performance[] = [
   {
     id: 1,
-    title: "Red Bull Spotlight 2020",
-    description: "5-language freestyle finale - Runner Up • Bangalore • 10,000+ attendees",
-    image: "/Loud_silence.jpg",
-    bgClass: "bg-gradient-to-br from-red-600 to-black",
+    title: "Red Bull Spotlight Finale",
+    location: "Bangalore, IN",
+    date: "2020",
+    attendees: "10,000+",
+    type: "Headline"
   },
   {
     id: 2,
-    title: "Opening for Divine",
-    description: "UB City, Bangalore 2021 - Gully Gang • 5,000+ attendees",
-    image: "/Loud_silence.jpg",
-    bgClass: "bg-gradient-to-br from-purple-600 to-black",
+    title: "Opening for Divine (Gully Gang)",
+    location: "UB City, Bangalore",
+    date: "2021",
+    attendees: "5,000+",
+    type: "Support"
   },
   {
     id: 3,
     title: "NH7 Weekender",
-    description: "Main Stage Performance - Pune Edition • 15,000+ attendees",
-    image: "/Loud_silence.jpg",
-    bgClass: "bg-gradient-to-br from-red-700 to-black",
+    location: "Pune, IN",
+    date: "2022",
+    attendees: "15,000+",
+    type: "Festival"
   },
   {
     id: 4,
     title: "Mumbai Hip-Hop Festival",
-    description: "Headline Act - Battle Royale • Mumbai • 12,000+ attendees",
-    image: "/Loud_silence.jpg",
-    bgClass: "bg-gradient-to-br from-orange-600 to-black",
+    location: "Mumbai, IN",
+    date: "2023",
+    attendees: "12,000+",
+    type: "Headline"
   }
 ];
 
 export default function PerformanceGrid() {
-  const cardStackRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLElement[]>([]);
-
-  useEffect(() => {
-    const cardStack = cardStackRef.current;
-    if (!cardStack) return;
-    cardsRef.current = Array.from(cardStack.querySelectorAll('.card'));
-
-    let isSwiping = false;
-    let startX = 0;
-    let currentX = 0;
-    let animationFrameId: number | null = null;
-
-    const getDuration = () => 300;
-
-    const getActiveCard = () => cardsRef.current[0];
-
-    const updatePositions = () => {
-      cardsRef.current.forEach((card, i) => {
-        const offset = i + 1;
-        card.style.zIndex = `${100 - offset}`;
-        card.style.transform = `perspective(700px) translateZ(${-12 * offset}px) translateY(${7 * offset}px) translateX(0px) rotateY(0deg)`;
-        card.style.opacity = `1`;
-      });
-    };
-
-    const applySwipeStyles = (deltaX: number) => {
-      const card = getActiveCard();
-      if (!card) return;
-      const rotate = deltaX * 0.2;
-      const opacity = 1 - Math.min(Math.abs(deltaX) / 100, 1) * 0.75;
-      card.style.transform = `perspective(700px) translateZ(-12px) translateY(7px) translateX(${deltaX}px) rotateY(${rotate}deg)`;
-      card.style.opacity = `${opacity}`;
-    };
-
-    const handleStart = (clientX: number) => {
-      if (isSwiping) return;
-      isSwiping = true;
-      startX = currentX = clientX;
-      const card = getActiveCard();
-      if (card) {
-        card.style.transition = 'none';
-      }
-    };
-
-    const handleMove = (clientX: number) => {
-      if (!isSwiping) return;
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-      animationFrameId = requestAnimationFrame(() => {
-        currentX = clientX;
-        const deltaX = currentX - startX;
-        applySwipeStyles(deltaX);
-        if (Math.abs(deltaX) > 50) handleEnd();
-      });
-    };
-
-    const handleEnd = () => {
-      if (!isSwiping) return;
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-
-      const deltaX = currentX - startX;
-      const threshold = 50;
-      const duration = getDuration();
-      const card = getActiveCard();
-
-      if (card) {
-        card.style.transition = `transform ${duration}ms ease, opacity ${duration}ms ease`;
-
-        if (Math.abs(deltaX) > threshold) {
-          const direction = Math.sign(deltaX);
-          card.style.transform = `perspective(700px) translateZ(-12px) translateY(7px) translateX(${direction * 300}px) rotateY(${direction * 20}deg)`;
-
-          setTimeout(() => {
-            card.style.transform = `perspective(700px) translateZ(-12px) translateY(7px) translateX(${direction * 300}px) rotateY(${-direction * 20}deg)`;
-          }, duration / 2);
-
-          setTimeout(() => {
-            cardsRef.current = [...cardsRef.current.slice(1), card];
-            updatePositions();
-          }, duration);
-        } else {
-          applySwipeStyles(0);
-        }
-      }
-
-      isSwiping = false;
-      startX = currentX = 0;
-    };
-
-    cardStack.addEventListener('pointerdown', (e) => handleStart(e.clientX));
-    cardStack.addEventListener('pointermove', (e) => handleMove(e.clientX));
-    cardStack.addEventListener('pointerup', handleEnd);
-
-    updatePositions();
-  }, []);
+  const [hoveredId, setHoveredId] = useState<string | number | null>(null);
 
   return (
-    <section className="bg-transparent text-white relative overflow-hidden py-16" id="shows">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <RevealText
-          text="STAGE EXPERIENCE"
-          className="text-3xl md:text-5xl font-bold text-center font-oswald mb-4"
-        />
-        <p className="text-center text-gray-400 text-sm">Swipe to explore performances</p>
-      </div>
+    <section className="py-24 bg-black text-white" id="shows">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
 
-      <div className="flex justify-center">
-        <motion.section
-          ref={cardStackRef}
-          className={cn(
-            "relative w-full max-w-md md:max-w-lg h-[500px] md:h-[600px] grid place-content-center touch-none select-none"
-          )}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-        >
-          {performances.map(({ id, title, description, image, bgClass }) => (
-            <motion.article
-              key={id}
-              className={cn(
-                "card absolute inset-8 md:inset-12 rounded-2xl border border-white/20 shadow-2xl cursor-grab overflow-hidden transition-transform ease-in-out",
-                bgClass
-              )}
-              whileHover={{ scale: 1.05, zIndex: 101 }}
-            >
-              <div className="relative w-full h-full">
-                <Image
-                  src={image || "/Loud_silence.jpg"}
-                  alt={title}
-                  layout="fill"
-                  objectFit="cover"
-                  className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+        {/* Header */}
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20 border-b border-neutral-800 pb-8">
+            <div>
+                <motion.h1
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="font-oswald text-6xl md:text-8xl font-bold uppercase tracking-tighter mb-2"
+                >
+                    Live <span className="text-red-600">Acts</span>
+                </motion.h1>
+                <p className="text-neutral-500 font-mono text-sm uppercase tracking-widest">
+                    Past & Upcoming Shows
+                </p>
+            </div>
 
-                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-10">
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 font-oswald">
-                    {title}
-                  </h3>
-                  <p className="text-white text-sm md:text-base opacity-90">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </motion.section>
+            <div className="mt-8 md:mt-0">
+                 <button className="bg-white text-black font-oswald uppercase px-8 py-3 font-bold hover:bg-red-600 hover:text-white transition-colors">
+                    Book for 2025
+                 </button>
+            </div>
+        </div>
+
+        {/* List View */}
+        <div className="flex flex-col">
+            {performances.map((show, index) => (
+                <motion.div
+                    key={show.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    onMouseEnter={() => setHoveredId(show.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    className="group relative border-b border-neutral-800 py-12 flex flex-col md:flex-row items-baseline gap-6 hover:bg-neutral-900/30 transition-colors px-4 cursor-default"
+                >
+                    {/* Date/Year */}
+                    <div className="w-full md:w-1/12">
+                        <span className="font-mono text-neutral-500 text-sm">
+                            {show.date}
+                        </span>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="w-full md:w-5/12">
+                        <h3 className="font-oswald text-3xl md:text-5xl font-bold uppercase mb-2 group-hover:text-red-600 transition-colors">
+                            {show.title}
+                        </h3>
+                        <div className="flex items-center gap-2 text-neutral-400">
+                            <MapPin size={16} />
+                            <span className="text-sm font-mono uppercase">{show.location}</span>
+                        </div>
+                    </div>
+
+                    {/* Details */}
+                    <div className="w-full md:w-4/12 flex flex-col justify-center">
+                        <div className="flex gap-4 mb-2">
+                            <span className="px-3 py-1 border border-neutral-700 rounded-full text-xs font-mono uppercase text-neutral-500">
+                                {show.type}
+                            </span>
+                        </div>
+                        <p className="text-neutral-500 text-sm">
+                            Attendance: <span className="text-white">{show.attendees}</span>
+                        </p>
+                    </div>
+
+                    {/* Action */}
+                    <div className="w-full md:w-2/12 flex justify-end">
+                        <motion.div
+                            animate={{
+                                opacity: hoveredId === show.id ? 1 : 0.2,
+                                x: hoveredId === show.id ? 0 : -10
+                            }}
+                        >
+                            <ArrowUpRight size={40} className="text-red-600" />
+                        </motion.div>
+                    </div>
+                </motion.div>
+            ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-24 p-12 border border-neutral-800 bg-neutral-900/20 text-center">
+            <h3 className="font-oswald text-3xl md:text-4xl font-bold uppercase mb-4">
+                Want Loud Silence at your city?
+            </h3>
+            <p className="text-neutral-400 mb-8 max-w-xl mx-auto">
+                We are constantly adding new dates. Reach out to the management team for booking inquiries.
+            </p>
+            <a href="/contact" className="inline-block border-b-2 border-red-600 text-xl font-oswald uppercase hover:text-red-600 transition-colors pb-1">
+                Contact Management
+            </a>
+        </div>
+
       </div>
     </section>
   );

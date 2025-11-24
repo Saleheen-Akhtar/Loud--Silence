@@ -1,7 +1,7 @@
 'use client';
 
 import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import RibbitFooter from '../../components/RibbitFooter';
 import MusicSection from '../../components/MusicSection';
 import BackToTopButton from '../../components/BackToTopButton';
 
@@ -15,7 +15,7 @@ export default function MusicPage() {
                 </section>
             </main>
             <BackToTopButton />
-            <Footer />
+            <RibbitFooter />
         </div>
     );
 }

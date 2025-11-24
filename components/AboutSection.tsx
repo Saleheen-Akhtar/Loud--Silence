@@ -1,159 +1,140 @@
 'use client';
 
-import { motion, useScroll, useTransform, Variants } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Trophy, Mic, Award, GitBranch, Users, Star } from 'lucide-react';
-import FullScreenScroll from './FullScreenScroll';
+import Image from 'next/image';
 
-const newAccolades = [
+const accolades = [
   {
-    icon: "trophy",
-    title: "Founder of Indian Rap League",
-    description: "One of the earliest online platforms connecting lyricists and emcees across the globe to battle, learn, and grow together."
+    icon: <Trophy size={32} />,
+    title: "Founder of IRL",
+    description: "Established the Indian Rap League, connecting lyricists globally to battle and grow."
   },
   {
-    icon: "microphone",
-    title: "Major Stage Presence",
-    description: "Opened for Ayushmann Khurrana, Chris Gayle, Divine, Seedhe Maut, and performed with Gully Gang."
+    icon: <Mic size={32} />,
+    title: "Stage Presence",
+    description: "Opened for Ayushmann Khurrana, Divine, Seedhe Maut, and Gully Gang."
   },
   {
-    icon: "award",
-    title: "Red Bull Spotlight Winner",
-    description: "Earned sponsorship to produce his own album and won the Oho Scene Change competition hosted by Raftaar."
+    icon: <Award size={32} />,
+    title: "Red Bull Spotlight",
+    description: "Winner of Oho Scene Change and earned sponsorship for album production."
   },
   {
-    icon: "tour",
-    title: "Royal Stag Tour",
-    description: "Toured five cities for three consecutive years, opening for Raftaar, Nikita Gandhi, Badshah, and Armaan Malik."
+    icon: <GitBranch size={32} />,
+    title: "National Tours",
+    description: "3-year consecutive tour opening for Raftaar, Badshah, and Armaan Malik."
   },
   {
-    icon: "community",
-    title: "The Umbrella Project",
-    description: "Founded a community initiative using freestyle sessions to raise relief funds during times of need."
+    icon: <Users size={32} />,
+    title: "Community First",
+    description: "Founded 'The Umbrella Project' to raise relief funds through freestyle sessions."
   },
   {
-    icon: "judge",
-    title: "Respected Adjudicator",
-    description: "Judged numerous rap battles and events, and collaborated with talented artists worldwide."
+    icon: <Star size={32} />,
+    title: "Adjudicator",
+    description: "Respected judge for numerous rap battles and international collaborations."
   }
 ];
 
-const bioParagraphs = [
-  "Born and raised in the raw, unfiltered lanes of Cottonpet, Bangalore, Shubhankar Das is a lyricist and emcee who carries the spirit of struggle, survival, and self-belief in every verse. Growing up as a bright yet misunderstood kid, he saw beyond the standards set by society — shaping his own vision of truth through words and rhythm.",
-  "Coming from a Bengali family in a city that often reminded him he didn’t belong, Shubhankar faced rejection early. The hate he and his family endured didn’t break him — it fueled him. Instead of fighting back with rage, he chose mastery: learning the very language he was shunned for until it became one of his strongest weapons.",
-  "From working restaurant shifts to hustling on the streets, every experience carved his voice — a voice that speaks for the unheard and questions the accepted. At 20, he found his escape and expression in writing, filling rhyme books with stories of pain, growth, and rebellion.",
-  "Known as Mc Zombii in his early rapping days, for over half a decade, his journey moved from street cyphers and mall performances to opening for celebrities. When the pandemic reshaped the world, it also reshaped him. The rage and rebellion that once fueled his art evolved into reflection and wisdom. Shedding his old name, he emerged as Loud Silence — a symbol of growth, maturity, and truth.",
-  "This is a story of realness, resilience, trauma, strength, and transformation. A writer carved out of dirt, now turning pain into poetry and silence into sound."
-];
-
 export default function AboutSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ['-20%', '20%']);
-
-  const slideUpVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-  };
-
   return (
-    <section ref={containerRef} className="relative py-32 bg-black overflow-hidden">
-      <motion.div
-        className="absolute inset-0 z-0 opacity-20"
-        style={{
-          backgroundImage: `url(/Loud_silence.jpg)`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          y,
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-10" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-20">
+    <section className="bg-black text-white" id="about">
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.5 }}
-          variants={slideUpVariants}
-          className="text-center mb-24"
-        >
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-4 font-oswald uppercase">
-            THE <span className="text-red-600">STORY</span>
-          </h1>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto tracking-wide">
-            From the streets of Cottonpet to the heart of Indian hip-hop.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-          <motion.div
-            className="md:col-span-1 md:sticky top-24"
-            style={{ transformStyle: "preserve-3d" }}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-            viewport={{ once: true }}
-          >
-            <motion.img
-              src="/Loud_silence.jpg"
-              alt="Loud Silence"
-              className="rounded-2xl shadow-2xl w-full"
-              whileHover={{ scale: 1.05, z: 20 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            />
-          </motion.div>
-          <div className="md:col-span-2 space-y-8">
-            {bioParagraphs.map((paragraph, index) => (
-              <motion.p
-                key={index}
-                className="text-lg md:text-xl text-white/80 leading-relaxed tracking-wide font-light"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                variants={slideUpVariants}
-              >
-                {paragraph}
-              </motion.p>
-            ))}
-          </div>
+        {/* Hero Banner - Text Only */}
+        <div className="pt-32 pb-16 px-4 md:px-8 max-w-7xl mx-auto border-b border-neutral-800">
+             <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="font-oswald text-6xl md:text-9xl font-bold uppercase tracking-tighter leading-none mb-8"
+            >
+                The <br /><span className="text-red-600">Story</span>
+            </motion.h1>
+            <div className="flex flex-col md:flex-row justify-between items-start gap-8">
+                <p className="font-mono text-neutral-500 uppercase tracking-widest text-sm max-w-xs">
+                    From the streets of Cottonpet to the heart of Indian Hip-Hop.
+                </p>
+                <p className="text-xl md:text-2xl text-neutral-300 max-w-2xl font-light leading-relaxed">
+                    A writer carved out of dirt, turning pain into poetry and silence into sound. This is the journey of Shubhankar Das.
+                </p>
+            </div>
         </div>
 
-        <motion.div
-          className="text-center mt-32"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={slideUpVariants}
-        >
-          <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-16 text-white font-oswald uppercase">
-            Milestones & <span className="text-red-600">Accolades</span>
-          </h3>
-          <FullScreenScroll
-            slides={newAccolades.map((accolade, index) => (
-              <div
-                key={index}
-                className="bg-black/50 border border-white/10 rounded-xl p-6 text-left flex flex-col items-center justify-center text-center max-w-2xl"
-              >
-                <div className="bg-red-600/10 text-red-500 p-3 rounded-full mb-4">
-                  {accolade.icon === "trophy" && <Trophy size={48} />}
-                  {accolade.icon === "microphone" && <Mic size={48} />}
-                  {accolade.icon === "award" && <Award size={48} />}
-                  {accolade.icon === "tour" && <GitBranch size={48} />}
-                  {accolade.icon === "community" && <Users size={48} />}
-                  {accolade.icon === "judge" && <Star size={48} />}
-                </div>
-                <h4 className="text-3xl font-semibold text-white mb-2 font-oswald">{accolade.title}</h4>
-                <p className="text-white/60 leading-relaxed text-lg">{accolade.description}</p>
-              </div>
-            ))}
-          />
-        </motion.div>
+        {/* Image & Bio Split */}
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
 
-      </div>
+                {/* Image Side */}
+                <div className="relative">
+                    <div className="sticky top-24">
+                        <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-900 grayscale hover:grayscale-0 transition-all duration-700">
+                            <Image
+                                src="/Loud_silence.jpg"
+                                alt="Loud Silence Portrait"
+                                fill
+                                className="object-cover"
+                            />
+                            <div className="absolute inset-0 border border-white/10" />
+                        </div>
+                        <div className="mt-4 flex justify-between items-center font-mono text-xs text-neutral-500 uppercase">
+                            <span>Est. 199X</span>
+                            <span>Bangalore, IN</span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Text Side */}
+                <div className="space-y-12 text-lg md:text-xl text-neutral-400 leading-relaxed font-light">
+                    <p>
+                        <strong className="text-white font-oswald uppercase text-2xl block mb-2">Origin</strong>
+                        Born and raised in the raw, unfiltered lanes of Cottonpet, Bangalore, Shubhankar Das carries the spirit of struggle in every verse. Growing up misunderstood, he shaped his own vision of truth through words and rhythm.
+                    </p>
+                    <p>
+                        <strong className="text-white font-oswald uppercase text-2xl block mb-2">Resistance</strong>
+                        Rejection didn&apos;t break him—it fueled him. Instead of fighting with rage, he chose mastery. He learned the language he was shunned for until it became his strongest weapon.
+                    </p>
+                    <p>
+                        <strong className="text-white font-oswald uppercase text-2xl block mb-2">Evolution</strong>
+                        From Mc Zombii to <span className="text-red-600">Loud Silence</span>. The rage and rebellion evolved into reflection and wisdom. A symbol of growth, maturity, and truth.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {/* Accolades Grid */}
+        <div className="border-t border-neutral-800 bg-neutral-950 py-24 px-4 md:px-8">
+            <div className="max-w-7xl mx-auto">
+                <div className="mb-16">
+                    <h2 className="font-oswald text-4xl md:text-6xl font-bold uppercase mb-4">
+                        Milestones & <span className="text-red-600">Accolades</span>
+                    </h2>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+                    {accolades.map((item, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1 }}
+                            className="group"
+                        >
+                            <div className="mb-6 text-red-600 opacity-80 group-hover:opacity-100 transition-opacity">
+                                {item.icon}
+                            </div>
+                            <h3 className="font-oswald text-2xl font-bold uppercase mb-3 text-white group-hover:text-red-600 transition-colors">
+                                {item.title}
+                            </h3>
+                            <p className="text-neutral-500 leading-relaxed border-l border-neutral-800 pl-4 group-hover:border-red-600 transition-colors">
+                                {item.description}
+                            </p>
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </div>
     </section>
   );
 }

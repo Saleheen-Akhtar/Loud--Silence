@@ -13,7 +13,7 @@ export default function FeaturedRelease() {
   });
 
   const x = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
+  // const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
     <section ref={containerRef} className="relative py-20 md:py-32 bg-zinc-950 overflow-hidden text-white">

@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 const services = [
@@ -32,8 +31,6 @@ const services = [
 ];
 
 export default function Services() {
-  const [hoveredService, setHoveredService] = useState<string | null>(null);
-
   return (
     <section className="py-24 bg-black text-white relative overflow-hidden">
       {/* Background Grid */}
@@ -68,8 +65,6 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              onMouseEnter={() => setHoveredService(service.id)}
-              onMouseLeave={() => setHoveredService(null)}
             >
               <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-12">
 

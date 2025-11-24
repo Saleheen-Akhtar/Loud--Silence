@@ -2,20 +2,35 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Instagram, Youtube, Music, CloudLightning, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import ConstellationBackground from './ConstellationBackground';
 
 export default function RibbitContact() {
     const [activeTab, setActiveTab] = useState<'booking' | 'contact' | 'demo'>('booking');
 
     return (
-        <section className="py-24 md:py-32 bg-neutral-950 text-white px-4 md:px-8" id="contact">
-            <div className="max-w-4xl mx-auto">
+        <section className="relative py-24 md:py-32 bg-neutral-950 text-white px-4 md:px-8 overflow-hidden" id="contact">
+            <ConstellationBackground />
+
+            <div className="relative z-10 max-w-4xl mx-auto">
 
                 {/* Header & Toggle */}
                 <div className="flex flex-col items-center text-center mb-16">
                     <h2 className="font-oswald text-4xl md:text-6xl font-bold uppercase mb-8">
                         Let&apos;s Make <span className="text-red-600">Noise</span>
                     </h2>
+
+                    {/* Cosmic Marquee */}
+                    <div className="w-full overflow-hidden mb-12 opacity-50">
+                        <motion.div
+                            className="flex whitespace-nowrap font-oswald text-lg tracking-[0.2em] uppercase text-neutral-500"
+                            animate={{ x: [0, -1000] }}
+                            transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+                        >
+                            {Array(10).fill("Send Demos • Join The Frequency • Loud Silence • ").map((text, i) => (
+                                <span key={i} className="mr-4">{text}</span>
+                            ))}
+                        </motion.div>
+                    </div>
 
                     <div className="inline-flex flex-wrap justify-center gap-2 bg-neutral-900 p-2 rounded-3xl md:rounded-full">
                         <button
@@ -128,122 +143,12 @@ export default function RibbitContact() {
                     </AnimatePresence>
                 </div>
 
-                {/* Social Connect Grid */}
-                <div className="mt-24">
-                    <h3 className="text-center font-oswald text-3xl uppercase mb-12 tracking-wide">Connect Elsewhere</h3>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        <SocialButton icon={<Instagram size={32} />} label="Instagram" href="https://instagram.com/loudsilence" delay={0} />
-                        <SocialButton icon={<Youtube size={32} />} label="YouTube" href="https://youtube.com/loudsilence" delay={0.1} />
-                        <SocialButton icon={<Music size={32} />} label="Spotify" href="https://open.spotify.com" delay={0.2} />
-                        <SocialButton icon={<CloudLightning size={32} />} label="SoundCloud" href="https://soundcloud.com" delay={0.3} />
-                    </div>
-                </div>
-
-                {/* FAQ & Location */}
-                <div className="mt-32 grid grid-cols-1 lg:grid-cols-2 gap-16">
-
-                    {/* FAQ */}
-                    <div>
-                        <h3 className="font-oswald text-3xl uppercase mb-8">Common Questions</h3>
-                        <div className="space-y-4">
-                            <FAQItem
-                                question="Are you open for features?"
-                                answer="Yes, but selective. Submit a demo via the form above or email management directly. We listen to everything."
-                            />
-                            <FAQItem
-                                question="How do I book for a festival?"
-                                answer="Use the 'Bookings' tab above. Please include date, venue capacity, and budget range for a faster response."
-                            />
-                            <FAQItem
-                                question="Do you offer production workshops?"
-                                answer="Occasional workshops are held in Bangalore. Join the newsletter or follow on Instagram for announcements."
-                            />
-                        </div>
-                    </div>
-
-                    {/* Location Card */}
-                    <div className="relative h-full min-h-[300px] rounded-3xl overflow-hidden border border-white/10 group">
-                        {/* Map visual (iframe with filters for dark mode) */}
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.886539092!2d77.4908551!3d12.9539599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
-                            width="100%"
-                            height="100%"
-                            style={{ border: 0, filter: 'grayscale(100%) invert(100%) contrast(1.2) opacity(0.6)' }}
-                            allowFullScreen
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                            className="absolute inset-0 transition-all duration-700 group-hover:opacity-80 group-hover:scale-110"
-                        ></iframe>
-
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />
-
-                        <div className="absolute bottom-0 left-0 p-8">
-                            <div className="flex items-center gap-2 text-red-600 mb-2">
-                                <MapPin size={24} />
-                                <span className="font-mono uppercase tracking-widest text-sm">Base of Operations</span>
-                            </div>
-                            <h4 className="font-oswald text-4xl font-bold uppercase">Bangalore, IN</h4>
-                        </div>
-                    </div>
-
-                </div>
 
             </div>
         </section>
     );
 }
 
-function FAQItem({ question, answer }: { question: string, answer: string }) {
-    const [isOpen, setIsOpen] = useState(false);
-
-    return (
-        <div className="border border-white/5 bg-neutral-900/20 rounded-xl overflow-hidden transition-all duration-300">
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="w-full flex justify-between items-center p-6 text-left hover:bg-white/5 transition-colors"
-            >
-                <span className="font-oswald text-xl uppercase tracking-wide">{question}</span>
-                {isOpen ? <ChevronUp className="text-red-600" /> : <ChevronDown className="text-neutral-500" />}
-            </button>
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden"
-                    >
-                        <div className="p-6 pt-0 text-neutral-400 leading-relaxed">
-                            {answer}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    );
-}
-
-function SocialButton({ icon, label, href, delay }: { icon: React.ReactNode, label: string, href: string, delay: number }) {
-    return (
-        <motion.a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay }}
-            className="flex flex-col items-center justify-center gap-4 py-12 bg-neutral-900/30 border border-white/5 rounded-2xl hover:bg-red-600 hover:border-red-600 transition-all duration-300 group"
-        >
-            <div className="text-neutral-400 group-hover:text-white transition-colors">
-                {icon}
-            </div>
-            <span className="font-mono text-sm uppercase tracking-widest text-neutral-500 group-hover:text-white transition-colors">
-                {label}
-            </span>
-        </motion.a>
-    );
-}
 
 function InputGroup({ label, placeholder, type = "text", textarea = false }: { label: string, placeholder: string, type?: string, textarea?: boolean }) {
     return (

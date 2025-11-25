@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ConstellationBackground from './ConstellationBackground';
 
 export default function RibbitContact() {
-    const [activeTab, setActiveTab] = useState<'booking' | 'contact' | 'demo'>('booking');
+    const [activeTab, setActiveTab] = useState<'booking' | 'demo'>('booking');
 
     return (
         <section className="relative py-24 md:py-32 bg-neutral-950 text-white px-4 md:px-8 overflow-hidden" id="contact">
@@ -40,14 +40,6 @@ export default function RibbitContact() {
                             }`}
                         >
                             Bookings
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('contact')}
-                            className={`px-6 md:px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
-                                activeTab === 'contact' ? 'bg-red-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'
-                            }`}
-                        >
-                            Say Hello
                         </button>
                         <button
                             onClick={() => setActiveTab('demo')}
@@ -90,29 +82,6 @@ export default function RibbitContact() {
                                 <div className="pt-4">
                                     <button type="submit" className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider">
                                         Send Booking Request
-                                    </button>
-                                </div>
-                            </motion.form>
-                        ) : activeTab === 'contact' ? (
-                            <motion.form
-                                key="contact"
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: 20 }}
-                                transition={{ duration: 0.3 }}
-                                className="space-y-8"
-                                onSubmit={(e) => e.preventDefault()}
-                            >
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <InputGroup label="Your Name" placeholder="What do we call you?" />
-                                    <InputGroup label="Email Address" placeholder="Where can we reach you?" type="email" />
-                                </div>
-                                <InputGroup label="Subject" placeholder="What's this about?" />
-                                <InputGroup label="Message" placeholder="Write your message here..." textarea />
-
-                                <div className="pt-4">
-                                    <button type="submit" className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider">
-                                        Send Message
                                     </button>
                                 </div>
                             </motion.form>

@@ -4,19 +4,63 @@ import nodemailer from 'nodemailer';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email: userEmail, subject, message } = body;
+    const { type, data } = body;
 
-    // Log the contact form submission
-    console.log('Contact form submission:', { name, userEmail, subject, message });
-    console.log('Sending email to: hhaa.hehe.haha@gmail.com');
-    
-    // Check if Gmail is properly configured
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS && 
-        process.env.EMAIL_USER !== 'your-actual-email@gmail.com' && 
-        process.env.EMAIL_PASS !== 'your-app-specific-password') {
-      console.log('Using Gmail SMTP for email delivery...');
-      
-      // Create a transporter object using SMTP transport
+    // Default recipient
+    const recipientEmail = 'hhaa.hehe.haha@gmail.com';
+
+    // Construct Subject & Message based on Type
+    let subjectLine = 'New Form Submission';
+    let textContent = '';
+    let htmlContent = '<h2>New Submission</h2>';
+
+    if (type === 'booking') {
+      subjectLine = `Booking Request: ${data.name}`;
+      textContent = `
+        Name: ${data.name}
+        Email: ${data.email}
+        Organization: ${data.organization || 'N/A'}
+        Event Type: ${data.eventType || 'N/A'}
+        Date: ${data.eventDate || 'N/A'}
+        Budget: ${data.budget || 'N/A'}
+        Details: ${data.details || 'N/A'}
+      `;
+      htmlContent = `
+        <h2>New Booking Request</h2>
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
+        <p><strong>Organization:</strong> ${data.organization || 'N/A'}</p>
+        <p><strong>Event Type:</strong> ${data.eventType || 'N/A'}</p>
+        <p><strong>Date:</strong> ${data.eventDate || 'N/A'}</p>
+        <p><strong>Budget:</strong> ${data.budget || 'N/A'}</p>
+        <p><strong>Details:</strong><br/>${data.details?.replace(/\n/g, '<br/>') || 'N/A'}</p>
+      `;
+    } else if (type === 'demo') {
+      subjectLine = `Demo Submission: ${data.artistName}`;
+      textContent = `
+        Artist Name: ${data.artistName}
+        Email: ${data.email}
+        Link: ${data.link}
+        Description: ${data.description || 'N/A'}
+      `;
+      htmlContent = `
+        <h2>New Demo Submission</h2>
+        <p><strong>Artist Name:</strong> ${data.artistName}</p>
+        <p><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
+        <p><strong>Demo Link:</strong> <a href="${data.link}">${data.link}</a></p>
+        <p><strong>Description:</strong><br/>${data.description?.replace(/\n/g, '<br/>') || 'N/A'}</p>
+      `;
+    } else {
+      // Fallback for generic contact
+      subjectLine = `Contact: ${data.subject || 'New Message'}`;
+      textContent = `Name: ${data.name}\nEmail: ${data.email}\nMessage: ${data.message}`;
+      htmlContent = `<h2>New Message</h2><p><strong>Name:</strong> ${data.name}</p><p><strong>Email:</strong> ${data.email}</p><p><strong>Message:</strong> ${data.message}</p>`;
+    }
+
+    console.log(`Processing ${type} submission...`);
+
+    // Check configuration
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
       const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
@@ -25,91 +69,36 @@ export async function POST(request: NextRequest) {
         },
       });
 
-      // Define email options
       const mailOptions = {
-        from: `"${name}" <${process.env.EMAIL_USER}>`, // Display sender name but use authenticated email
-        replyTo: userEmail, // When you hit reply, it goes to the sender's email
-        to: 'hhaa.hehe.haha@gmail.com',
-        subject: `Contact Form: ${subject}`,
-        text: `
-          Name: ${name}
-          Email: ${userEmail}
-          Subject: ${subject}
-          Message: ${message}
-        `,
-        html: `
-          <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> <a href="mailto:${userEmail}">${userEmail}</a></p>
-          <p><strong>Subject:</strong> ${subject}</p>
-          <p><strong>Message:</strong></p>
-          <p>${message}</p>
-        `,
+        from: `"${data.name || data.artistName || 'Site Visitor'}" <${process.env.EMAIL_USER}>`,
+        replyTo: data.email,
+        to: recipientEmail,
+        subject: subjectLine,
+        text: textContent,
+        html: htmlContent,
       };
 
-      // Send the email
       await transporter.sendMail(mailOptions);
-      console.log('Email sent successfully via Gmail to hhaa.hehe.haha@gmail.com');
-      
-      return new Response(
-        JSON.stringify({ 
-          success: true, 
-          message: 'Thank you for your message! We\'ll get back to you soon.' 
-        }),
-        {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      );
+      console.log('Email sent successfully.');
+    } else {
+      console.warn('SMTP credentials missing. Logging output only.');
+      console.log('--- EMAIL PREVIEW ---');
+      console.log('To:', recipientEmail);
+      console.log('Subject:', subjectLine);
+      console.log('Body:', textContent);
+      console.log('---------------------');
     }
 
-    // If no email service is configured, log to console
-    console.log('No email service configured, logging to console only:');
-    console.log('----------------------------------------');
-    console.log('NEW CONTACT FORM SUBMISSION');
-    console.log('----------------------------------------');
-    console.log('Name:', name);
-    console.log('Email:', userEmail);
-    console.log('Subject:', subject);
-    console.log('Message:', message);
-    console.log('----------------------------------------');
-    console.log('To enable actual email sending:');
-    console.log('1. Update EMAIL_USER and EMAIL_PASS in your .env file');
-    console.log('2. Use an app-specific password for Gmail');
-    console.log('3. Enable 2-factor authentication on the Gmail account');
-    console.log('----------------------------------------');
-    
-    // Return success response
-    return new Response(
-      JSON.stringify({ 
-        success: true, 
-        message: 'Thank you for your message! We\'ll get back to you soon.' 
-      }),
-      {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }
-    );
+    return new Response(JSON.stringify({ success: true, message: 'Received successfully' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+
   } catch (error) {
-    console.error('Error processing contact form:', error);
-    
-    // Even if email fails, we still want to show success to the user
-    // to avoid revealing system errors
-    return new Response(
-      JSON.stringify({ 
-        success: true,
-        message: 'Thank you for your message! We\'ll get back to you soon.'
-      }),
-      {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }
-    );
+    console.error('API Error:', error);
+    return new Response(JSON.stringify({ success: false, message: 'Server error' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 }

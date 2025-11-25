@@ -73,7 +73,7 @@ export default function Navbar() {
             </div>
 
             <a
-              href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a"
+              href="https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl?si=mtLufC8NRk6gr2vtBx0_Vw"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -124,7 +124,7 @@ export default function Navbar() {
             </div>
             <div className="mt-16">
               <a
-                href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a"
+                href="https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl?si=mtLufC8NRk6gr2vtBx0_Vw"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}

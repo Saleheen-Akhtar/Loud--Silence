@@ -98,7 +98,7 @@ export default function FeaturedRelease() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <motion.a
-                  href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a"
+                  href="https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl?si=mtLufC8NRk6gr2vtBx0_Vw"
                   target="_blank"
                   className="px-8 py-4 bg-white text-black font-bold uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-red-600 hover:text-white transition-colors duration-300"
                   whileHover={{ x: 10 }}

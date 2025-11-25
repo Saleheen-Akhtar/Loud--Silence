@@ -11,10 +11,10 @@ export default function RibbitFooter() {
                 {/* Left: Contact Info */}
                 <div className="space-y-12">
                     <div className="flex gap-6">
-                         <SocialLink href="https://instagram.com/loudsilence" icon={<Instagram size={24} />} />
-                         <SocialLink href="https://youtube.com/loudsilence" icon={<Youtube size={24} />} />
-                         <SocialLink href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a" icon={<Music size={24} />} />
-                         <SocialLink href="https://soundcloud.com/loudsilenceband" icon={<CloudLightning size={24} />} />
+                         <SocialLink href="https://www.instagram.com/thereal_loudsilence/" icon={<Instagram size={24} />} />
+                         <SocialLink href="https://www.youtube.com/@loudsilencebangalore" icon={<Youtube size={24} />} />
+                         <SocialLink href="https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl?si=mtLufC8NRk6gr2vtBx0_Vw" icon={<Music size={24} />} />
+                         <SocialLink href="https://on.soundcloud.com/bpyR8FtzB6Qa05LBDK" icon={<CloudLightning size={24} />} />
                     </div>
 
                     <div className="flex items-start gap-3 text-neutral-500 max-w-xs">

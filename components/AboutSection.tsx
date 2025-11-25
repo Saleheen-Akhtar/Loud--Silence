@@ -7,8 +7,8 @@ import Image from 'next/image';
 const accolades = [
   {
     icon: <Trophy size={32} />,
-    title: "Championship DNA",
-    description: "Winner of Red Bull Spotlight (Album Sponsorship) and Raftaar's 'Oho Scene Change' competition."
+    title: "Competition Veteran",
+    description: "Finalist at Red Bull Spotlight and Runner Up in Raftaar's 'Oho Scene Change' competition."
   },
   {
     icon: <Mic size={32} />,

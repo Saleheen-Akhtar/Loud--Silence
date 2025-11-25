@@ -10,7 +10,7 @@ type Performance = {
   location: string;
   date: string;
   attendees: string;
-  type: "Headline" | "Support" | "Festival" | "Winner" | "Judge";
+  type: "Headline" | "Support" | "Festival" | "Finalist" | "Judge";
 };
 
 // Updated performance data based on artist bio
@@ -28,8 +28,8 @@ const performances: Performance[] = [
     title: "Red Bull Spotlight Finale",
     location: "Mumbai, IN",
     date: "2020",
-    attendees: "Winner",
-    type: "Winner"
+    attendees: "Finalist",
+    type: "Finalist"
   },
   {
     id: 3,
@@ -68,8 +68,8 @@ const performances: Performance[] = [
     title: "Oho Scene Change (Hosted by Raftaar)",
     location: "Online / Mumbai",
     date: "2021",
-    attendees: "Winner",
-    type: "Winner"
+    attendees: "Runner Up",
+    type: "Finalist"
   },
   {
     id: 8,
@@ -145,7 +145,7 @@ export default function PerformanceGrid() {
                     {/* Details */}
                     <div className="w-full md:w-4/12 flex flex-col justify-center">
                         <div className="flex gap-4 mb-2">
-                            <span className={`px-3 py-1 border border-neutral-700 rounded-full text-xs font-mono uppercase ${show.type === 'Winner' ? 'text-yellow-500 border-yellow-500/50' : 'text-neutral-500'}`}>
+                            <span className={`px-3 py-1 border border-neutral-700 rounded-full text-xs font-mono uppercase ${show.type === 'Finalist' ? 'text-yellow-500 border-yellow-500/50' : 'text-neutral-500'}`}>
                                 {show.type}
                             </span>
                         </div>

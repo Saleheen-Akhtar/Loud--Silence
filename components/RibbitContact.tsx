@@ -2,13 +2,16 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import ConstellationBackground from './ConstellationBackground';
 
 export default function RibbitContact() {
-    const [activeTab, setActiveTab] = useState<'booking' | 'contact'>('booking');
+    const [activeTab, setActiveTab] = useState<'booking' | 'demo'>('booking');
 
     return (
-        <section className="py-24 md:py-32 bg-neutral-950 text-white px-4 md:px-8" id="contact">
-            <div className="max-w-4xl mx-auto">
+        <section className="relative py-24 md:py-32 bg-neutral-950 text-white px-4 md:px-8 overflow-hidden" id="contact">
+            <ConstellationBackground />
+
+            <div className="relative z-10 max-w-4xl mx-auto">
 
                 {/* Header & Toggle */}
                 <div className="flex flex-col items-center text-center mb-16">
@@ -16,22 +19,35 @@ export default function RibbitContact() {
                         Let&apos;s Make <span className="text-red-600">Noise</span>
                     </h2>
 
-                    <div className="inline-flex bg-neutral-900 p-2 rounded-full">
+                    {/* Cosmic Marquee */}
+                    <div className="w-full overflow-hidden mb-12 opacity-50">
+                        <motion.div
+                            className="flex whitespace-nowrap font-oswald text-lg tracking-[0.2em] uppercase text-neutral-500"
+                            animate={{ x: [0, -1000] }}
+                            transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+                        >
+                            {Array(10).fill("Send Demos • Join The Frequency • Loud Silence • ").map((text, i) => (
+                                <span key={i} className="mr-4">{text}</span>
+                            ))}
+                        </motion.div>
+                    </div>
+
+                    <div className="inline-flex flex-wrap justify-center gap-2 bg-neutral-900 p-2 rounded-3xl md:rounded-full">
                         <button
                             onClick={() => setActiveTab('booking')}
-                            className={`px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
+                            className={`px-6 md:px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
                                 activeTab === 'booking' ? 'bg-red-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'
                             }`}
                         >
                             Bookings
                         </button>
                         <button
-                            onClick={() => setActiveTab('contact')}
-                            className={`px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
-                                activeTab === 'contact' ? 'bg-red-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'
+                            onClick={() => setActiveTab('demo')}
+                            className={`px-6 md:px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
+                                activeTab === 'demo' ? 'bg-red-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'
                             }`}
                         >
-                            Say Hello
+                            Send Demos
                         </button>
                     </div>
                 </div>
@@ -71,7 +87,7 @@ export default function RibbitContact() {
                             </motion.form>
                         ) : (
                             <motion.form
-                                key="contact"
+                                key="demo"
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: 20 }}
@@ -80,15 +96,15 @@ export default function RibbitContact() {
                                 onSubmit={(e) => e.preventDefault()}
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <InputGroup label="Your Name" placeholder="What do we call you?" />
+                                    <InputGroup label="Artist / Producer Name" placeholder="What do you go by?" />
                                     <InputGroup label="Email Address" placeholder="Where can we reach you?" type="email" />
                                 </div>
-                                <InputGroup label="Subject" placeholder="What's this about?" />
-                                <InputGroup label="Message" placeholder="Write your message here..." textarea />
+                                <InputGroup label="Link to Work" placeholder="SoundCloud, Google Drive, or Dropbox link..." />
+                                <InputGroup label="Description" placeholder="Tell us about the vibe / what you're looking for..." textarea />
 
                                 <div className="pt-4">
                                     <button type="submit" className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider">
-                                        Send Message
+                                        Submit Demo
                                     </button>
                                 </div>
                             </motion.form>

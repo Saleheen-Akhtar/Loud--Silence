@@ -8,44 +8,76 @@ type Performance = {
   id: string | number;
   title: string;
   location: string;
-  date: string; // Added date field for context
+  date: string;
   attendees: string;
-  type: "Headline" | "Support" | "Festival";
+  type: "Headline" | "Support" | "Festival" | "Winner" | "Judge";
 };
 
-// Converted from original data
+// Updated performance data based on artist bio
 const performances: Performance[] = [
   {
     id: 1,
-    title: "Red Bull Spotlight Finale",
-    location: "Bangalore, IN",
-    date: "2020",
-    attendees: "10,000+",
-    type: "Headline"
-  },
-  {
-    id: 2,
-    title: "Opening for Divine (Gully Gang)",
-    location: "UB City, Bangalore",
-    date: "2021",
-    attendees: "5,000+",
+    title: "Royal Stag \"Live It Large\" Tour",
+    location: "5 Cities, India",
+    date: "2021-24",
+    attendees: "20,000+",
     type: "Support"
   },
   {
+    id: 2,
+    title: "Red Bull Spotlight Finale",
+    location: "Mumbai, IN",
+    date: "2020",
+    attendees: "Winner",
+    type: "Winner"
+  },
+  {
     id: 3,
-    title: "NH7 Weekender",
-    location: "Pune, IN",
+    title: "Goa Hip-Hop Festival",
+    location: "Goa, IN",
     date: "2022",
-    attendees: "15,000+",
+    attendees: "5,000+",
     type: "Festival"
   },
   {
     id: 4,
-    title: "Mumbai Hip-Hop Festival",
-    location: "Mumbai, IN",
+    title: "Opening for Ayushmann Khurrana",
+    location: "Sunday Soul Sante, Bangalore",
+    date: "2019",
+    attendees: "10,000+",
+    type: "Support"
+  },
+  {
+    id: 5,
+    title: "Opening for Divine (Gully Gang)",
+    location: "UB City, Bangalore",
+    date: "2019",
+    attendees: "8,000+",
+    type: "Support"
+  },
+  {
+    id: 6,
+    title: "Opening for Seedhe Maut",
+    location: "Gylt & Fandom, Bangalore",
     date: "2023",
-    attendees: "12,000+",
-    type: "Headline"
+    attendees: "Sold Out",
+    type: "Support"
+  },
+  {
+    id: 7,
+    title: "Oho Scene Change (Hosted by Raftaar)",
+    location: "Online / Mumbai",
+    date: "2021",
+    attendees: "Winner",
+    type: "Winner"
+  },
+  {
+    id: 8,
+    title: "Opening for Chris Gayle",
+    location: "Virginia Mall, Bangalore",
+    date: "2019",
+    attendees: "5,000+",
+    type: "Support"
   }
 ];
 
@@ -101,7 +133,7 @@ export default function PerformanceGrid() {
 
                     {/* Main Content */}
                     <div className="w-full md:w-5/12">
-                        <h3 className="font-oswald text-3xl md:text-5xl font-bold uppercase mb-2 group-hover:text-red-600 transition-colors">
+                        <h3 className="font-oswald text-3xl md:text-4xl font-bold uppercase mb-2 group-hover:text-red-600 transition-colors">
                             {show.title}
                         </h3>
                         <div className="flex items-center gap-2 text-neutral-400">
@@ -113,12 +145,12 @@ export default function PerformanceGrid() {
                     {/* Details */}
                     <div className="w-full md:w-4/12 flex flex-col justify-center">
                         <div className="flex gap-4 mb-2">
-                            <span className="px-3 py-1 border border-neutral-700 rounded-full text-xs font-mono uppercase text-neutral-500">
+                            <span className={`px-3 py-1 border border-neutral-700 rounded-full text-xs font-mono uppercase ${show.type === 'Winner' ? 'text-yellow-500 border-yellow-500/50' : 'text-neutral-500'}`}>
                                 {show.type}
                             </span>
                         </div>
                         <p className="text-neutral-500 text-sm">
-                            Attendance: <span className="text-white">{show.attendees}</span>
+                            Status: <span className="text-white">{show.attendees}</span>
                         </p>
                     </div>
 

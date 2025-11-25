@@ -7,33 +7,33 @@ import Image from 'next/image';
 const accolades = [
   {
     icon: <Trophy size={32} />,
-    title: "Founder of IRL",
-    description: "Established the Indian Rap League, connecting lyricists globally to battle and grow."
+    title: "Championship DNA",
+    description: "Winner of Red Bull Spotlight (Album Sponsorship) and Raftaar's 'Oho Scene Change' competition."
   },
   {
     icon: <Mic size={32} />,
     title: "Stage Presence",
-    description: "Opened for Ayushmann Khurrana, Divine, Seedhe Maut, and Gully Gang."
-  },
-  {
-    icon: <Award size={32} />,
-    title: "Red Bull Spotlight",
-    description: "Winner of Oho Scene Change and earned sponsorship for album production."
+    description: "Opened for Ayushmann Khurrana, Chris Gayle, Divine, Seedhe Maut, and Gully Gang."
   },
   {
     icon: <GitBranch size={32} />,
     title: "National Tours",
-    description: "3-year consecutive tour opening for Raftaar, Badshah, and Armaan Malik."
+    description: "Completed a 5-city Royal Stag 'Live It Large' tour for 3 consecutive years with the Graffiti Crew."
   },
   {
     icon: <Users size={32} />,
     title: "Community First",
-    description: "Founded 'The Umbrella Project' to raise relief funds through freestyle sessions."
+    description: "Founded 'The Umbrella Project' and 'Indian Rap League', connecting lyricists and raising relief funds."
+  },
+  {
+    icon: <Award size={32} />,
+    title: "Elite Company",
+    description: "Performed alongside OGs at Goa Hip-Hop Festival, Red Bull BC One, and Serendipity Art Festival."
   },
   {
     icon: <Star size={32} />,
-    title: "Adjudicator",
-    description: "Respected judge for numerous rap battles and international collaborations."
+    title: "Judge & Mentor",
+    description: "Respected judge for numerous rap battles. Featured on the BKP album and collaborates globally."
   }
 ];
 

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import ConstellationBackground from './ConstellationBackground';
 
 export default function RibbitContact() {
-    const [activeTab, setActiveTab] = useState<'booking' | 'contact' | 'demo'>('booking');
+    const [activeTab, setActiveTab] = useState<'booking' | 'demo'>('booking');
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
     // State for all forms (shared state for simplicity)
@@ -54,16 +54,6 @@ export default function RibbitContact() {
                     email: formData.email,
                     link: formData.link,
                     description: formData.description
-                }
-            };
-        } else {
-            payload = {
-                type: 'contact',
-                data: {
-                    name: formData.name,
-                    email: formData.email,
-                    subject: formData.subject,
-                    message: formData.message
                 }
             };
         }
@@ -126,14 +116,6 @@ export default function RibbitContact() {
                             Bookings
                         </button>
                         <button
-                            onClick={() => { setActiveTab('contact'); setStatus('idle'); }}
-                            className={`px-6 md:px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
-                                activeTab === 'contact' ? 'bg-red-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'
-                            }`}
-                        >
-                            Say Hello
-                        </button>
-                        <button
                             onClick={() => { setActiveTab('demo'); setStatus('idle'); }}
                             className={`px-6 md:px-8 py-3 rounded-full text-lg font-medium transition-all duration-300 ${
                                 activeTab === 'demo' ? 'bg-red-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'
@@ -194,29 +176,6 @@ export default function RibbitContact() {
                                 <div className="pt-4">
                                     <button type="submit" disabled={status === 'submitting'} className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider disabled:opacity-50">
                                         {status === 'submitting' ? 'Sending...' : 'Send Booking Request'}
-                                    </button>
-                                </div>
-                            </motion.form>
-                        ) : activeTab === 'contact' ? (
-                            <motion.form
-                                key="contact"
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: 20 }}
-                                transition={{ duration: 0.3 }}
-                                className="space-y-8"
-                                onSubmit={handleSubmit}
-                            >
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <InputGroup label="Your Name" name="name" value={formData.name} onChange={handleChange} placeholder="What do we call you?" />
-                                    <InputGroup label="Email Address" name="email" value={formData.email} onChange={handleChange} placeholder="Where can we reach you?" type="email" />
-                                </div>
-                                <InputGroup label="Subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="What's this about?" />
-                                <InputGroup label="Message" name="message" value={formData.message} onChange={handleChange} placeholder="Write your message here..." textarea />
-
-                                <div className="pt-4">
-                                    <button type="submit" disabled={status === 'submitting'} className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider disabled:opacity-50">
-                                        {status === 'submitting' ? 'Sending...' : 'Send Message'}
                                     </button>
                                 </div>
                             </motion.form>

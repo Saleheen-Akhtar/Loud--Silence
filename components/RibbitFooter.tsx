@@ -1,6 +1,6 @@
 'use client';
 
-import { Instagram, Youtube, Mail, MapPin } from 'lucide-react';
+import { Instagram, Youtube, Music, CloudLightning, MapPin } from 'lucide-react';
 import Link from 'next/link';
 
 export default function RibbitFooter() {
@@ -10,20 +10,11 @@ export default function RibbitFooter() {
 
                 {/* Left: Contact Info */}
                 <div className="space-y-12">
-                    <div className="space-y-4">
-                        <h3 className="font-mono text-neutral-500 uppercase tracking-wider text-sm">Contact Us Here</h3>
-                        <a href="mailto:contact@loudsilence.in" className="block text-3xl md:text-5xl font-oswald hover:text-red-600 transition-colors">
-                            contact@loudsilence.in
-                        </a>
-                        <a href="tel:+919876543210" className="block text-2xl md:text-3xl font-oswald text-neutral-400 hover:text-white transition-colors">
-                            +91 98765 43210
-                        </a>
-                    </div>
-
                     <div className="flex gap-6">
-                         <SocialLink href="https://instagram.com" icon={<Instagram size={24} />} />
-                         <SocialLink href="https://youtube.com" icon={<Youtube size={24} />} />
-                         <SocialLink href="mailto:contact@loudsilence.in" icon={<Mail size={24} />} />
+                         <SocialLink href="https://instagram.com/loudsilence" icon={<Instagram size={24} />} />
+                         <SocialLink href="https://youtube.com/loudsilence" icon={<Youtube size={24} />} />
+                         <SocialLink href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a" icon={<Music size={24} />} />
+                         <SocialLink href="https://soundcloud.com/loudsilenceband" icon={<CloudLightning size={24} />} />
                     </div>
 
                     <div className="flex items-start gap-3 text-neutral-500 max-w-xs">

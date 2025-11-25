@@ -50,11 +50,11 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <Link href="/">
               <motion.div
-                className="text-xl font-light tracking-widest text-white cursor-pointer"
+                className="text-2xl font-oswald font-bold tracking-tighter text-white cursor-pointer"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                LOUD SILENCE
+                LOUD <span className="text-red-600">SILENCE</span>
               </motion.div>
             </Link>
 
@@ -63,8 +63,8 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`text-sm hover:text-white transition-all duration-300 tracking-widest uppercase font-light cursor-pointer ${
-                    pathname === item.href ? 'text-red-600' : 'text-gray-300'
+                  className={`text-lg font-oswald uppercase tracking-wide hover:text-red-600 transition-colors duration-300 ${
+                    pathname === item.href ? 'text-red-600' : 'text-neutral-400'
                   }`}
                 >
                   {item.name}
@@ -72,18 +72,22 @@ export default function Navbar() {
               ))}
             </div>
 
-            <Link href="/music">
+            <a
+              href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <motion.button
-                className="hidden md:block border border-white text-white px-6 py-2 text-sm tracking-widest uppercase font-light hover:bg-white hover:text-black transition-all duration-500"
+                className="hidden md:block border border-white text-white px-6 py-2 font-oswald uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 Listen Now
               </motion.button>
-            </Link>
+            </a>
 
-            <button className="md:hidden text-white z-50" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button className="md:hidden text-white z-[60]" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -98,7 +102,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/95 backdrop-blur-lg z-50 flex flex-col items-center justify-center"
+            className="fixed inset-0 bg-neutral-950 z-50 flex flex-col items-center justify-center"
             variants={menuVariants}
             initial="hidden"
             animate="visible"
@@ -109,7 +113,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`text-2xl hover:text-red-600 transition-all duration-300 tracking-widest uppercase font-light ${
+                  className={`font-oswald text-5xl md:text-7xl uppercase font-bold hover:text-red-600 transition-colors duration-300 ${
                     pathname === item.href ? 'text-red-600' : 'text-white'
                   }`}
                   onClick={() => setIsMenuOpen(false)}
@@ -118,16 +122,21 @@ export default function Navbar() {
                 </Link>
               ))}
             </div>
-            <div className="mt-12">
-              <Link href="/music" onClick={() => setIsMenuOpen(false)}>
+            <div className="mt-16">
+              <a
+                href="https://open.spotify.com/artist/26rZ2t2d3TOLm1kE4E4z6a"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 <motion.button
-                  className="border border-red-600 text-red-600 px-8 py-3 text-lg tracking-widest uppercase font-light hover:bg-red-600 hover:text-white transition-all duration-500"
+                  className="border border-red-600 text-red-600 px-10 py-4 text-xl font-oswald uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all duration-500"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   Listen Now
                 </motion.button>
-              </Link>
+              </a>
             </div>
           </motion.div>
         )}

@@ -1,8 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Play, ArrowDown } from 'lucide-react';
+import { Play, Pause, ArrowDown } from 'lucide-react';
 import Image from 'next/image';
+import { useState, useRef } from 'react';
 
 const heroImages = [
     { src: '/Loud_silence.jpg', alt: 'Loud Silence Portrait', rotate: -5 },
@@ -17,8 +18,53 @@ const roles = [
 ];
 
 export default function RibbitHero() {
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const audioRef = useRef<HTMLAudioElement | null>(null);
+
+    // Circle properties for the progress ring
+    const radius = 46; // Radius of the circle
+    const circumference = 2 * Math.PI * radius;
+
+    const togglePlay = () => {
+        if (audioRef.current) {
+            if (isPlaying) {
+                audioRef.current.pause();
+            } else {
+                audioRef.current.play();
+            }
+            setIsPlaying(!isPlaying);
+        }
+    };
+
+    const handleTimeUpdate = () => {
+        if (audioRef.current) {
+            const current = audioRef.current.currentTime;
+            const duration = audioRef.current.duration;
+            const p = (current / duration) * 100;
+            setProgress(p);
+        }
+    };
+
+    const handleEnded = () => {
+        setIsPlaying(false);
+        setProgress(0);
+        if (audioRef.current) {
+            audioRef.current.currentTime = 0;
+        }
+    };
+
     return (
         <section className="relative min-h-screen bg-black text-white overflow-hidden flex flex-col justify-center px-4 md:px-8 pt-24 pb-12">
+            {/* Hidden Audio Element */}
+            <audio
+                ref={audioRef}
+                src="/writers_block.mp3"
+                onTimeUpdate={handleTimeUpdate}
+                onEnded={handleEnded}
+                preload="metadata" // Ensure we have duration
+            />
+
             {/* Top Section: Intro + Images + Play */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full max-w-7xl mx-auto mb-12 md:mb-24">
 
@@ -71,11 +117,44 @@ export default function RibbitHero() {
                         initial={{ scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ delay: 0.5, type: "spring" }}
-                        whileHover={{ scale: 1.1 }}
+                        whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-red-600 flex items-center justify-center text-black shadow-lg hover:bg-white transition-colors duration-300 group"
+                        onClick={togglePlay}
+                        className="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-red-600 flex items-center justify-center text-black shadow-lg hover:bg-white hover:text-red-600 transition-colors duration-300 group z-20"
                     >
-                        <Play size={32} fill="currentColor" className="ml-1" />
+                        {/* Progress Ring */}
+                        <svg
+                            className="absolute top-0 left-0 w-full h-full -rotate-90 pointer-events-none"
+                            viewBox="0 0 100 100"
+                        >
+                             <circle
+                                cx="50"
+                                cy="50"
+                                r={radius}
+                                stroke="currentColor" // Inherits text color (black then red on hover)
+                                strokeWidth="4"
+                                fill="transparent"
+                                className="opacity-20"
+                            />
+                            <circle
+                                cx="50"
+                                cy="50"
+                                r={radius}
+                                stroke="currentColor" // Inherits text color
+                                strokeWidth="4"
+                                fill="transparent"
+                                strokeDasharray={circumference}
+                                strokeDashoffset={circumference - (progress / 100) * circumference}
+                                strokeLinecap="round"
+                                className="transition-all duration-200 ease-linear"
+                            />
+                        </svg>
+
+                        {isPlaying ? (
+                             <Pause size={32} fill="currentColor" className="relative z-10" />
+                        ) : (
+                             <Play size={32} fill="currentColor" className="relative z-10 ml-1" />
+                        )}
                     </motion.button>
                 </div>
             </div>

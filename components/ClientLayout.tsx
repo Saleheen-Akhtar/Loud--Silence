@@ -1,38 +1,41 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import SmoothScrollProvider from './SmoothScrollProvider';
 import Preloader from './Preloader';
+
+const PRELOADER_TIMEOUT_MS = 1000;
 
 export default function ClientLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [loading, setLoading] = useState(true);
+  const [showPreloader, setShowPreloader] = useState(true);
 
   useEffect(() => {
-    const handleLoad = () => {
-      setLoading(false);
+    const dismissPreloader = () => {
+      setShowPreloader(false);
     };
 
-    if (document.readyState === 'complete') {
-      handleLoad();
+    const timeoutId = window.setTimeout(dismissPreloader, PRELOADER_TIMEOUT_MS);
+
+    if (document.readyState !== 'loading') {
+      dismissPreloader();
     } else {
-      window.addEventListener('load', handleLoad);
-      return () => window.removeEventListener('load', handleLoad);
+      document.addEventListener('DOMContentLoaded', dismissPreloader, { once: true });
     }
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      document.removeEventListener('DOMContentLoaded', dismissPreloader);
+    };
   }, []);
 
   return (
     <>
-      {loading ? (
-        <Preloader />
-      ) : (
-        <SmoothScrollProvider>
-          {children}
-        </SmoothScrollProvider>
-      )}
+      <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      {showPreloader ? <Preloader /> : null}
     </>
   );
 }

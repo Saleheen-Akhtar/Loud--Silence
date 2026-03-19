@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Play, Pause, ArrowDown } from 'lucide-react';
+import { Play, Pause, ArrowDown, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
-import { useState, useRef } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 
 const heroImages = [
     { src: '/Loud_silence.jpg', alt: 'Loud Silence Portrait', rotate: -5 },
@@ -11,46 +12,88 @@ const heroImages = [
 ];
 
 const roles = [
-    "LYRICIST",
-    "EMCEE",
-    "PERFORMER",
-    "REBEL"
+    'LYRICIST',
+    'EMCEE',
+    'PERFORMER',
+    'REBEL'
 ];
+
+const spotifyTrackUrl = 'https://open.spotify.com/track/0pZ7P7swRSTuaFTmscDxcN?si=d79354287aab4249';
 
 export default function RibbitHero() {
     const [isPlaying, setIsPlaying] = useState(false);
     const [progress, setProgress] = useState(0);
+    const [audioError, setAudioError] = useState<string | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     // Circle properties for the progress ring
-    const radius = 46; // Radius of the circle
+    const radius = 46;
     const circumference = 2 * Math.PI * radius;
 
-    const togglePlay = () => {
-        if (audioRef.current) {
-            if (isPlaying) {
-                audioRef.current.pause();
-            } else {
-                audioRef.current.play();
+    useEffect(() => {
+        const audio = audioRef.current;
+        if (!audio) return;
+
+        const handlePlay = () => {
+            setIsPlaying(true);
+            setAudioError(null);
+        };
+
+        const handlePause = () => {
+            setIsPlaying(false);
+        };
+
+        const handleEnded = () => {
+            setIsPlaying(false);
+            setProgress(0);
+            audio.currentTime = 0;
+        };
+
+        const handleTimeUpdate = () => {
+            const duration = audio.duration;
+            if (!duration || Number.isNaN(duration)) {
+                setProgress(0);
+                return;
             }
-            setIsPlaying(!isPlaying);
-        }
-    };
 
-    const handleTimeUpdate = () => {
-        if (audioRef.current) {
-            const current = audioRef.current.currentTime;
-            const duration = audioRef.current.duration;
-            const p = (current / duration) * 100;
-            setProgress(p);
-        }
-    };
+            const current = audio.currentTime;
+            setProgress((current / duration) * 100);
+        };
 
-    const handleEnded = () => {
-        setIsPlaying(false);
-        setProgress(0);
-        if (audioRef.current) {
-            audioRef.current.currentTime = 0;
+        const handleError = () => {
+            setAudioError('Audio is unavailable right now. Use Spotify instead.');
+            setIsPlaying(false);
+            setProgress(0);
+        };
+
+        audio.addEventListener('play', handlePlay);
+        audio.addEventListener('pause', handlePause);
+        audio.addEventListener('ended', handleEnded);
+        audio.addEventListener('timeupdate', handleTimeUpdate);
+        audio.addEventListener('error', handleError);
+
+        return () => {
+            audio.removeEventListener('play', handlePlay);
+            audio.removeEventListener('pause', handlePause);
+            audio.removeEventListener('ended', handleEnded);
+            audio.removeEventListener('timeupdate', handleTimeUpdate);
+            audio.removeEventListener('error', handleError);
+        };
+    }, []);
+
+    const togglePlay = async () => {
+        const audio = audioRef.current;
+        if (!audio || audioError) return;
+
+        try {
+            if (audio.paused) {
+                await audio.play();
+            } else {
+                audio.pause();
+            }
+        } catch {
+            setAudioError('Playback failed. Try listening on Spotify.');
+            setIsPlaying(false);
         }
     };
 
@@ -59,10 +102,8 @@ export default function RibbitHero() {
             {/* Hidden Audio Element */}
             <audio
                 ref={audioRef}
-                src="/writers_block.mp3"
-                onTimeUpdate={handleTimeUpdate}
-                onEnded={handleEnded}
-                preload="metadata" // Ensure we have duration
+                src={spotifyTrackUrl}
+                preload="metadata"
             />
 
             {/* Top Section: Intro + Images + Play */}
@@ -90,7 +131,7 @@ export default function RibbitHero() {
                             transition={{
                                 duration: 0.8,
                                 delay: index * 0.2,
-                                type: "spring",
+                                type: 'spring',
                                 stiffness: 100
                             }}
                             whileHover={{
@@ -112,26 +153,28 @@ export default function RibbitHero() {
                 </div>
 
                 {/* Play Button */}
-                <div className="lg:col-span-2 flex justify-end lg:justify-center">
+                <div className="lg:col-span-2 flex flex-col justify-end lg:justify-center items-center gap-3">
                     <motion.button
                         initial={{ scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.5, type: "spring" }}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        transition={{ delay: 0.5, type: 'spring' }}
+                        whileHover={audioError ? undefined : { scale: 1.05 }}
+                        whileTap={audioError ? undefined : { scale: 0.95 }}
                         onClick={togglePlay}
-                        className="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-red-600 flex items-center justify-center text-black shadow-lg hover:bg-white hover:text-red-600 transition-colors duration-300 group z-20"
+                        disabled={Boolean(audioError)}
+                        aria-label={audioError ? 'Audio unavailable' : isPlaying ? 'Pause audio' : 'Play audio'}
+                        className="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-red-600 flex items-center justify-center text-black shadow-lg hover:bg-white hover:text-red-600 transition-colors duration-300 group z-20 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {/* Progress Ring */}
                         <svg
                             className="absolute top-0 left-0 w-full h-full -rotate-90 pointer-events-none"
                             viewBox="0 0 100 100"
                         >
-                             <circle
+                            <circle
                                 cx="50"
                                 cy="50"
                                 r={radius}
-                                stroke="currentColor" // Inherits text color (black then red on hover)
+                                stroke="currentColor"
                                 strokeWidth="4"
                                 fill="transparent"
                                 className="opacity-20"
@@ -140,7 +183,7 @@ export default function RibbitHero() {
                                 cx="50"
                                 cy="50"
                                 r={radius}
-                                stroke="currentColor" // Inherits text color
+                                stroke="currentColor"
                                 strokeWidth="4"
                                 fill="transparent"
                                 strokeDasharray={circumference}
@@ -151,15 +194,29 @@ export default function RibbitHero() {
                         </svg>
 
                         {isPlaying ? (
-                             <Pause size={32} fill="currentColor" className="relative z-10" />
+                            <Pause size={32} fill="currentColor" className="relative z-10" />
                         ) : (
-                             <Play size={32} fill="currentColor" className="relative z-10 ml-1" />
+                            <Play size={32} fill="currentColor" className="relative z-10 ml-1" />
                         )}
                     </motion.button>
+
+                    {audioError && (
+                        <div className="text-xs text-red-400 text-center max-w-[180px] flex flex-col items-center gap-2">
+                            <span className="inline-flex items-center gap-1"><AlertCircle size={14} /> {audioError}</span>
+                            <Link
+                                href={spotifyTrackUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline hover:text-white"
+                            >
+                                Open on Spotify
+                            </Link>
+                        </div>
+                    )}
                 </div>
             </div>
 
-            {/* Bottom Section: Big Typography "Ribbit is a..." */}
+            {/* Bottom Section */}
             <div className="w-full max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -198,26 +255,26 @@ export default function RibbitHero() {
 
                 <div className="mt-8 md:mt-12 flex flex-col md:flex-row justify-between items-end">
                     <motion.div
-                         initial={{ opacity: 0 }}
-                         animate={{ opacity: 1 }}
-                         transition={{ delay: 1.5 }}
-                         className="max-w-md text-neutral-400 text-lg leading-relaxed"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 1.5 }}
+                        className="max-w-md text-neutral-400 text-lg leading-relaxed"
                     >
                         Bangalore-based rapper turning pain into poetry and silence into sound.
                     </motion.div>
 
-                     <motion.div
+                    <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
                             duration: 1.5,
                             repeat: Infinity,
-                            repeatType: "reverse"
+                            repeatType: 'reverse'
                         }}
                         className="mt-8 md:mt-0"
-                     >
+                    >
                         <ArrowDown size={32} className="text-red-600" />
-                     </motion.div>
+                    </motion.div>
                 </div>
             </div>
         </section>

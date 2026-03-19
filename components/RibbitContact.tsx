@@ -21,7 +21,9 @@ export default function RibbitContact() {
         subject: '',
         message: '',
         link: '',
-        description: ''
+        description: '',
+        honeypot: '',
+        captchaToken: ''
     });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -44,7 +46,9 @@ export default function RibbitContact() {
                     eventDate: formData.eventDate,
                     budget: formData.budget,
                     details: formData.details
-                }
+                },
+                honeypot: formData.honeypot,
+                captchaToken: formData.captchaToken
             };
         } else if (activeTab === 'demo') {
             payload = {
@@ -54,7 +58,9 @@ export default function RibbitContact() {
                     email: formData.email,
                     link: formData.link,
                     description: formData.description
-                }
+                },
+                honeypot: formData.honeypot,
+                captchaToken: formData.captchaToken
             };
         }
 
@@ -69,7 +75,7 @@ export default function RibbitContact() {
                 setStatus('success');
                 // Clear form
                 setFormData({
-                    name: '', artistName: '', email: '', organization: '', eventType: '', eventDate: '', budget: '', details: '', subject: '', message: '', link: '', description: ''
+                    name: '', artistName: '', email: '', organization: '', eventType: '', eventDate: '', budget: '', details: '', subject: '', message: '', link: '', description: '', honeypot: '', captchaToken: ''
                 });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
@@ -173,6 +179,11 @@ export default function RibbitContact() {
                                 </div>
                                 <InputGroup label="Event Details" name="details" value={formData.details} onChange={handleChange} placeholder="Tell us more about the vibe, venue, and expectations..." textarea />
 
+                                <div className="sr-only" aria-hidden="true">
+                                    <InputGroup label="Leave this field empty" name="honeypot" value={formData.honeypot} onChange={handleChange} placeholder="Leave blank" required={false} />
+                                    <InputGroup label="Captcha Token" name="captchaToken" value={formData.captchaToken} onChange={handleChange} placeholder="Captcha token" required={false} />
+                                </div>
+
                                 <div className="pt-4">
                                     <button type="submit" disabled={status === 'submitting'} className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider disabled:opacity-50">
                                         {status === 'submitting' ? 'Sending...' : 'Send Booking Request'}
@@ -196,6 +207,11 @@ export default function RibbitContact() {
                                 <InputGroup label="Link to Work" name="link" value={formData.link} onChange={handleChange} placeholder="SoundCloud, Google Drive, or Dropbox link..." />
                                 <InputGroup label="Description" name="description" value={formData.description} onChange={handleChange} placeholder="Tell us about the vibe / what you're looking for..." textarea />
 
+                                <div className="sr-only" aria-hidden="true">
+                                    <InputGroup label="Leave this field empty" name="honeypot" value={formData.honeypot} onChange={handleChange} placeholder="Leave blank" required={false} />
+                                    <InputGroup label="Captcha Token" name="captchaToken" value={formData.captchaToken} onChange={handleChange} placeholder="Captcha token" required={false} />
+                                </div>
+
                                 <div className="pt-4">
                                     <button type="submit" disabled={status === 'submitting'} className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider disabled:opacity-50">
                                         {status === 'submitting' ? 'Transmitting...' : 'Submit Demo'}
@@ -218,9 +234,10 @@ interface InputGroupProps {
     name: string;
     value: string;
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+    required?: boolean;
 }
 
-function InputGroup({ label, placeholder, type = "text", textarea = false, name, value, onChange }: InputGroupProps) {
+function InputGroup({ label, placeholder, type = "text", textarea = false, name, value, onChange, required = true }: InputGroupProps) {
     return (
         <div className="space-y-2">
             <label className="block text-sm font-mono text-neutral-400 uppercase tracking-wider">{label}</label>
@@ -232,7 +249,7 @@ function InputGroup({ label, placeholder, type = "text", textarea = false, name,
                     rows={4}
                     placeholder={placeholder}
                     className="w-full bg-transparent border-b border-neutral-700 focus:border-red-600 py-3 text-lg text-white outline-none transition-colors placeholder:text-neutral-700 resize-none"
-                    required
+                    required={required}
                 />
             ) : (
                 <input
@@ -242,7 +259,7 @@ function InputGroup({ label, placeholder, type = "text", textarea = false, name,
                     type={type}
                     placeholder={placeholder}
                     className="w-full bg-transparent border-b border-neutral-700 focus:border-red-600 py-3 text-lg text-white outline-none transition-colors placeholder:text-neutral-700"
-                    required
+                    required={required}
                 />
             )}
         </div>

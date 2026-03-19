@@ -19,7 +19,7 @@ type ValidatedSubmission = {
   captchaToken: string;
 };
 
-const RECIPIENT_EMAIL = 'hhaa.hehe.haha@gmail.com';
+const RECIPIENT_EMAIL = 'loudsilencebangalore@gmail.com';
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const ipRequestStore = new Map<string, number[]>();

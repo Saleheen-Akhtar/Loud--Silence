@@ -102,7 +102,7 @@ export default function RibbitHero() {
             {/* Hidden Audio Element */}
             <audio
                 ref={audioRef}
-                src={spotifyTrackUrl}
+                src="/writers_block.mp3"
                 preload="metadata"
             />
 

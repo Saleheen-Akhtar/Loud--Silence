@@ -24,6 +24,28 @@ const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const ipRequestStore = new Map<string, number[]>();
 
+function cleanupIpRequestStore() {
+  const cutoff = Date.now() - RATE_WINDOW_MS;
+  for (const [ip, timestamps] of ipRequestStore) {
+    if (!Array.isArray(timestamps) || timestamps.length === 0) {
+      ipRequestStore.delete(ip);
+      continue;
+    }
+    let lastValidIndex = timestamps.length - 1;
+    while (lastValidIndex >= 0 && timestamps[lastValidIndex] < cutoff) {
+      lastValidIndex--;
+    }
+    if (lastValidIndex < 0) {
+      ipRequestStore.delete(ip);
+    } else if (lastValidIndex < timestamps.length - 1) {
+      timestamps.length = lastValidIndex + 1;
+    }
+  }
+}
+const ipRequestStoreCleanupInterval = setInterval(cleanupIpRequestStore, RATE_WINDOW_MS);
+(ipRequestStoreCleanupInterval as ReturnType<typeof setInterval>).unref?.();
+
+
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const urlRegex = /^https?:\/\//i;
 
@@ -37,6 +59,7 @@ function addError(errors: ValidationErrors, key: string, message: string) {
 function sanitizePlainText(value: unknown): string {
   if (typeof value !== 'string') return '';
   return value
+    .replace(/[\r\n\t]/g, '')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .trim();
 }
@@ -63,6 +86,7 @@ function getClientIp(request: NextRequest): string {
 }
 
 function isRateLimited(ip: string): boolean {
+  if (ip === 'unknown') return false;
   const now = Date.now();
   const existing = ipRequestStore.get(ip) || [];
   const recentRequests = existing.filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
@@ -125,7 +149,15 @@ function validateUrl(value: string, field: string, errors: ValidationErrors) {
 
 function validateSubmission(payload: ContactPayload): { validated?: ValidatedSubmission; errors: ValidationErrors } {
   const errors: ValidationErrors = {};
-  const type: SubmissionType = payload.type === 'booking' || payload.type === 'demo' ? payload.type : 'contact';
+  let type: SubmissionType;
+  if (payload.type === 'booking' || payload.type === 'demo' || payload.type === 'contact') {
+    type = payload.type;
+  } else {
+    if (typeof payload.type === 'string' && payload.type.trim() !== '') {
+      addError(errors, 'type', 'Must be one of booking, demo, or contact.');
+    }
+    type = 'contact';
+  }
 
   const data = payload.data && typeof payload.data === 'object' ? payload.data : {};
   const normalizedData: Record<string, string> = {};
@@ -182,8 +214,9 @@ function validateSubmission(payload: ContactPayload): { validated?: ValidatedSub
 
 async function verifyCaptcha(token: string, ip: string): Promise<boolean> {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
+  const enforceCaptcha = process.env.RECAPTCHA_ENFORCE === 'true';
 
-  if (!secret) {
+  if (!secret || !enforceCaptcha) {
     // Captcha verification is optional when no secret exists; honeypot + rate-limit still apply.
     return true;
   }
@@ -290,7 +323,22 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const payload = await request.json() as ContactPayload;
+    let payload: ContactPayload;
+    try {
+      payload = (await request.json()) as ContactPayload;
+    } catch (error) {
+      console.warn('Invalid JSON in contact submission', {
+        ip: clientIp,
+        error: error instanceof Error ? error.message : 'Unknown error',
+      });
+      return Response.json(
+        {
+          success: false,
+          message: 'Invalid JSON in request body.',
+        },
+        { status: 400 },
+      );
+    }
     const { validated, errors } = validateSubmission(payload);
 
     if (!validated) {
@@ -336,7 +384,7 @@ export async function POST(request: NextRequest) {
       });
 
       await transporter.sendMail({
-        from: `"${escapeHtml(validated.data.name || validated.data.artistName || 'Site Visitor')}" <${process.env.EMAIL_USER}>`,
+        from: `"${((validated.data.name || validated.data.artistName || 'Site Visitor') as string).replace(/[\r\n<>"]/g, ' ').trim() || 'Site Visitor'}" <${process.env.EMAIL_USER}>`,
         replyTo: validated.data.email,
         to: RECIPIENT_EMAIL,
         subject: content.subject,

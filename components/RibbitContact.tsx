@@ -47,8 +47,7 @@ export default function RibbitContact() {
                     budget: formData.budget,
                     details: formData.details
                 },
-                honeypot: formData.honeypot,
-                captchaToken: formData.captchaToken
+                honeypot: formData.honeypot
             };
         } else if (activeTab === 'demo') {
             payload = {
@@ -59,8 +58,7 @@ export default function RibbitContact() {
                     link: formData.link,
                     description: formData.description
                 },
-                honeypot: formData.honeypot,
-                captchaToken: formData.captchaToken
+                honeypot: formData.honeypot
             };
         }
 
@@ -180,8 +178,8 @@ export default function RibbitContact() {
                                 <InputGroup label="Event Details" name="details" value={formData.details} onChange={handleChange} placeholder="Tell us more about the vibe, venue, and expectations..." textarea />
 
                                 <div className="sr-only" aria-hidden="true">
-                                    <InputGroup label="Leave this field empty" name="honeypot" value={formData.honeypot} onChange={handleChange} placeholder="Leave blank" required={false} />
-                                    <InputGroup label="Captcha Token" name="captchaToken" value={formData.captchaToken} onChange={handleChange} placeholder="Captcha token" required={false} />
+                                    <input type="hidden" name="honeypot" value={formData.honeypot} onChange={handleChange} />
+                                    <input type="hidden" name="captchaToken" value={formData.captchaToken} onChange={handleChange} />
                                 </div>
 
                                 <div className="pt-4">
@@ -208,8 +206,8 @@ export default function RibbitContact() {
                                 <InputGroup label="Description" name="description" value={formData.description} onChange={handleChange} placeholder="Tell us about the vibe / what you're looking for..." textarea />
 
                                 <div className="sr-only" aria-hidden="true">
-                                    <InputGroup label="Leave this field empty" name="honeypot" value={formData.honeypot} onChange={handleChange} placeholder="Leave blank" required={false} />
-                                    <InputGroup label="Captcha Token" name="captchaToken" value={formData.captchaToken} onChange={handleChange} placeholder="Captcha token" required={false} />
+                                    <input type="hidden" name="honeypot" value={formData.honeypot} onChange={handleChange} />
+                                    <input type="hidden" name="captchaToken" value={formData.captchaToken} onChange={handleChange} />
                                 </div>
 
                                 <div className="pt-4">

@@ -2,7 +2,29 @@ import type { Metadata, Viewport } from 'next';
 import '../styles/globals.css';
 import ClientLayout from '../components/ClientLayout';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:4000';
+const siteUrl = (() => {
+  const fallback = 'http://localhost:4000';
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
+  if (!raw) {
+    if (process.env.NODE_ENV === 'production') {
+      return 'https://loudsilence.vercel.app';
+    }
+    return fallback;
+  }
+
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(withScheme);
+    return url.origin;
+  } catch {
+    if (process.env.NODE_ENV === 'production') {
+      return 'https://loudsilence.vercel.app';
+    }
+    return fallback;
+  }
+})();
+
 const siteName = 'LOUD SILENCE';
 const defaultTitle = 'LOUD SILENCE - Life is a free style';
 const defaultDescription = 'Official portfolio of Loud Silence - Hip-hop artist, multilingual freestyler, and trap-metal visionary.';

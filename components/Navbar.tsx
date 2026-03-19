@@ -96,13 +96,13 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
             >
-              <motion.button
+              <motion.span
                 className="hidden md:block border border-white text-white px-6 py-2 font-oswald uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 Listen Now
-              </motion.button>
+              </motion.span>
             </a>
 
             <button
@@ -156,13 +156,13 @@ export default function Navbar() {
                 onClick={() => setIsMenuOpen(false)}
                 className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950 rounded-sm"
               >
-                <motion.button
+                <motion.span
                   className="border border-red-600 text-red-600 px-10 py-4 text-xl font-oswald uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all duration-500"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   Listen Now
-                </motion.button>
+                </motion.span>
               </a>
             </div>
           </motion.div>

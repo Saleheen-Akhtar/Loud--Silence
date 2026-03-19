@@ -2,7 +2,12 @@ import type { NextConfig } from 'next';
 
 const isCspReportOnly = process.env.CSP_REPORT_ONLY !== 'false';
 
-const contentSecurityPolicy = [
+const isProduction = process.env.NODE_ENV === 'production';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || '';
+const isHttpsSiteUrl = siteUrl.startsWith('https://');
+const shouldUpgradeInsecureRequests = isProduction && isHttpsSiteUrl;
+
+const cspDirectives = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -16,14 +21,27 @@ const contentSecurityPolicy = [
   "media-src 'self' blob: https://p.scdn.co",
   "frame-src 'self' https://open.spotify.com https://www.youtube.com https://www.google.com",
   "worker-src 'self' blob:",
-  "upgrade-insecure-requests",
-].join('; ');
+];
+
+if (shouldUpgradeInsecureRequests) {
+  cspDirectives.push('upgrade-insecure-requests');
+}
+
+if (isCspReportOnly) {
+  cspDirectives.push('report-uri /csp-report');
+}
+
+const contentSecurityPolicy = cspDirectives.join('; ');
 
 const securityHeaders = [
-  {
-    key: 'Strict-Transport-Security',
-    value: 'max-age=63072000; includeSubDomains; preload',
-  },
+  ...(isProduction
+    ? [
+        {
+          key: 'Strict-Transport-Security',
+          value: 'max-age=63072000',
+        },
+      ]
+    : []),
   {
     key: 'X-Content-Type-Options',
     value: 'nosniff',

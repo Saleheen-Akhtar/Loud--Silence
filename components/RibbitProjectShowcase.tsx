@@ -42,8 +42,7 @@ export default function RibbitProjectShowcase() {
                 <Link
                     href={releasesLink}
                     className="block rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-                    aria-label="Open music releases page"
-                >
+                    >
                     <motion.div
                         style={{ scale, opacity }}
                         className="relative aspect-video w-full rounded-2xl overflow-hidden bg-neutral-900 group"

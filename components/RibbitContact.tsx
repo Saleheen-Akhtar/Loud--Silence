@@ -47,7 +47,8 @@ export default function RibbitContact() {
                     budget: formData.budget,
                     details: formData.details
                 },
-                honeypot: formData.honeypot
+                honeypot: formData.honeypot,
+                captchaToken: formData.captchaToken
             };
         } else if (activeTab === 'demo') {
             payload = {
@@ -58,7 +59,8 @@ export default function RibbitContact() {
                     link: formData.link,
                     description: formData.description
                 },
-                honeypot: formData.honeypot
+                honeypot: formData.honeypot,
+                captchaToken: formData.captchaToken
             };
         }
 

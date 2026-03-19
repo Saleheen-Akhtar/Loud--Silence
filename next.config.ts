@@ -27,9 +27,6 @@ if (shouldUpgradeInsecureRequests) {
   cspDirectives.push('upgrade-insecure-requests');
 }
 
-if (isCspReportOnly) {
-  cspDirectives.push('report-uri /csp-report');
-}
 
 const contentSecurityPolicy = cspDirectives.join('; ');
 

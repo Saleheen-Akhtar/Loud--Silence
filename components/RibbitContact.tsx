@@ -34,6 +34,8 @@ export default function RibbitContact() {
         e.preventDefault();
         setStatus('submitting');
 
+        const captchaInput = document.querySelector<HTMLInputElement>('input[name="captchaToken"]');
+        const captchaToken = captchaInput?.value || '';
         let payload = {};
         if (activeTab === 'booking') {
             payload = {
@@ -48,7 +50,7 @@ export default function RibbitContact() {
                     details: formData.details
                 },
                 honeypot: formData.honeypot,
-                captchaToken: formData.captchaToken
+                captchaToken
             };
         } else if (activeTab === 'demo') {
             payload = {
@@ -60,7 +62,7 @@ export default function RibbitContact() {
                     description: formData.description
                 },
                 honeypot: formData.honeypot,
-                captchaToken: formData.captchaToken
+                captchaToken
             };
         }
 

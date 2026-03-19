@@ -22,6 +22,24 @@ export default function Navbar() {
     }
   }, []);
 
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
 
   const navLinks = [
     { name: 'Music', href: '/music' },
@@ -48,7 +66,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <Link href="/">
+            <Link href="/" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm">
               <motion.div
                 className="text-2xl font-oswald font-bold tracking-tighter text-white cursor-pointer"
                 whileHover={{ scale: 1.05 }}
@@ -63,7 +81,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`text-lg font-oswald uppercase tracking-wide hover:text-red-600 transition-colors duration-300 ${
+                  className={`text-lg font-oswald uppercase tracking-wide hover:text-red-600 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm ${
                     pathname === item.href ? 'text-red-600' : 'text-neutral-400'
                   }`}
                 >
@@ -76,6 +94,7 @@ export default function Navbar() {
               href="https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl?si=mtLufC8NRk6gr2vtBx0_Vw"
               target="_blank"
               rel="noopener noreferrer"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
             >
               <motion.button
                 className="hidden md:block border border-white text-white px-6 py-2 font-oswald uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-500"
@@ -86,7 +105,13 @@ export default function Navbar() {
               </motion.button>
             </a>
 
-            <button className="md:hidden text-white z-[60]" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
+            <button
+              className="md:hidden text-white z-[60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation-menu"
+            >
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -102,6 +127,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            id="mobile-navigation-menu"
             className="fixed inset-0 bg-neutral-950 z-50 flex flex-col items-center justify-center"
             variants={menuVariants}
             initial="hidden"
@@ -113,7 +139,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`font-oswald text-5xl md:text-7xl uppercase font-bold hover:text-red-600 transition-colors duration-300 ${
+                  className={`font-oswald text-5xl md:text-7xl uppercase font-bold hover:text-red-600 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950 rounded-sm ${
                     pathname === item.href ? 'text-red-600' : 'text-white'
                   }`}
                   onClick={() => setIsMenuOpen(false)}
@@ -128,6 +154,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950 rounded-sm"
               >
                 <motion.button
                   className="border border-red-600 text-red-600 px-10 py-4 text-xl font-oswald uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all duration-500"

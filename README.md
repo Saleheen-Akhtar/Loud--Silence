@@ -34,3 +34,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Dependency hygiene policy
+
+- **Cadence:** dependency/security hygiene runs automatically every Monday at **09:00 UTC** via GitHub Actions (`.github/workflows/ci.yml`).
+- **Checks:** the scheduled run performs:
+  - `npm audit --audit-level=high` (fails the job on high/critical vulnerabilities),
+  - `npm outdated` (reports dependency drift without failing release builds).
+- **Warning policy:** baseline browser mapping warnings are treated as metadata drift. To keep build logs actionable in CI and local builds, `npm run build` sets `BROWSERSLIST_IGNORE_OLD_DATA=1`. Refresh baseline-browser data in planned maintenance windows when registry access is available.

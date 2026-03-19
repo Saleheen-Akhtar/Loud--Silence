@@ -163,7 +163,9 @@ export default function RibbitHero() {
                         onClick={togglePlay}
                         disabled={Boolean(audioError)}
                         aria-label={audioError ? 'Audio unavailable' : isPlaying ? 'Pause audio' : 'Play audio'}
-                        className="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-red-600 flex items-center justify-center text-black shadow-lg hover:bg-white hover:text-red-600 transition-colors duration-300 group z-20 disabled:opacity-50 disabled:cursor-not-allowed"
+                        aria-pressed={isPlaying}
+                        aria-describedby="hero-audio-status"
+                        className="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-red-600 flex items-center justify-center text-black shadow-lg hover:bg-white hover:text-red-600 transition-colors duration-300 group z-20 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-400 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
                     >
                         {/* Progress Ring */}
                         <svg
@@ -201,17 +203,22 @@ export default function RibbitHero() {
                     </motion.button>
 
                     {audioError && (
-                        <div className="text-xs text-red-400 text-center max-w-[180px] flex flex-col items-center gap-2">
+                        <div id="hero-audio-status" role="status" aria-live="polite" className="text-xs text-red-400 text-center max-w-[180px] flex flex-col items-center gap-2">
                             <span className="inline-flex items-center gap-1"><AlertCircle size={14} /> {audioError}</span>
                             <Link
                                 href={spotifyTrackUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="underline hover:text-white"
+                                className="underline hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
                             >
                                 Open on Spotify
                             </Link>
                         </div>
+                    )}
+                    {!audioError && (
+                        <span id="hero-audio-status" className="sr-only" role="status" aria-live="polite">
+                            {isPlaying ? 'Now playing audio preview' : 'Audio preview paused'}
+                        </span>
                     )}
                 </div>
             </div>

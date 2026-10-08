@@ -29,7 +29,7 @@ export default function RibbitFooter() {
                         <div className="w-3 h-3 bg-red-600 rounded-full animate-pulse mb-4 inline-block lg:block" />
                         <h4 className="text-2xl font-bold mb-2 text-white">Current Status</h4>
                         <p className="text-neutral-400">
-                            Cooking up new beats in the studio. Accepting booking inquiries for Winter 2025.
+                            Cooking up new beats in the studio. Accepting booking inquiries for {new Date().getFullYear()}.
                         </p>
                     </div>
 

@@ -14,21 +14,24 @@ export const metadata: Metadata = {
     url: '/music',
     title: 'Music | LOUD SILENCE',
     description: 'Explore Loud Silence music catalog, featured tracks, and embedded players.',
+    images: ['/Loud_silence.jpg'],
   },
   twitter: {
+    card: 'summary_large_image',
     title: 'Music | LOUD SILENCE',
     description: 'Explore Loud Silence music catalog, featured tracks, and embedded players.',
+    images: ['/Loud_silence.jpg'],
   },
 };
 
 export default function MusicPage() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-black text-white overflow-x-clip flex flex-col">
       <Navbar />
       <main className="flex-grow pt-20">
-        <section id="music" className="relative z-30">
+        <div className="relative z-30">
           <MusicSection />
-        </section>
+        </div>
       </main>
       <BackToTopButton />
       <RibbitFooter />

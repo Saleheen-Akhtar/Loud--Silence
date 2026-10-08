@@ -14,21 +14,24 @@ export const metadata: Metadata = {
     url: '/shows',
     title: 'Shows | LOUD SILENCE',
     description: 'Browse Loud Silence shows, gigs, and performance highlights.',
+    images: ['/Loud_silence.jpg'],
   },
   twitter: {
+    card: 'summary_large_image',
     title: 'Shows | LOUD SILENCE',
     description: 'Browse Loud Silence shows, gigs, and performance highlights.',
+    images: ['/Loud_silence.jpg'],
   },
 };
 
 export default function ShowsPage() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-black text-white overflow-x-clip flex flex-col">
       <Navbar />
       <main className="flex-grow pt-20">
-        <section id="shows" className="relative z-30">
+        <div className="relative z-30">
           <PerformanceGrid />
-        </section>
+        </div>
       </main>
       <BackToTopButton />
       <RibbitFooter />

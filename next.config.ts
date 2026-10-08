@@ -13,10 +13,10 @@ const cspDirectives = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' https://www.youtube.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://open.spotify.com",
-  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${!isProduction ? " 'unsafe-eval'" : ''} https://www.youtube.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://open.spotify.com`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https://images.unsplash.com https://i.scdn.co",
-  "font-src 'self' data:",
+  "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://www.google.com https://www.gstatic.com https://open.spotify.com https://api.spotify.com",
   "media-src 'self' blob: https://p.scdn.co",
   "frame-src 'self' https://open.spotify.com https://www.youtube.com https://www.google.com",
@@ -53,7 +53,8 @@ const securityHeaders = [
   },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), autoplay=(self), fullscreen=(self)',
+    value:
+      'camera=(), microphone=(), geolocation=(), autoplay=(self "https://open.spotify.com" "https://www.youtube.com"), fullscreen=(self "https://open.spotify.com" "https://www.youtube.com")',
   },
   {
     key: isCspReportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',

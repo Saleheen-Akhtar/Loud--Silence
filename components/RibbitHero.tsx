@@ -146,6 +146,7 @@ export default function RibbitHero() {
                                 src={img.src}
                                 alt={img.alt}
                                 fill
+                                sizes="(max-width: 768px) 192px, 256px"
                                 className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
                             />
                         </motion.div>

@@ -15,7 +15,7 @@ const cspDirectives = [
   "object-src 'none'",
   `script-src 'self' 'unsafe-inline'${!isProduction ? " 'unsafe-eval'" : ''} https://www.youtube.com https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://open.spotify.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://images.unsplash.com https://i.scdn.co",
+  "img-src 'self' data: blob: https://images.unsplash.com https://i.scdn.co https://i.ytimg.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://www.google.com https://www.gstatic.com https://open.spotify.com https://api.spotify.com",
   "media-src 'self' blob: https://p.scdn.co",
@@ -68,6 +68,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
       },
     ],
   },

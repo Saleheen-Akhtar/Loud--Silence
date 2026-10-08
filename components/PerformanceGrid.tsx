@@ -48,15 +48,14 @@ export default function PerformanceGrid() {
         return (
           show.type === 'Support' ||
           show.type === 'Festival' ||
-          show.type === 'Finalist' ||
-          show.type === 'Showcase'
+          show.type === 'Finalist'
         );
       }
       if (activeFilter === 'CULTURE') {
         return (
           show.type === 'Panelist' ||
           show.type === 'Judge' ||
-          show.type === 'Cypher'
+          show.title.toLowerCase().includes('cypher')
         );
       }
       return true;

@@ -1,95 +1,143 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Disc, Headphones } from 'lucide-react';
 import Link from 'next/link';
 
+const featuredPressings = [
+  {
+    code: 'LS-REC // 01',
+    title: 'Show me to the world',
+    artists: 'Loud Silence × xzeus',
+    year: '2026',
+    tag: 'LATEST SINGLE',
+    cover: '/music/show-me-to-the-world.jpg',
+    languages: 'English / Hindi'
+  },
+  {
+    code: 'LS-REC // 02',
+    title: 'Nadaan',
+    artists: 'Loud Silence (Prod. Kyzer)',
+    year: '2025',
+    tag: 'LEAD SINGLE + VIDEO',
+    cover: '/music/nadaan.jpg',
+    languages: 'Hindi / Urdu'
+  },
+  {
+    code: 'LS-REC // 03',
+    title: 'Overdose',
+    artists: 'Mc Blue × Loud Silence × Vrun',
+    year: '2025',
+    tag: 'COLLABORATION',
+    cover: '/music/overdose.jpg',
+    languages: 'Multilingual'
+  }
+];
+
 export default function RibbitProjectShowcase() {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "end start"]
-    });
+  return (
+    <section className="py-24 md:py-32 bg-black text-white px-4 md:px-8 border-t border-neutral-900">
+      <div className="max-w-7xl mx-auto">
+        {/* Brutalist Section Header */}
+        <motion.div
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-neutral-800 pb-6 mb-14"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-red-500 block mb-2">
+              {'//'} 080 RECORD SHOP &amp; MASTER CONSOLE PREVIEW
+            </span>
+            <h2 className="font-oswald text-4xl md:text-6xl font-bold uppercase tracking-tight leading-none">
+              LATEST <span className="text-red-600">WAX</span> &amp; HEAT
+            </h2>
+          </div>
 
-    const scale = useTransform(scrollYProgress, [0, 0.5], [0.9, 1]);
-    const opacity = useTransform(scrollYProgress, [0, 0.3], [0, 1]);
-    const releasesLink = '/music';
+          <Link
+            href="/music"
+            className="group inline-flex items-center gap-3 bg-red-600 text-black font-oswald uppercase px-6 py-3 text-sm font-bold tracking-wider hover:bg-white transition-colors self-start md:self-auto"
+          >
+            <Headphones size={16} />
+            <span>Enter Full Vinyl Crate (12 Releases)</span>
+            <ArrowUpRight
+              size={17}
+              className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+            />
+          </Link>
+        </motion.div>
 
-    return (
-        <section ref={containerRef} className="py-24 md:py-32 bg-black text-white px-4 md:px-8">
-            <div className="max-w-7xl mx-auto">
-                <motion.div
-                    className="flex justify-between items-end mb-12"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                >
-                    <div>
-                        <h2 className="font-oswald text-4xl md:text-6xl font-bold uppercase mb-2">
-                            Latest <span className="text-red-600">Heat</span>
-                        </h2>
-                        <p className="text-neutral-400 text-lg">Featured Track / Music Video</p>
-                    </div>
-                    <div className="hidden md:block">
-                        <span className="text-sm font-mono text-red-600 border border-red-600/30 px-3 py-1 rounded-full">
-                            NOW STREAMING
-                        </span>
-                    </div>
-                </motion.div>
-
-                <Link
-                    href={releasesLink}
-                    className="block rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-                    >
-                    <motion.div
-                        style={{ scale, opacity }}
-                        className="relative aspect-video w-full rounded-2xl overflow-hidden bg-neutral-900 group"
-                    >
-                        {/* Image Placeholder for Video */}
-                        <Image
-                            src="/silence.webp"
-                            alt="Cover visual for Nadaan by Loud Silence"
-                            fill
-                            sizes="(max-width: 1280px) 100vw, 1280px"
-                            className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                        />
-
-                        {/* Overlay Content */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
-
-                        <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 flex justify-between items-end">
-                            <div>
-                                <h3 className="font-oswald text-3xl md:text-5xl font-bold uppercase mb-2">
-                                    Nadaan <span className="text-red-600">{'//'} Latest Heat</span>
-                                </h3>
-                                <p className="text-neutral-300 max-w-xl">
-                                    Haunting melodic pockets and raw confessional Hindi/Urdu bars (Prod. by Kyzer) — plus the new 2026 single &ldquo;Show me to the world&rdquo;.
-                                </p>
-                            </div>
-
-                            <motion.div
-                                className="bg-white text-black rounded-full p-4 md:p-6"
-                                whileHover={{ rotate: 45, scale: 1.1 }}
-                                aria-hidden="true"
-                            >
-                                <ArrowUpRight size={32} />
-                            </motion.div>
-                        </div>
-                    </motion.div>
-                </Link>
-
-                <div className="mt-12 flex justify-center md:justify-end">
-                    <Link
-                        href={releasesLink}
-                        className="group flex items-center gap-2 text-lg font-oswald uppercase tracking-widest hover:text-red-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
-                    >
-                        See All Releases
-                        <ArrowUpRight size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    </Link>
+        {/* 3-Card Brutalist Vinyl Sleeve Teaser Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {featuredPressings.map((item, idx) => (
+            <motion.div
+              key={item.code}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.08 }}
+            >
+              <Link
+                href="/music"
+                className="group block border-2 border-neutral-800 hover:border-red-600 bg-neutral-950 p-5 transition-all duration-300 hover:-translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800 pb-2.5 mb-4">
+                  <span className="text-red-500 font-bold">{item.code}</span>
+                  <span>{item.tag}</span>
                 </div>
-            </div>
-        </section>
-    );
+
+                {/* Sleeve + Peeking Vinyl Record */}
+                <div className="relative aspect-square w-full mb-5 pt-2 pr-7">
+                  <div
+                    className="absolute top-2 right-0 w-[84%] aspect-square rounded-full border border-neutral-700 shadow-2xl transition-all duration-500 flex items-center justify-center translate-x-1 group-hover:translate-x-3.5 group-hover:-translate-y-1.5 group-hover:rotate-45"
+                    style={{
+                      background:
+                        'repeating-radial-gradient(circle at center, #090909 0px, #090909 2px, #202020 3px, #090909 4px)'
+                    }}
+                  >
+                    <div className="w-[34%] h-[34%] rounded-full bg-red-600 border-2 border-black flex items-center justify-center">
+                      <div className="h-2.5 w-2.5 rounded-full bg-black border border-neutral-300" />
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 w-[90%] h-[96%] border border-neutral-700 bg-neutral-900 overflow-hidden shadow-[10px_10px_25px_rgba(0,0,0,0.9)]">
+                    <Image
+                      src={item.cover}
+                      alt={`Cover art for ${item.title} by Loud Silence`}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 360px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2 bottom-2 right-0 w-1 bg-neutral-200/75"
+                    />
+                  </div>
+                </div>
+
+                <div className="border-t-2 border-neutral-800 pt-4 flex items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 block">
+                      {item.languages} • {item.year}
+                    </span>
+                    <h3 className="font-oswald text-2xl font-bold uppercase text-white group-hover:text-red-500 transition-colors truncate mt-0.5">
+                      {item.title}
+                    </h3>
+                    <p className="font-mono text-xs text-neutral-400 truncate mt-0.5">
+                      {item.artists}
+                    </p>
+                  </div>
+
+                  <span className="h-9 w-9 border border-neutral-800 group-hover:border-red-600 group-hover:bg-red-600 text-neutral-400 group-hover:text-black flex items-center justify-center transition-colors shrink-0">
+                    <Disc size={16} />
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

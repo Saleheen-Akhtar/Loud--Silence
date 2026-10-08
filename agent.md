@@ -184,24 +184,36 @@ The website is production-ready with:
 
 Artist Spotify Profile: https://open.spotify.com/artist/7rpgKYrHf6PqwG0ancMOVl
 
-## Performance Venues Featured
-1. **Red Bull Spotlight 2020** - Bangalore (Nov 2020) - Featured
-   - 10,000+ attendees, Runner-up finish
+## Performance Venues & Milestones Featured
+1. **Project DEFY — "Festival of Defiance" Panel** - Bangalore Creative Circus, Bangalore (Oct 2026)
+   - Panelist: *"How Rap Became an Alternate Career"*
 
-2. **Opening for Divine** - UB City, Bangalore (Mar 2021) - Popular
-   - 5,000+ attendees, Gully Gang collaboration
+2. **MAX URB_N × Wanandaf: The Rap Hunt** - Concept01, Koramangala, Bangalore (Sep 2026)
+   - Official `@max_urban` Brand Collaboration & Rap Competition Judge
 
-3. **With Seedhe Maut** - GYLT, Bangalore (Aug 2021) - Recent
-   - 3,500+ attendees, ₹ Tour
+3. **The Humming Tree Return (LURU #5: The Music Edit Finale)** - Indiranagar, Bangalore (Sep 2026)
+   - Featured in *LURU Magazine* Issue #5 & Headline Live Act (CBP & Co)
 
-4. **NH7 Weekender** - Pune (Dec 2021)
-   - 15,000+ attendees, Main stage headline
+4. **Opening for French Montana** - Royal Stag BoomBox, Hyderabad (Aug 2026)
+   - International Headline Support
 
-5. **Vh1 Supersonic** - Goa (Feb 2022)
-   - 8,000+ attendees, International collaboration
+5. **#BBQ1 — First Battle League of Karnataka** - Kesari Studio, Koramangala, Bangalore (Jul 2026)
+   - Wanandaf Battle Rap & Hip-Hop Showcase Headliner
 
-6. **Mumbai Hip-Hop Festival** - Mumbai (May 2022)
-   - 12,000+ attendees, Battle royale winner
+6. **Royal Stag "Live It Large" Tour** - 5 Cities, India (2021–2024)
+   - 20,000+ attendees, 3 consecutive years with Graffiti Crew
+
+7. **Opening for Seedhe Maut** - Gylt & Fandom, Bangalore (2023)
+   - 3,500+ attendees, Sold Out
+
+8. **Goa Hip-Hop Festival & Serendipity Arts Festival** - Goa (2022)
+   - 5,000+ attendees, Main Stage & Featured Live Act
+
+9. **Red Bull Spotlight Finale & Red Bull BC One** - Bangalore / Mumbai (2020–2021)
+   - 10,000+ reach, Bangalore Winner & National Finalist
+
+10. **Opening for Divine (Gully Gang), Ayushmann Khurrana & Chris Gayle** - UB City / Sunday Soul Sante / Virginia Mall, Bangalore (2019)
+    - 5,000–10,000+ attendees per show
 
 ## Environment Variables
 ```

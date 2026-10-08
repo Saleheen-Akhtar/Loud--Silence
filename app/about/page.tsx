@@ -14,21 +14,24 @@ export const metadata: Metadata = {
     url: '/about',
     title: 'About | LOUD SILENCE',
     description: 'Discover the story, style, and background behind Loud Silence.',
+    images: ['/Loud_silence.jpg'],
   },
   twitter: {
+    card: 'summary_large_image',
     title: 'About | LOUD SILENCE',
     description: 'Discover the story, style, and background behind Loud Silence.',
+    images: ['/Loud_silence.jpg'],
   },
 };
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-black text-white overflow-x-clip flex flex-col">
       <Navbar />
       <main className="flex-grow pt-20">
-        <section id="about" className="relative z-30">
+        <div className="relative z-30">
           <AboutSection />
-        </section>
+        </div>
       </main>
       <BackToTopButton />
       <RibbitFooter />

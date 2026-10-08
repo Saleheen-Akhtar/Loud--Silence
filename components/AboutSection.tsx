@@ -4,16 +4,24 @@ import { motion } from 'framer-motion';
 import { Trophy, Mic, Award, GitBranch, Users, Star } from 'lucide-react';
 import Image from 'next/image';
 
+const languages = [
+  { name: 'English', script: 'Global Flow' },
+  { name: 'Hindi', script: 'हिंदी' },
+  { name: 'Kannada', script: 'ಕನ್ನಡ' },
+  { name: 'Bengali', script: 'বাংলা' },
+  { name: 'Dakhni', script: 'دکنی' },
+];
+
 const accolades = [
   {
     icon: <Trophy size={32} />,
     title: "Competition Veteran",
-    description: "Finalist at Red Bull Spotlight and Runner Up in Raftaar's 'Oho Scene Change' competition."
+    description: "Bangalore Winner & National Finalist at Red Bull Spotlight, and Runner Up in Raftaar's 'Oho Scene Change' competition."
   },
   {
     icon: <Mic size={32} />,
     title: "Stage Presence",
-    description: "Opened for Ayushmann Khurrana, Chris Gayle, Divine, Seedhe Maut, and Gully Gang."
+    description: "Opened for French Montana, Seedhe Maut, Divine (Gully Gang), Ayushmann Khurrana, and Chris Gayle, and returned to headline The Humming Tree after a decade."
   },
   {
     icon: <GitBranch size={32} />,
@@ -22,18 +30,18 @@ const accolades = [
   },
   {
     icon: <Users size={32} />,
-    title: "Community First",
-    description: "Founded 'The Umbrella Project' and 'Indian Rap League', connecting lyricists and raising relief funds."
+    title: "Community & Battle Leagues",
+    description: "Headlined #BBQ1 (Wanandaf)—Karnataka's first battle rap league—and founded 'The Umbrella Project' and 'Indian Rap League'."
   },
   {
     icon: <Award size={32} />,
-    title: "Elite Company",
-    description: "Performed alongside OGs at Goa Hip-Hop Festival, Red Bull BC One, and Serendipity Art Festival."
+    title: "Records, Press & Charts",
+    description: "Featured in LURU Magazine (Issue #5: The Music Edit), Guinness World Record participant (track '7500'), iTunes Top 100 artist, and performer at Goa Hip-Hop Festival, Red Bull BC One, and Serendipity Arts Festival."
   },
   {
     icon: <Star size={32} />,
-    title: "Judge & Mentor",
-    description: "Respected judge for numerous rap battles. Featured on the BKP album and collaborates globally."
+    title: "Judge, Panelist & Brands",
+    description: "Brand collaboration with MAX URB_N (@max_urban), judged two major rap competitions (including The Rap Hunt), and panelist with Project DEFY on 'How Rap Became an Alternate Career'."
   }
 ];
 
@@ -42,7 +50,7 @@ export default function AboutSection() {
     <section className="bg-black text-white" id="about">
 
         {/* Hero Banner - Text Only */}
-        <div className="pt-32 pb-16 px-4 md:px-8 max-w-7xl mx-auto border-b border-neutral-800">
+        <div className="pt-24 pb-16 px-4 md:px-8 max-w-7xl mx-auto border-b border-neutral-800">
              <motion.h1
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -73,12 +81,13 @@ export default function AboutSection() {
                                 src="/Loud_silence.jpg"
                                 alt="Loud Silence Portrait"
                                 fill
+                                sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="object-cover"
                             />
                             <div className="absolute inset-0 border border-white/10" />
                         </div>
                         <div className="mt-4 flex justify-between items-center font-mono text-xs text-neutral-500 uppercase">
-                            <span>Est. 199X</span>
+                            <span>Est. 2014</span>
                             <span>Bangalore, IN</span>
                         </div>
                     </div>
@@ -86,18 +95,47 @@ export default function AboutSection() {
 
                 {/* Text Side */}
                 <div className="space-y-12 text-lg md:text-xl text-neutral-400 leading-relaxed font-light">
-                    <p>
+                    <div>
                         <strong className="text-white font-oswald uppercase text-2xl block mb-2">Origin</strong>
-                        Born and raised in the raw, unfiltered lanes of Cottonpet, Bangalore, Shubhankar Das carries the spirit of struggle in every verse. Growing up misunderstood, he shaped his own vision of truth through words and rhythm.
-                    </p>
-                    <p>
+                        <p>
+                            Born and raised in the raw, unfiltered lanes of Cottonpet, Bangalore, Shubhankar Das carries the spirit of struggle in every verse. Growing up misunderstood, he shaped his own vision of truth through words and rhythm.
+                        </p>
+                    </div>
+                    <div>
                         <strong className="text-white font-oswald uppercase text-2xl block mb-2">Resistance</strong>
-                        Rejection didn&apos;t break him—it fueled him. Instead of fighting with rage, he chose mastery. He learned the language he was shunned for until it became his strongest weapon.
-                    </p>
-                    <p>
+                        <p>
+                            Rejection didn&apos;t break him—it fueled him. Instead of fighting with rage, he chose mastery. He learned the language he was shunned for until it became his strongest weapon.
+                        </p>
+                    </div>
+                    <div>
                         <strong className="text-white font-oswald uppercase text-2xl block mb-2">Evolution</strong>
-                        From Mc Zombii to <span className="text-red-600">Loud Silence</span>. The rage and rebellion evolved into reflection and wisdom. A symbol of growth, maturity, and truth.
-                    </p>
+                        <p>
+                            From Mc Zombii to <span className="text-red-600">Loud Silence</span>. The rage and rebellion evolved into reflection and wisdom. A symbol of growth, maturity, and truth.
+                        </p>
+                    </div>
+                    <div className="pt-4 border-t border-neutral-800">
+                        <strong className="text-white font-oswald uppercase text-2xl block mb-4">
+                            Multilingual <span className="text-red-600">Fusion</span>
+                        </strong>
+                        <p className="mb-6 text-base md:text-lg text-neutral-400">
+                            Pioneering a 5-language lyrical flow across Indian hip-hop and trap-metal:
+                        </p>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            {languages.map((lang) => (
+                                <div
+                                    key={lang.name}
+                                    className="border border-neutral-800 bg-neutral-950 px-4 py-3 hover:border-red-600/60 transition-colors"
+                                >
+                                    <span className="block font-oswald uppercase text-white text-base tracking-wide">
+                                        {lang.name}
+                                    </span>
+                                    <span className="block font-mono text-xs text-red-600 mt-0.5">
+                                        {lang.script}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

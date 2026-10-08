@@ -50,8 +50,9 @@ export default function RibbitProjectShowcase() {
                         {/* Image Placeholder for Video */}
                         <Image
                             src="/silence.webp"
-                            alt="Cover art for Shadows in the Light"
+                            alt="Cover visual for Nadaan by Loud Silence"
                             fill
+                            sizes="(max-width: 1280px) 100vw, 1280px"
                             className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                         />
 
@@ -61,10 +62,10 @@ export default function RibbitProjectShowcase() {
                         <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 flex justify-between items-end">
                             <div>
                                 <h3 className="font-oswald text-3xl md:text-5xl font-bold uppercase mb-2">
-                                    Shadows in the <span className="text-red-600">Light</span>
+                                    Nadaan <span className="text-red-600">{'//'} Latest Heat</span>
                                 </h3>
                                 <p className="text-neutral-300 max-w-xl">
-                                    The latest single bringing raw emotion and heavy bars. Produced by Shubhankar Das.
+                                    Haunting melodic pockets and raw confessional Hindi/Urdu bars (Prod. by Kyzer) — plus the new 2026 single &ldquo;Show me to the world&rdquo;.
                                 </p>
                             </div>
 

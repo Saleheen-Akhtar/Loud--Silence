@@ -7,7 +7,6 @@ import RibbitContact from '../components/RibbitContact';
 import RibbitFooter from '../components/RibbitFooter';
 
 export const metadata: Metadata = {
-  title: 'Home',
   alternates: {
     canonical: '/',
   },

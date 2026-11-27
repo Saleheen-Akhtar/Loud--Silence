@@ -7,6 +7,7 @@ import ConstellationBackground from './ConstellationBackground';
 export default function RibbitContact() {
     const [activeTab, setActiveTab] = useState<'booking' | 'demo'>('booking');
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+    const [errorMessage, setErrorMessage] = useState<string>('Transmission Failed. Check your connection.');
 
     // State for all forms (shared state for simplicity)
     const [formData, setFormData] = useState({
@@ -33,9 +34,10 @@ export default function RibbitContact() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('submitting');
+        setErrorMessage('Transmission Failed. Check your connection.');
 
         const captchaInput = document.querySelector<HTMLInputElement>('input[name="captchaToken"]');
-        const captchaToken = captchaInput?.value || '';
+        const captchaToken = captchaInput?.value || formData.captchaToken || '';
         let payload = {};
         if (activeTab === 'booking') {
             payload = {
@@ -81,10 +83,13 @@ export default function RibbitContact() {
                 });
                 setTimeout(() => setStatus('idle'), 5000);
             } else {
+                const errData = (await res.json().catch(() => null)) as { message?: string } | null;
+                setErrorMessage(errData?.message || 'Transmission Failed. Check your inputs and try again.');
                 setStatus('error');
             }
         } catch (error) {
             console.error(error);
+            setErrorMessage('Transmission Failed. Check your connection.');
             setStatus('error');
         }
     };
@@ -149,7 +154,7 @@ export default function RibbitContact() {
                             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                             className="mb-8 p-4 bg-red-900/20 border border-red-500/50 text-red-400 text-center rounded-xl font-mono uppercase tracking-widest"
                         >
-                            Transmission Failed. Check your connection.
+                            {errorMessage}
                         </motion.div>
                     )}
                 </AnimatePresence>
@@ -181,10 +186,12 @@ export default function RibbitContact() {
                                 </div>
                                 <InputGroup label="Event Details" name="details" value={formData.details} onChange={handleChange} placeholder="Tell us more about the vibe, venue, and expectations..." textarea />
 
-                                <div className="sr-only" aria-hidden="true">
-                                    <input type="hidden" name="honeypot" value={formData.honeypot} onChange={handleChange} />
-                                    <input type="hidden" name="captchaToken" value={formData.captchaToken} onChange={handleChange} />
-                                </div>
+                                <BotTrapFields
+                                    formKey="booking"
+                                    honeypot={formData.honeypot}
+                                    captchaToken={formData.captchaToken}
+                                    onChange={handleChange}
+                                />
 
                                 <div className="pt-4">
                                     <button type="submit" disabled={status === 'submitting'} className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider disabled:opacity-50">
@@ -209,10 +216,12 @@ export default function RibbitContact() {
                                 <InputGroup label="Link to Work" name="link" value={formData.link} onChange={handleChange} placeholder="SoundCloud, Google Drive, or Dropbox link..." />
                                 <InputGroup label="Description" name="description" value={formData.description} onChange={handleChange} placeholder="Tell us about the vibe / what you're looking for..." textarea />
 
-                                <div className="sr-only" aria-hidden="true">
-                                    <input type="hidden" name="honeypot" value={formData.honeypot} onChange={handleChange} />
-                                    <input type="hidden" name="captchaToken" value={formData.captchaToken} onChange={handleChange} />
-                                </div>
+                                <BotTrapFields
+                                    formKey="demo"
+                                    honeypot={formData.honeypot}
+                                    captchaToken={formData.captchaToken}
+                                    onChange={handleChange}
+                                />
 
                                 <div className="pt-4">
                                     <button type="submit" disabled={status === 'submitting'} className="w-full bg-white text-black font-oswald uppercase text-xl py-4 rounded-xl hover:bg-red-600 hover:text-white transition-colors duration-300 font-bold tracking-wider disabled:opacity-50">
@@ -264,6 +273,34 @@ function InputGroup({ label, placeholder, type = "text", textarea = false, name,
                     required={required}
                 />
             )}
+        </div>
+    );
+}
+
+function BotTrapFields({
+    formKey,
+    honeypot,
+    captchaToken,
+    onChange,
+}: {
+    formKey: string;
+    honeypot: string;
+    captchaToken: string;
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}) {
+    return (
+        <div className="sr-only" aria-hidden="true">
+            <label htmlFor={`honeypot-${formKey}`}>Leave this field empty</label>
+            <input
+                id={`honeypot-${formKey}`}
+                type="text"
+                name="honeypot"
+                value={honeypot}
+                onChange={onChange}
+                tabIndex={-1}
+                autoComplete="off"
+            />
+            <input type="hidden" name="captchaToken" value={captchaToken} onChange={onChange} />
         </div>
     );
 }

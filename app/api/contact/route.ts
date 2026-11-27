@@ -1,5 +1,14 @@
 import { NextRequest } from 'next/server';
-import nodemailer from 'nodemailer';
+import {
+  EMAIL_REGEX,
+  URL_REGEX,
+  createIpRateLimiter,
+  escapeHtml,
+  formatMultilineForHtml,
+  getClientIp,
+  sanitizePlainText,
+  sendAdminEmail,
+} from '../../../lib/apiSecurity';
 
 type SubmissionType = 'booking' | 'demo' | 'contact';
 
@@ -19,35 +28,10 @@ type ValidatedSubmission = {
   captchaToken: string;
 };
 
-const RECIPIENT_EMAIL = 'loudsilencebangalore@gmail.com';
-const RATE_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 5;
-const ipRequestStore = new Map<string, number[]>();
-
-function cleanupIpRequestStore() {
-  const cutoff = Date.now() - RATE_WINDOW_MS;
-  for (const [ip, timestamps] of ipRequestStore) {
-    if (!Array.isArray(timestamps) || timestamps.length === 0) {
-      ipRequestStore.delete(ip);
-      continue;
-    }
-    let lastValidIndex = timestamps.length - 1;
-    while (lastValidIndex >= 0 && timestamps[lastValidIndex] < cutoff) {
-      lastValidIndex--;
-    }
-    if (lastValidIndex < 0) {
-      ipRequestStore.delete(ip);
-    } else if (lastValidIndex < timestamps.length - 1) {
-      timestamps.length = lastValidIndex + 1;
-    }
-  }
-}
-const ipRequestStoreCleanupInterval = setInterval(cleanupIpRequestStore, RATE_WINDOW_MS);
-(ipRequestStoreCleanupInterval as ReturnType<typeof setInterval>).unref?.();
-
-
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const urlRegex = /^https?:\/\//i;
+const rateLimiter = createIpRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 5,
+});
 
 function addError(errors: ValidationErrors, key: string, message: string) {
   if (!errors[key]) {
@@ -56,58 +40,13 @@ function addError(errors: ValidationErrors, key: string, message: string) {
   errors[key].push(message);
 }
 
-function sanitizePlainText(value: unknown): string {
-  if (typeof value !== 'string') return '';
-  return value
-    .replace(/[\r\n\t]/g, '')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-    .trim();
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function formatMultilineForHtml(value: string): string {
-  return escapeHtml(value).replace(/\n/g, '<br/>');
-}
-
-function getClientIp(request: NextRequest): string {
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  if (forwardedFor) {
-    return forwardedFor.split(',')[0]?.trim() || 'unknown';
-  }
-  return request.headers.get('x-real-ip') || 'unknown';
-}
-
-function isRateLimited(ip: string): boolean {
-  if (ip === 'unknown') return false;
-  const now = Date.now();
-  const existing = ipRequestStore.get(ip) || [];
-  const recentRequests = existing.filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
-
-  if (recentRequests.length >= RATE_LIMIT_MAX_REQUESTS) {
-    ipRequestStore.set(ip, recentRequests);
-    return true;
-  }
-
-  recentRequests.push(now);
-  ipRequestStore.set(ip, recentRequests);
-  return false;
-}
-
 function validateRequiredString(
   data: Record<string, unknown>,
   field: string,
   errors: ValidationErrors,
-  { maxLength = 5000 }: { maxLength?: number } = {},
+  { maxLength = 5000, allowNewlines = false }: { maxLength?: number; allowNewlines?: boolean } = {},
 ): string {
-  const value = sanitizePlainText(data[field]);
+  const value = sanitizePlainText(data[field], { allowNewlines });
   if (!value) {
     addError(errors, field, 'This field is required.');
     return '';
@@ -124,9 +63,9 @@ function validateOptionalString(
   data: Record<string, unknown>,
   field: string,
   errors: ValidationErrors,
-  { maxLength = 5000 }: { maxLength?: number } = {},
+  { maxLength = 5000, allowNewlines = false }: { maxLength?: number; allowNewlines?: boolean } = {},
 ): string {
-  const value = sanitizePlainText(data[field]);
+  const value = sanitizePlainText(data[field], { allowNewlines });
 
   if (value.length > maxLength) {
     addError(errors, field, `Must be at most ${maxLength} characters.`);
@@ -136,13 +75,13 @@ function validateOptionalString(
 }
 
 function validateEmail(value: string, field: string, errors: ValidationErrors) {
-  if (value && !emailRegex.test(value)) {
+  if (value && !EMAIL_REGEX.test(value)) {
     addError(errors, field, 'Must be a valid email address.');
   }
 }
 
 function validateUrl(value: string, field: string, errors: ValidationErrors) {
-  if (value && !urlRegex.test(value)) {
+  if (value && !URL_REGEX.test(value)) {
     addError(errors, field, 'Must be a valid URL starting with http:// or https://.');
   }
 }
@@ -171,7 +110,7 @@ function validateSubmission(payload: ContactPayload): { validated?: ValidatedSub
     normalizedData.eventType = validateOptionalString(data, 'eventType', errors, { maxLength: 120 });
     normalizedData.eventDate = validateOptionalString(data, 'eventDate', errors, { maxLength: 40 });
     normalizedData.budget = validateOptionalString(data, 'budget', errors, { maxLength: 80 });
-    normalizedData.details = validateRequiredString(data, 'details', errors, { maxLength: 4000 });
+    normalizedData.details = validateRequiredString(data, 'details', errors, { maxLength: 4000, allowNewlines: true });
   } else if (type === 'demo') {
     normalizedData.artistName = validateRequiredString(data, 'artistName', errors, { maxLength: 120 });
     normalizedData.email = validateRequiredString(data, 'email', errors, { maxLength: 200 });
@@ -180,14 +119,14 @@ function validateSubmission(payload: ContactPayload): { validated?: ValidatedSub
     normalizedData.link = validateRequiredString(data, 'link', errors, { maxLength: 1024 });
     validateUrl(normalizedData.link, 'link', errors);
 
-    normalizedData.description = validateOptionalString(data, 'description', errors, { maxLength: 4000 });
+    normalizedData.description = validateOptionalString(data, 'description', errors, { maxLength: 4000, allowNewlines: true });
   } else {
     normalizedData.name = validateRequiredString(data, 'name', errors, { maxLength: 120 });
     normalizedData.email = validateRequiredString(data, 'email', errors, { maxLength: 200 });
     validateEmail(normalizedData.email, 'email', errors);
 
     normalizedData.subject = validateOptionalString(data, 'subject', errors, { maxLength: 200 });
-    normalizedData.message = validateRequiredString(data, 'message', errors, { maxLength: 4000 });
+    normalizedData.message = validateRequiredString(data, 'message', errors, { maxLength: 4000, allowNewlines: true });
   }
 
   const honeypot = sanitizePlainText(payload.honeypot || '');
@@ -313,12 +252,20 @@ function buildMessageContent(submission: ValidatedSubmission) {
 
 export async function POST(request: NextRequest) {
   const clientIp = getClientIp(request);
+  const rateLimit = rateLimiter.check(clientIp);
 
-  if (isRateLimited(clientIp)) {
+  if (rateLimit.limited) {
     console.warn('Contact submission rate-limited', { ip: clientIp });
     return Response.json(
       { success: false, message: 'Too many requests. Please try again shortly.' },
-      { status: 429 },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': String(rateLimit.retryAfterSeconds),
+          'X-RateLimit-Limit': String(rateLimiter.maxRequests),
+          'X-RateLimit-Remaining': '0',
+        },
+      },
     );
   }
 
@@ -339,6 +286,22 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
+
+    // Silently discard automated spam bots that populate the hidden honeypot field.
+    if (sanitizePlainText(payload.honeypot || '')) {
+      console.warn('Spam bot discarded via honeypot', { ip: clientIp });
+      return Response.json(
+        { success: true, message: 'Received successfully' },
+        {
+          status: 200,
+          headers: {
+            'X-RateLimit-Limit': String(rateLimiter.maxRequests),
+            'X-RateLimit-Remaining': String(rateLimit.remaining),
+          },
+        },
+      );
+    }
+
     const { validated, errors } = validateSubmission(payload);
 
     if (!validated) {
@@ -374,37 +337,25 @@ export async function POST(request: NextRequest) {
 
     const content = buildMessageContent(validated);
 
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS,
+    await sendAdminEmail({
+      senderName: validated.data.name || validated.data.artistName || 'Site Visitor',
+      replyTo: validated.data.email,
+      subject: content.subject,
+      text: content.text,
+      html: content.html,
+      meta: { ip: clientIp, type: validated.type },
+    });
+
+    return Response.json(
+      { success: true, message: 'Received successfully' },
+      {
+        status: 200,
+        headers: {
+          'X-RateLimit-Limit': String(rateLimiter.maxRequests),
+          'X-RateLimit-Remaining': String(rateLimit.remaining),
         },
-      });
-
-      await transporter.sendMail({
-        from: `"${((validated.data.name || validated.data.artistName || 'Site Visitor') as string).replace(/[\r\n<>"]/g, ' ').trim() || 'Site Visitor'}" <${process.env.EMAIL_USER}>`,
-        replyTo: validated.data.email,
-        to: RECIPIENT_EMAIL,
-        subject: content.subject,
-        text: content.text,
-        html: content.html,
-      });
-
-      console.info('Contact email sent', {
-        ip: clientIp,
-        type: validated.type,
-      });
-    } else {
-      console.warn('SMTP credentials missing; email send skipped', {
-        ip: clientIp,
-        type: validated.type,
-        subject: content.subject,
-      });
-    }
-
-    return Response.json({ success: true, message: 'Received successfully' }, { status: 200 });
+      },
+    );
   } catch (error) {
     console.error('Contact API error', {
       ip: clientIp,

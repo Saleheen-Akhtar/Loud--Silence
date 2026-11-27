@@ -45,6 +45,7 @@ export default function Navbar() {
     { name: 'Music', href: '/music' },
     { name: 'Shows', href: '/shows' },
     { name: 'About', href: '/about' },
+    { name: 'Support', href: '/support' },
     { name: 'Contact', href: '/contact' }
   ];
 

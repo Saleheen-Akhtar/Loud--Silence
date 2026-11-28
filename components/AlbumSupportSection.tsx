@@ -8,13 +8,13 @@ import {
   Check,
   RefreshCw,
   ArrowUpRight,
-  Disc,
-  Ticket,
-  Gift,
+  ArrowRight,
   ShieldCheck,
   AlertTriangle,
 } from 'lucide-react';
 import ConstellationBackground from './ConstellationBackground';
+import FilmGrainOverlay from './FilmGrainOverlay';
+import { VAULT_STORAGE_KEY, type VaultEntry } from './AdminVaultClient';
 
 const DEFAULT_UPI_ID = process.env.NEXT_PUBLIC_UPI_ID || 'loudsilencebangalore@oksbi';
 const DEFAULT_UPI_NAME = process.env.NEXT_PUBLIC_UPI_NAME || 'Loud Silence';
@@ -25,24 +25,24 @@ const PRESET_AMOUNTS = [100, 250, 500, 1000, 2500];
 const mysteryPerks = [
   {
     id: '01',
-    icon: Disc,
-    title: 'Unreleased Song Prototype',
-    tag: 'Vault Audio',
-    description: 'Raw studio drafts, alternate hooks, or unreleased cuts before they ever hit streaming platforms.',
+    title: 'Vault-Only Song Cut',
+    tags: ['Never On Streaming', 'Studio Prototype', 'Vault Exclusive'],
+    description:
+      'An alternate version or raw studio prototype of the song that will NEVER see Spotify, Apple Music, or any streaming platform.',
   },
   {
     id: '02',
-    icon: Ticket,
     title: 'Show Guestlist Pass',
-    tag: 'Limited Seats',
-    description: 'Door spots when the next Bengaluru show guestlist opens, or priority access for future live sets.',
+    tags: ['Bengaluru', 'Limited Seats', 'Door Entry'],
+    description:
+      'Door spots when the next live show guestlist opens, or priority access for upcoming shows.',
   },
   {
     id: '03',
-    icon: Gift,
     title: 'Surprise Studio Drop',
-    tag: 'Mystery Reward',
-    description: 'Curated vault drops—official album credits, acapella stems, or early pre-release listening access.',
+    tags: ['Album Credits', 'Stems', 'Listening Pass'],
+    description:
+      'Curated vault drops—official album credits, acapella stems, or early pre-release listening access.',
   },
 ];
 
@@ -62,6 +62,7 @@ export default function AlbumSupportSection() {
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copiedUpi, setCopiedUpi] = useState<boolean>(false);
   const [copiedRef, setCopiedRef] = useState<boolean>(false);
+  const [hoveredPerkIndex, setHoveredPerkIndex] = useState<number | null>(null);
 
   // Donor confirmation state
   const [name, setName] = useState<string>('');
@@ -76,7 +77,6 @@ export default function AlbumSupportSection() {
 
   const customInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Generate unique Order Ref asynchronously on client mount to avoid SSR hydration mismatch
   useEffect(() => {
     const timer = setTimeout(() => {
       setOrderRef(generateOrderRef());
@@ -189,12 +189,34 @@ export default function AlbumSupportSection() {
       } | null;
 
       if (res.ok) {
-        setConfirmedRef(data?.orderRef || orderRef);
+        const finalRef = data?.orderRef || orderRef;
+        setConfirmedRef(finalRef);
         setPreviewConfirmUrl(data?.previewConfirmUrl || '');
         setStatus('success');
         setStatusMessage(
           data?.message || 'Payment notice recorded. Your Mystery Reward will be emailed once verified.',
         );
+        try {
+          const existingRaw = localStorage.getItem(VAULT_STORAGE_KEY);
+          const existing = existingRaw ? (JSON.parse(existingRaw) as VaultEntry[]) : [];
+          const newEntry: VaultEntry = {
+            id: `sub-${Date.now()}`,
+            orderRef: finalRef,
+            name: name.trim(),
+            email: email.trim(),
+            amount: parsedAmount,
+            utr: utr.trim(),
+            note: note.trim() || undefined,
+            timeAgo: 'Just now',
+            status: 'pending',
+          };
+          localStorage.setItem(
+            VAULT_STORAGE_KEY,
+            JSON.stringify([newEntry, ...(Array.isArray(existing) ? existing : [])]),
+          );
+        } catch {
+          // Ignore storage write failures
+        }
         setName('');
         setEmail('');
         setUtr('');
@@ -211,103 +233,100 @@ export default function AlbumSupportSection() {
   };
 
   const showPersonalQrCapWarning = !IS_BUSINESS_UPI && parsedAmount > 2000;
+  const activePillKey =
+    selectedMode === 'custom' ? 'custom' : `preset-${Number(amountInput)}`;
 
   return (
-    <section className="relative py-20 md:py-28 bg-black text-white px-4 md:px-8 overflow-hidden" id="support">
-      <ConstellationBackground />
+    <>
+      <section
+        className="relative py-16 md:py-24 bg-neutral-950 text-white px-4 md:px-8 overflow-hidden"
+        id="support"
+      >
+        <ConstellationBackground />
+        <FilmGrainOverlay />
 
-      <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Editorial Hero Matching Homepage Rhythm */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-oswald text-sm md:text-base text-red-600 uppercase tracking-[0.25em] mb-4"
-          >
-            Album Fund • Direct UPI
-          </motion.span>
+        <div className="relative z-10 max-w-5xl mx-auto">
+          {/* Header Matching RibbitContact */}
+          <div className="flex flex-col items-center text-center mb-12">
+            <h1 className="font-oswald text-5xl md:text-7xl font-bold uppercase mb-6">
+              Fund The <span className="text-red-600">Album</span>
+            </h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-oswald text-6xl md:text-8xl font-bold uppercase tracking-tighter leading-none mb-8"
-          >
-            Fund The <span className="text-red-600">Album</span>
-          </motion.h1>
+            {/* Cosmic Marquee */}
+            <div className="w-full overflow-hidden mb-8 opacity-50">
+              <motion.div
+                className="flex whitespace-nowrap font-oswald text-lg tracking-[0.2em] uppercase text-neutral-500"
+                animate={{ x: [0, -1000] }}
+                transition={{ repeat: Infinity, ease: 'linear', duration: 20 }}
+              >
+                {Array(10)
+                  .fill('No Min Or Max • Unlock Mystery Vault Rewards • Loud Silence • ')
+                  .map((text, i) => (
+                    <span key={i} className="mr-4">
+                      {text}
+                    </span>
+                  ))}
+              </motion.div>
+            </div>
 
-          {/* Cosmic Marquee Matching Homepage Contact */}
-          <div className="w-full max-w-3xl overflow-hidden mb-8 opacity-50">
-            <motion.div
-              className="flex whitespace-nowrap font-oswald text-lg tracking-[0.2em] uppercase text-neutral-500"
-              animate={{ x: [0, -1000] }}
-              transition={{ repeat: Infinity, ease: 'linear', duration: 20 }}
-            >
-              {Array(8)
-                .fill('No Min Or Max • Unlock Mystery Vault Rewards • Loud Silence • ')
-                .map((text, i) => (
-                  <span key={i} className="mr-4">
-                    {text}
-                  </span>
-                ))}
-            </motion.div>
-          </div>
-
-          <p className="max-w-xl text-neutral-400 text-base md:text-lg leading-relaxed">
-            Pitch in any amount via dynamic UPI QR to help produce the upcoming Loud Silence album. Once verified, a surprise reward lands in your inbox.
-          </p>
-        </div>
-
-        {/* Main Smooth Surface (Matches RibbitContact's rounded-3xl card aesthetic) */}
-        <div className="bg-neutral-900/50 backdrop-blur-sm p-6 sm:p-10 md:p-12 rounded-3xl border border-white/10 shadow-2xl mb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* LEFT 5 COLS: AMOUNT PILLS + DYNAMIC QR */}
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-start space-y-6">
-              <div className="w-full">
-                <span className="block text-sm font-mono text-neutral-400 uppercase tracking-wider mb-3">
-                  Choose Amount (INR)
-                </span>
-
-                {/* Rounded Pill Bar Matching Bookings / Demos Toggle (Balanced 3x2 grid) */}
-                <div className="grid grid-cols-3 gap-2 bg-neutral-950/80 p-2 rounded-2xl border border-white/5">
-                  {PRESET_AMOUNTS.map((amt) => {
-                    const isActive = selectedMode === 'preset' && Number(amountInput) === amt;
-                    return (
-                      <button
-                        key={amt}
-                        type="button"
-                        onClick={() => handleSelectPreset(amt)}
-                        className={`px-3 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer text-center ${
-                          isActive
-                            ? 'bg-red-600 text-white shadow-lg'
-                            : 'text-neutral-400 hover:text-white hover:bg-white/5'
-                        }`}
-                      >
-                        ₹{amt.toLocaleString('en-IN')}
-                      </button>
-                    );
-                  })}
-
+            {/* Sliding layoutId Crimson Pill Bar */}
+            <div className="inline-flex flex-wrap justify-center gap-1 bg-neutral-900 p-2 rounded-3xl md:rounded-full">
+              {PRESET_AMOUNTS.map((amt) => {
+                const pillKey = `preset-${amt}`;
+                const isActive = activePillKey === pillKey;
+                return (
                   <button
+                    key={amt}
                     type="button"
-                    onClick={handleSelectCustom}
-                    className={`px-3 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer text-center ${
-                      selectedMode === 'custom'
-                        ? 'bg-red-600 text-white shadow-lg'
-                        : 'text-neutral-400 hover:text-white hover:bg-white/5'
+                    onClick={() => handleSelectPreset(amt)}
+                    className={`relative px-5 md:px-6 py-2.5 rounded-full text-base font-medium transition-colors duration-200 cursor-pointer ${
+                      isActive ? 'text-white' : 'text-neutral-400 hover:text-white'
                     }`}
                   >
-                    Custom
+                    {isActive && (
+                      <motion.span
+                        layoutId="support-amount-pill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-red-600 shadow-lg"
+                      />
+                    )}
+                    <span className="relative z-10">₹{amt.toLocaleString('en-IN')}</span>
                   </button>
-                </div>
+                );
+              })}
 
-                {/* Sleek Underline Amount Input (Prominent when Custom or always editable) */}
-                <div className="mt-5">
+              <button
+                type="button"
+                onClick={handleSelectCustom}
+                className={`relative px-5 md:px-6 py-2.5 rounded-full text-base font-medium transition-colors duration-200 cursor-pointer ${
+                  activePillKey === 'custom'
+                    ? 'text-white'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                {activePillKey === 'custom' && (
+                  <motion.span
+                    layoutId="support-amount-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-red-600 shadow-lg"
+                  />
+                )}
+                <span className="relative z-10">Custom</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Main Smooth Card — Unified Collector Pass Column (No nested boxes) */}
+          <div className="bg-neutral-900/50 p-6 sm:p-10 md:p-12 rounded-3xl border border-white/5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 items-stretch">
+              {/* LEFT 5 COLS: UNIFIED COLLECTOR PASS COLUMN */}
+              <div className="lg:col-span-5 lg:pr-10 lg:border-r lg:border-neutral-800/80 flex flex-col justify-between space-y-6">
+                <div>
                   <label
                     htmlFor="support-amount"
-                    className="block text-xs font-mono text-neutral-500 uppercase tracking-wider mb-1"
+                    className="block text-sm font-mono text-neutral-400 uppercase tracking-wider mb-1"
                   >
-                    {selectedMode === 'custom' ? 'Enter Custom Amount (No Min / Max)' : 'Selected Amount'}
+                    {selectedMode === 'custom' ? 'Custom Amount (No Min / Max)' : 'Selected Amount'}
                   </label>
                   <div className="flex items-baseline border-b border-neutral-700 focus-within:border-red-600 transition-colors pb-2">
                     <span className="font-oswald text-3xl font-bold text-red-600 mr-2">₹</span>
@@ -328,153 +347,159 @@ export default function AlbumSupportSection() {
                         );
                       }}
                       placeholder="Type any amount..."
-                      className="w-full bg-transparent font-oswald text-3xl md:text-4xl font-bold text-white outline-none placeholder:text-neutral-700"
+                      className="w-full bg-transparent font-oswald text-3xl md:text-4xl font-bold text-white outline-none placeholder:text-neutral-700 tabular-nums"
                     />
                   </div>
                 </div>
-              </div>
 
-              {/* Clean Rounded Dynamic QR Card */}
-              <div className="w-full bg-neutral-950/90 rounded-3xl border border-white/10 p-6 flex flex-col items-center text-center shadow-xl">
-                <div className="w-full flex items-center justify-between text-xs font-mono text-neutral-500 mb-4">
-                  <span>{DEFAULT_UPI_NAME}</span>
-                  <button
-                    type="button"
-                    onClick={() => setOrderRef(generateOrderRef())}
-                    className="inline-flex items-center gap-1.5 text-red-500 hover:text-white transition-colors cursor-pointer"
-                    title="Generate new payment reference"
-                  >
-                    <RefreshCw size={12} />
-                    <span>New Ref</span>
-                  </button>
+                {/* Seamless Dynamic QR Presentation */}
+                <div className="flex flex-col items-center text-center pt-2">
+                  <div className="w-full flex items-center justify-between text-xs font-mono text-neutral-500 mb-4">
+                    <span>{DEFAULT_UPI_NAME} • Direct UPI</span>
+                    <button
+                      type="button"
+                      onClick={() => setOrderRef(generateOrderRef())}
+                      className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                      title="Generate new payment reference"
+                    >
+                      <RefreshCw size={12} />
+                      <span>New Ref</span>
+                    </button>
+                  </div>
+
+                  <div className="bg-white p-3.5 rounded-2xl shadow-2xl mb-4">
+                    {qrDataUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={qrDataUrl}
+                        alt={`Dynamic UPI QR Code for ${DEFAULT_UPI_NAME} — ₹${parsedAmount}`}
+                        width={216}
+                        height={216}
+                        className="w-48 h-48 sm:w-52 sm:h-52 rounded-xl block"
+                      />
+                    ) : (
+                      <div className="w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center text-neutral-500 font-mono text-xs">
+                        Generating QR...
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="font-oswald text-2xl font-bold uppercase text-white tabular-nums">
+                    {parsedAmount > 0
+                      ? `Scan to Pay ₹${parsedAmount.toLocaleString('en-IN')}`
+                      : 'Enter an Amount'}
+                  </p>
+
+                  <div className="mt-2 flex items-center justify-center gap-2 text-xs font-mono text-neutral-500">
+                    <span>Ref:</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(orderRef, 'ref')}
+                      className="px-2.5 py-1 rounded-full bg-neutral-900 text-neutral-200 hover:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <span>{orderRef}</span>
+                      {copiedRef ? (
+                        <Check size={11} className="text-emerald-400" />
+                      ) : (
+                        <Copy size={11} className="text-neutral-500" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
-                <div className="bg-white p-3.5 rounded-2xl shadow-2xl mb-4">
-                  {qrDataUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={qrDataUrl}
-                      alt={`Dynamic UPI QR Code for ${DEFAULT_UPI_NAME} — ₹${parsedAmount}`}
-                      width={224}
-                      height={224}
-                      className="w-48 h-48 sm:w-56 sm:h-56 rounded-xl block"
-                    />
-                  ) : (
-                    <div className="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center text-neutral-500 font-mono text-xs">
-                      Generating QR...
+                <div className="space-y-3 pt-1">
+                  <div className="w-full flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href={upiUri}
+                      className="flex-1 py-3 px-3 rounded-full bg-red-600 hover:bg-white text-white hover:text-black font-oswald uppercase tracking-wider text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
+                    >
+                      <span>Open UPI App</span>
+                      <ArrowUpRight size={14} className="shrink-0" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(DEFAULT_UPI_ID, 'upi')}
+                      className="flex-1 py-3 px-3 rounded-full bg-neutral-900 hover:bg-white text-neutral-300 hover:text-black font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                    >
+                      {copiedUpi ? (
+                        <>
+                          <Check size={14} className="text-emerald-400" />
+                          <span>Copied ID</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={14} />
+                          <span>Copy UPI ID</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <p className="text-center font-mono text-xs text-neutral-600 select-all">
+                    {DEFAULT_UPI_ID}
+                  </p>
+
+                  {showPersonalQrCapWarning && (
+                    <div className="w-full text-left rounded-2xl bg-neutral-950/90 p-3.5 text-xs text-neutral-300 flex items-start gap-2.5">
+                      <AlertTriangle size={16} className="text-red-500 shrink-0 mt-0.5" />
+                      <span>
+                        Amounts over <strong>₹2,000</strong> scanned from a web QR may hit GPay&apos;s ₹2,000 gallery limit on personal handles. Tap <strong>Copy UPI ID</strong> above and pay directly inside your UPI app with note <strong>{orderRef}</strong>.
+                      </span>
                     </div>
                   )}
                 </div>
-
-                <p className="font-oswald text-2xl font-bold uppercase text-white">
-                  {parsedAmount > 0 ? `Scan to Pay ₹${parsedAmount.toLocaleString('en-IN')}` : 'Enter an Amount'}
-                </p>
-
-                <div className="mt-2 flex items-center justify-center gap-2 text-xs font-mono text-neutral-400">
-                  <span>Ref Note:</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(orderRef, 'ref')}
-                    className="px-2.5 py-1 rounded-full bg-neutral-900 border border-white/10 hover:border-red-500 text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                  >
-                    <span>{orderRef}</span>
-                    {copiedRef ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
-                  </button>
-                </div>
-
-                <div className="mt-5 w-full flex flex-col sm:flex-row gap-2.5">
-                  <a
-                    href={upiUri}
-                    className="flex-1 py-3 px-4 rounded-full bg-red-600 hover:bg-white text-white hover:text-black font-oswald uppercase tracking-wider text-sm font-bold flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <span>Open UPI App</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(DEFAULT_UPI_ID, 'upi')}
-                    className="flex-1 py-3 px-4 rounded-full border border-white/15 hover:border-white text-neutral-200 hover:text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                  >
-                    {copiedUpi ? (
-                      <>
-                        <Check size={14} className="text-emerald-400" />
-                        <span>Copied ID</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={14} />
-                        <span>Copy UPI ID</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <p className="mt-3 font-mono text-xs text-neutral-500 select-all">
-                  {DEFAULT_UPI_ID}
-                </p>
-
-                {showPersonalQrCapWarning && (
-                  <div className="mt-4 w-full text-left rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-200 flex items-start gap-2.5">
-                    <AlertTriangle size={16} className="text-amber-400 shrink-0 mt-0.5" />
-                    <span>
-                      Amounts over <strong>₹2,000</strong> scanned from a web QR may hit GPay&apos;s ₹2,000 gallery limit on personal handles. Tap <strong>Copy UPI ID</strong> above and pay directly inside your UPI app with note <strong>{orderRef}</strong>.
-                    </span>
-                  </div>
-                )}
               </div>
-            </div>
 
-            {/* RIGHT 7 COLS: SMOOTH UNDERLINE FORM MATCHING RIBBITCONTACT */}
-            <div className="lg:col-span-7 flex flex-col justify-between">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-red-500 block mb-2">
-                  After Paying
-                </span>
-                <h2 className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-tight mb-4">
-                  Unlock Your <span className="text-neutral-500">Mystery Drop</span>
-                </h2>
-                <p className="text-neutral-400 text-base leading-relaxed mb-8">
-                  Drop your details below once the transfer goes through. As soon as we verify it against reference <span className="text-white font-mono">{orderRef}</span>, your surprise reward will arrive by email.
-                </p>
+              {/* RIGHT 7 COLS: UNDERLINE FORM MATCHING RIBBITCONTACT */}
+              <div className="lg:col-span-7 flex flex-col justify-between">
+                <div>
+                  <h2 className="font-oswald text-3xl md:text-4xl font-bold uppercase tracking-tight mb-3">
+                    Unlock Your <span className="text-neutral-600">Mystery Drop</span>
+                  </h2>
+                  <p className="text-neutral-400 text-base leading-relaxed mb-8">
+                    Drop your email after paying. Once verified against{' '}
+                    <span className="text-white font-mono">{orderRef}</span>, we&apos;ll send your surprise Vault Reward.
+                  </p>
 
-                <AnimatePresence mode="wait">
-                  {status === 'success' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="mb-8 p-4 bg-green-900/20 border border-green-500/50 text-green-300 rounded-2xl text-sm flex items-start gap-3"
-                    >
-                      <ShieldCheck size={20} className="text-green-400 shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-mono uppercase tracking-wider font-bold text-green-400">
-                          Notice Logged ({confirmedRef})
-                        </p>
-                        <p className="mt-1">{statusMessage}</p>
-                        {previewConfirmUrl && (
-                          <a
-                            href={previewConfirmUrl}
-                            className="inline-flex items-center gap-1.5 mt-3 px-3.5 py-1.5 rounded-full bg-red-600 text-white font-mono text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-colors"
-                          >
-                            <span>Preview Admin Confirm Page</span>
-                            <ArrowUpRight size={13} />
-                          </a>
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
+                  <AnimatePresence mode="wait">
+                    {status === 'success' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="mb-8 p-4 bg-green-900/20 border border-green-500/50 text-green-300 rounded-xl text-sm flex items-start gap-3"
+                      >
+                        <ShieldCheck size={20} className="text-green-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-mono uppercase tracking-wider font-bold text-green-400">
+                            Notice Logged ({confirmedRef})
+                          </p>
+                          <p className="mt-1">{statusMessage}</p>
+                          {previewConfirmUrl && (
+                            <a
+                              href={previewConfirmUrl}
+                              className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-white text-black font-mono text-xs uppercase tracking-wider hover:bg-red-600 hover:text-white transition-colors"
+                            >
+                              <span>Preview Admin Confirm</span>
+                              <ArrowUpRight size={13} />
+                            </a>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
 
-                  {status === 'error' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="mb-8 p-4 bg-red-900/20 border border-red-500/50 text-red-400 rounded-2xl font-mono text-xs uppercase tracking-wider"
-                    >
-                      {statusMessage}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    {status === 'error' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="mb-8 p-4 bg-red-900/20 border border-red-500/50 text-red-400 text-center rounded-xl font-mono uppercase tracking-widest text-xs"
+                      >
+                        {statusMessage}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
 
                 <form onSubmit={handleSubmit} className="space-y-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -542,9 +567,9 @@ export default function AlbumSupportSection() {
                       <span className="block text-sm font-mono text-neutral-400 uppercase tracking-wider">
                         Payment Summary
                       </span>
-                      <div className="py-3 border-b border-neutral-800 flex items-center justify-between text-lg">
+                      <div className="py-3 border-b border-neutral-700 flex items-center justify-between text-lg">
                         <span className="font-mono text-sm text-neutral-400">{orderRef}</span>
-                        <span className="font-oswald font-bold text-red-500">
+                        <span className="font-oswald font-bold text-white tabular-nums">
                           ₹{parsedAmount > 0 ? parsedAmount.toLocaleString('en-IN') : '0'}
                         </span>
                       </div>
@@ -569,7 +594,6 @@ export default function AlbumSupportSection() {
                     />
                   </div>
 
-                  {/* Hidden Honeypot against automated spam */}
                   <div className="sr-only" aria-hidden="true">
                     <label htmlFor="support-honeypot">Leave this field empty</label>
                     <input
@@ -599,51 +623,74 @@ export default function AlbumSupportSection() {
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Minimal Editorial Rows Matching Homepage RibbitServices */}
-        <div className="flex flex-col">
-          <div className="mb-10">
-            <h2 className="font-oswald text-4xl md:text-6xl font-bold uppercase tracking-tighter">
-              Inside The <span className="text-neutral-700">Vault</span>
+      {/* BOTTOM VAULT SECTION — Signature RibbitServices ArrowRight Hover */}
+      <section className="py-24 bg-black text-white border-t border-neutral-900">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="mb-16 md:mb-20 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <h2 className="font-oswald text-5xl md:text-7xl font-bold uppercase tracking-tighter">
+              Inside The <br />
+              <span className="text-neutral-800">Vault</span>
             </h2>
+            <div className="flex flex-col justify-center">
+              <p className="text-xl text-neutral-400 leading-relaxed">
+                Every confirmed contribution unlocks something truly scarce—a version of the song that stays off streaming platforms forever, live door spots, or studio drops.
+              </p>
+            </div>
           </div>
 
-          {mysteryPerks.map((perk) => {
-            const Icon = perk.icon;
-            return (
-              <div
+          <div className="flex flex-col">
+            {mysteryPerks.map((perk, index) => (
+              <motion.div
                 key={perk.id}
-                className="group border-t border-neutral-800 py-10 flex flex-col md:flex-row gap-6 md:items-center transition-colors hover:bg-neutral-900/30 px-4 rounded-xl"
+                onMouseEnter={() => setHoveredPerkIndex(index)}
+                onMouseLeave={() => setHoveredPerkIndex(null)}
+                className="group border-t border-neutral-800 py-12 flex flex-col md:flex-row gap-8 md:items-start transition-colors hover:bg-neutral-900/30 px-4"
               >
-                <div className="md:w-1/12 flex items-center gap-3">
+                <div className="md:w-1/12">
                   <span className="font-mono text-sm text-red-600">/{perk.id}</span>
                 </div>
 
-                <div className="md:w-5/12 flex items-center gap-4">
-                  <div className="h-11 w-11 rounded-full border border-white/10 bg-neutral-900 flex items-center justify-center text-red-500 shrink-0">
-                    <Icon size={20} />
-                  </div>
-                  <div>
-                    <h3 className="font-oswald text-2xl md:text-3xl font-bold uppercase group-hover:text-red-500 transition-colors">
-                      {perk.title}
-                    </h3>
-                    <span className="inline-block mt-1 text-xs font-mono border border-neutral-700 px-2.5 py-0.5 rounded-full text-neutral-400">
-                      {perk.tag}
-                    </span>
+                <div className="md:w-5/12">
+                  <h3 className="font-oswald text-4xl md:text-5xl font-bold uppercase mb-4 group-hover:text-red-600 transition-colors">
+                    {perk.title}
+                  </h3>
+                  <div className="flex gap-2 flex-wrap">
+                    {perk.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs font-mono border border-neutral-700 px-2.5 py-1 rounded-full text-neutral-500"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                <div className="md:w-6/12">
-                  <p className="text-base md:text-lg text-neutral-400 group-hover:text-white transition-colors">
+                <div className="md:w-4/12">
+                  <p className="text-lg text-neutral-400 group-hover:text-white transition-colors">
                     {perk.description}
                   </p>
                 </div>
-              </div>
-            );
-          })}
-          <div className="border-t border-neutral-800" />
+
+                <div className="md:w-2/12 flex justify-end items-start">
+                  <motion.div
+                    animate={{
+                      x: hoveredPerkIndex === index ? 0 : -10,
+                      opacity: hoveredPerkIndex === index ? 1 : 0.3,
+                    }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <ArrowRight size={32} className="text-red-600" />
+                  </motion.div>
+                </div>
+              </motion.div>
+            ))}
+            <div className="border-t border-neutral-800" />
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

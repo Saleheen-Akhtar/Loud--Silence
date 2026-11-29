@@ -28,7 +28,7 @@ export default function ShowsPage() {
   return (
     <div className="min-h-screen bg-black text-white overflow-x-clip flex flex-col">
       <Navbar />
-      <main className="flex-grow pt-20">
+      <main className="flex-grow">
         <div className="relative z-30">
           <PerformanceGrid />
         </div>

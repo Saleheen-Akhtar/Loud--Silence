@@ -80,7 +80,7 @@ export default function RibbitProjectShowcase() {
             >
               <Link
                 href="/music"
-                className="group block border-2 border-neutral-800 hover:border-red-600 bg-neutral-950 p-5 transition-all duration-300 hover:-translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                className="group block rounded-3xl border border-white/10 hover:border-red-600/60 bg-neutral-950 p-5 transition-all duration-300 hover:-translate-y-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 border-b border-neutral-800 pb-2.5 mb-4">
                   <span className="text-red-500 font-bold">{item.code}</span>
@@ -101,7 +101,7 @@ export default function RibbitProjectShowcase() {
                     </div>
                   </div>
 
-                  <div className="relative z-10 w-[90%] h-[96%] border border-neutral-700 bg-neutral-900 overflow-hidden shadow-[10px_10px_25px_rgba(0,0,0,0.9)]">
+                  <div className="relative z-10 w-[90%] h-[96%] rounded-2xl border border-white/10 bg-neutral-900 overflow-hidden shadow-[10px_10px_25px_rgba(0,0,0,0.9)]">
                     <Image
                       src={item.cover}
                       alt={`Cover art for ${item.title} by Loud Silence`}
@@ -116,7 +116,7 @@ export default function RibbitProjectShowcase() {
                   </div>
                 </div>
 
-                <div className="border-t-2 border-neutral-800 pt-4 flex items-end justify-between gap-3">
+                <div className="border-t border-white/[0.08] pt-4 flex items-end justify-between gap-3">
                   <div className="min-w-0">
                     <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 block">
                       {item.languages} • {item.year}
@@ -129,7 +129,7 @@ export default function RibbitProjectShowcase() {
                     </p>
                   </div>
 
-                  <span className="h-9 w-9 border border-neutral-800 group-hover:border-red-600 group-hover:bg-red-600 text-neutral-400 group-hover:text-black flex items-center justify-center transition-colors shrink-0">
+                  <span className="h-9 w-9 rounded-full border border-neutral-800 group-hover:border-red-600 group-hover:bg-red-600 text-neutral-400 group-hover:text-black flex items-center justify-center transition-colors shrink-0">
                     <Disc size={16} />
                   </span>
                 </div>

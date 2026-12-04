@@ -213,7 +213,7 @@ export default function PerformanceGrid() {
                     className="group h-full flex flex-col rounded-3xl bg-neutral-950 border border-white/10 hover:border-red-600/50 p-4 transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                   >
                     {/* Compact Image Header */}
-                    <div className="relative h-44 w-full rounded-2xl overflow-hidden bg-black shrink-0">
+                    <div className="relative h-48 w-full rounded-2xl overflow-hidden bg-black shrink-0">
                       {poster && (
                         <Image
                           src={poster}
@@ -227,32 +227,25 @@ export default function PerformanceGrid() {
                       )}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
                       />
-                      <span className="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-widest text-neutral-200">
-                        {show.date}
-                      </span>
                     </div>
 
-                    {/* Clean Taller Story Body (3 Signals Only) */}
-                    <div className="flex-1 flex flex-col justify-between pt-5 px-1 pb-1 gap-6">
-                      <div className="space-y-3">
+                    {/* Minimal Card Body (No Bloated Text) */}
+                    <div className="flex-1 flex flex-col justify-between pt-4 px-1 pb-1 gap-4">
+                      <div className="space-y-1.5">
                         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-red-500 block">
-                          {show.type} • {show.location}
+                          {show.type} • {show.date}
                         </span>
 
                         <h3 className="font-oswald text-2xl font-bold uppercase text-white group-hover:text-red-500 transition-colors leading-[1.08]">
                           {show.title}
                         </h3>
-
-                        <p className="text-[13px] text-neutral-400 leading-relaxed line-clamp-5">
-                          {show.story[0] || show.subtitle}
-                        </p>
                       </div>
 
-                      <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between">
-                        <span className="font-oswald text-xs uppercase tracking-widest text-neutral-400 group-hover:text-white transition-colors">
-                          Read Stage Dossier
+                      <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-3">
+                        <span className="font-mono text-[11px] text-neutral-400 truncate">
+                          {show.location}
                         </span>
                         <span className="h-8 w-8 rounded-full bg-neutral-900 group-hover:bg-red-600 text-neutral-300 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
                           <ArrowUpRight size={14} />
